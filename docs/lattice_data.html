@@ -299,8 +299,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./spatiotemporal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelagem Espaço-Temporal</span></span></a>
+  <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./PointSptemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./STdados_Area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span></a>
   </div>
 </li>
       </ul>
@@ -317,7 +329,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
   </div>
 </li>
       </ul>
@@ -388,7 +400,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#modelos-locais-e-não-estacionários" id="toc-modelos-locais-e-não-estacionários" class="nav-link" data-scroll-target="#modelos-locais-e-não-estacionários"><span class="header-section-number">4.15</span> Modelos locais e não estacionários</a>
   <ul class="collapse">
-  <li><a href="#regressão-geograficamente-ponderada-gwr" id="toc-regressão-geograficamente-ponderada-gwr" class="nav-link" data-scroll-target="#regressão-geograficamente-ponderada-gwr"><span class="header-section-number">4.15.1</span> Regressão Geograficamente Ponderada (GWR)</a></li>
+  <li><a href="#sec-GWR" id="toc-sec-GWR" class="nav-link" data-scroll-target="#sec-GWR"><span class="header-section-number">4.15.1</span> Regressão Geograficamente Ponderada (GWR)</a></li>
   <li><a href="#regressão-geograficamente-ponderada-multiescalar-mgwr" id="toc-regressão-geograficamente-ponderada-multiescalar-mgwr" class="nav-link" data-scroll-target="#regressão-geograficamente-ponderada-multiescalar-mgwr"><span class="header-section-number">4.15.2</span> Regressão Geograficamente Ponderada Multiescalar (MGWR)</a></li>
   </ul></li>
   <li><a href="#pacote-gwmodel" id="toc-pacote-gwmodel" class="nav-link" data-scroll-target="#pacote-gwmodel"><span class="header-section-number">4.16</span> Pacote GWmodel</a></li>
@@ -885,7 +897,7 @@ D &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
 <li><strong>Normalização espectral (ou por autovalor máximo):</strong> Para preservar as proporções relativas originais entre os pesos (especialmente importante em matrizes baseadas em distância), normaliza-se toda a matriz por seu autovalor de maior módulo, <span class="math inline">\(\lambda_{max}\)</span>:</li>
 </ul>
 <p><span class="math display">\[ \mathbf{W}^{spectral} = \frac{\mathbf{W}^0}{\lambda_{max}}.\]</span></p>
-<p>Esta abordagem mantém a simetria da matriz (se originalmente simétrica) e preserva o significado físico original dos pesos (ex., um decaimento por distância). É recomendada por autores como <span class="citation" data-cites="kelejian2010specification">H. H. Kelejian e Prucha (<a href="references.html#ref-kelejian2010specification" role="doc-biblioref">2010</a>)</span> e <span class="citation" data-cites="elhorst2014spatial">Elhorst et al. (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> para evitar distorções na estrutura de dependência.</p>
+<p>Esta abordagem mantém a simetria da matriz (se originalmente simétrica) e preserva o significado físico original dos pesos (ex., um decaimento por distância). É recomendada por autores como <span class="citation" data-cites="kelejian2010specification">H. H. Kelejian e Prucha (<a href="references.html#ref-kelejian2010specification" role="doc-biblioref">2010</a>)</span> e <span class="citation" data-cites="elhorst2014spatial">Elhorst (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> para evitar distorções na estrutura de dependência.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -941,7 +953,7 @@ D &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
 </section>
 <section id="críticas-e-escolha-da-matriz-mathbfw" class="level3" data-number="4.1.3">
 <h3 data-number="4.1.3" class="anchored" data-anchor-id="críticas-e-escolha-da-matriz-mathbfw"><span class="header-section-number">4.1.3</span> Críticas e escolha da matriz <span class="math inline">\(\mathbf{W}\)</span></h3>
-<p>A escolha de <span class="math inline">\(\mathbf{W}\)</span> é frequentemente o ponto mais subjetivo e crítico da modelagem espacial. <span class="citation" data-cites="kelejian2017spatial">H. Kelejian e Piras (<a href="references.html#ref-kelejian2017spatial" role="doc-biblioref">2017</a>)</span> e <span class="citation" data-cites="elhorst2014spatial">Elhorst et al. (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> apresentam críticas à aplicação da normalização por linha:</p>
+<p>A escolha de <span class="math inline">\(\mathbf{W}\)</span> é frequentemente o ponto mais subjetivo e crítico da modelagem espacial. <span class="citation" data-cites="kelejian2017spatial">H. Kelejian e Piras (<a href="references.html#ref-kelejian2017spatial" role="doc-biblioref">2017</a>)</span> e <span class="citation" data-cites="elhorst2014spatial">Elhorst (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> apresentam críticas à aplicação da normalização por linha:</p>
 <ol type="1">
 <li><p>Perda da interpretação de distância: Se <span class="math inline">\(\mathbf{W}\)</span> é baseada no inverso da distância (<span class="math inline">\(w_{ij} = d_{ij}^{-\alpha}\)</span>), a normalização por linha destrói a estrutura de decaimento absoluto. Uma unidade central com muitos vizinhos próximos (<span class="math inline">\(\sum_j w_{ij}\)</span> grande) terá seus pesos reduzidos drasticamente, enquanto uma unidade periférica com poucos vizinhos distantes (<span class="math inline">\(\sum_j w_{ij}\)</span> pequeno) terá seus pesos inflacionados.</p></li>
 <li><p>Indução de assimetria: Uma matriz de contiguidade ou distância é frequentemente simétrica (<span class="math inline">\(w_{ij} = w_{ji}\)</span>). A normalização por linha gera uma matriz assimétrica (<span class="math inline">\(w_{ij}^{r} \neq w_{ji}^{r}\)</span>), o que pode ser contra-intuitivo para noções de vizinhança e complica a interpretação em alguns modelos.</p></li>
@@ -2518,7 +2530,7 @@ Tabela&nbsp;4.3: Resultados do Modelo BYM2 com PC Priors.
 </tr>
 <tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Precisão (Likelihood)</td>
-<td style="text-align: right;">22751.476 [1156.079; 98497.930]</td>
+<td style="text-align: right;">22476.133 [1194.753; 94347.358]</td>
 </tr>
 <tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Precisão Marginal &amp;tau;</td>
@@ -2533,11 +2545,11 @@ Tabela&nbsp;4.3: Resultados do Modelo BYM2 com PC Priors.
 </tr>
 <tr class="odd">
 <td style="text-align: left; padding-left: 2em; font-weight: bold;" data-indentlevel="1">DIC</td>
-<td style="text-align: right; font-weight: bold;">-4805.86</td>
+<td style="text-align: right; font-weight: bold;">-4806.44</td>
 </tr>
 <tr class="even">
 <td style="text-align: left; padding-left: 2em; font-weight: bold;" data-indentlevel="1">WAIC</td>
-<td style="text-align: right; font-weight: bold;">-4924.62</td>
+<td style="text-align: right; font-weight: bold;">-4945.83</td>
 </tr>
 </tbody>
 </table>
@@ -2637,11 +2649,11 @@ Tabela&nbsp;4.3: Resultados do Modelo BYM2 com PC Priors.
 data:  mg_dados$residuos  
 weights: lw    
 
-Moran I statistic standard deviate = -1.3888, p-value = 0.9175
+Moran I statistic standard deviate = -1.3993, p-value = 0.9191
 alternative hypothesis: greater
 sample estimates:
 Moran I statistic       Expectation          Variance 
-    -0.0306894991     -0.0011737089      0.0004517033 </code></pre>
+    -0.0309144648     -0.0011737089      0.0004517044 </code></pre>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnosticoBYM" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div id="fig-diagnosticoBYM-1" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2714,7 +2726,7 @@ Figura&nbsp;4.14: Diagnóstico do modelo BYM2 ajustado
 <section id="modelos-espaciais-econométricos-para-dados-de-área" class="level2" data-number="4.13">
 <h2 data-number="4.13" class="anchored" data-anchor-id="modelos-espaciais-econométricos-para-dados-de-área"><span class="header-section-number">4.13</span> Modelos Espaciais Econométricos para Dados de Área</h2>
 <p>A econometria espacial distingue-se da estatística espacial clássica (como os modelos CAR, SAR <a href="#sec-car" class="quarto-xref"><span>Seção 4.7.1</span></a>) por sua ênfase na identificação de relações causais, na fundamentação teórica dos processos de dependência (como interações estratégicas, efeitos de contágio ou <a href="https://pt.wikipedia.org/wiki/Externalidades">externalidades</a>) e na garantia de propriedades assintóticas dos estimadores, especialmente a consistência sob condições de endogeneidade. Enquanto os modelos CAR são frequentemente usados para suavização e predição em contextos Bayesianos hierárquicos, os modelos econométricos (SAR, SEM, SDM, etc.) são desenhados para testar hipóteses sobre mecanismos de interação e estimar o impacto de políticas ou choques exógenos em um sistema interconectado.</p>
-<p>A literatura econométrica, consolidada por <span class="citation" data-cites="anselin1988spatial">Anselin (<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">1988</a>)</span> e expandida expressivamente por <span class="citation" data-cites="lesage2009introduction">J. LeSage e Pace (<a href="references.html#ref-lesage2009introduction" role="doc-biblioref">2009</a>)</span>, <span class="citation" data-cites="elhorst2014spatial">Elhorst et al. (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> e <span class="citation" data-cites="kelejian2017spatial">H. Kelejian e Piras (<a href="references.html#ref-kelejian2017spatial" role="doc-biblioref">2017</a>)</span>, organiza os modelos espaciais com base na inclusão de três tipos fundamentais de interação entre unidades espaciais:</p>
+<p>A literatura econométrica, consolidada por <span class="citation" data-cites="anselin1988spatial">Anselin (<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">1988</a>)</span> e expandida expressivamente por <span class="citation" data-cites="lesage2009introduction">J. LeSage e Pace (<a href="references.html#ref-lesage2009introduction" role="doc-biblioref">2009</a>)</span>, <span class="citation" data-cites="elhorst2014spatial">Elhorst (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span> e <span class="citation" data-cites="kelejian2017spatial">H. Kelejian e Piras (<a href="references.html#ref-kelejian2017spatial" role="doc-biblioref">2017</a>)</span>, organiza os modelos espaciais com base na inclusão de três tipos fundamentais de interação entre unidades espaciais:</p>
 <ul>
 <li>Defasagem espacial na variável dependente (<span class="math inline">\(\mathbf{W}\mathbf{y}\)</span>): Refere-se ao fenômeno em que o resultado observado em uma região ou agente é diretamente influenciado pelos resultados observados em regiões ou agentes vizinhos. Isto é, o valor da variável de interesse na unidade <span class="math inline">\(i\)</span> (<span class="math inline">\(y_i\)</span>) é determinado simultaneamente pelos valores de <span class="math inline">\(y\)</span> nas unidades vizinhas (<span class="math inline">\(\mathbf{W}\mathbf{y}\)</span>, ver <span class="citation" data-cites="elhorst2022dynamic">Elhorst (<a href="references.html#ref-elhorst2022dynamic" role="doc-biblioref">2022</a>)</span>).</li>
 </ul>
@@ -2775,7 +2787,7 @@ y_i = \rho \sum_{j=1}^{n} w_{ij} y_j + \sum_{k=1}^{K} x_{ik}\beta_k + \epsilon_i
 <p><span class="math display">\[
 (\mathbf{I}_n - \rho \mathbf{W})^{-1} = \mathbf{I}_n + \rho \mathbf{W} + \rho^2 \mathbf{W}^2 + \rho^3 \mathbf{W}^3 + \cdots,
 \]</span></p>
-<p>revela que um choque exógeno (seja via <span class="math inline">\(\mathbf{X}\)</span> ou <span class="math inline">\(\boldsymbol{\epsilon}\)</span>) em uma unidade <span class="math inline">\(i\)</span> não afeta apenas <span class="math inline">\(y_i\)</span> ou seus vizinhos diretos, mas propaga-se por toda a rede através de efeitos de <em>feedback</em> de ordem superior, envolvendo caminhos de comprimento crescente na estrutura de vizinhança <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>)</span>.</p>
+<p>revela que um choque exógeno (seja via <span class="math inline">\(\mathbf{X}\)</span> ou <span class="math inline">\(\boldsymbol{\epsilon}\)</span>) em uma unidade <span class="math inline">\(i\)</span> não afeta apenas <span class="math inline">\(y_i\)</span> ou seus vizinhos diretos, mas propaga-se por toda a rede através de efeitos de <em>feedback</em> de ordem superior, envolvendo caminhos de comprimento crescente na estrutura de vizinhança <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst 2014</a>)</span>.</p>
 <p>Consequentemente, a esperança condicional da variável dependente é espacialmente estruturada:</p>
 <p><span class="math display">\[
 \mathbb{E}[\mathbf{y} \, | \, \mathbf{X}, \mathbf{W}] = (\mathbf{I}_n - \rho \mathbf{W})^{-1}\mathbf{X}\boldsymbol{\beta}.
@@ -3185,7 +3197,7 @@ u_i = \lambda \sum_{j=1}^N w_{ij} u_j + \epsilon_i, \qquad
 <p><span class="math display">\[
 \mathbb{E}[\mathbf{y} \, | \, \mathbf{X}, \mathbf{W}] = \mathbf{X}\boldsymbol{\beta}.
 \]</span></p>
-<p>No SEM, os coeficientes <span class="math inline">\(\boldsymbol{\beta}\)</span> representam derivadas parciais verdadeiras, isto é, os efeitos marginais diretos das variáveis explicativas. Uma variação em <span class="math inline">\(x_{ik}\)</span> afeta apenas <span class="math inline">\(y_i\)</span>, sem desencadear <em>feedback</em> ou <em>spillovers</em> espaciais na média das unidades vizinhas <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>)</span>.</p>
+<p>No SEM, os coeficientes <span class="math inline">\(\boldsymbol{\beta}\)</span> representam derivadas parciais verdadeiras, isto é, os efeitos marginais diretos das variáveis explicativas. Uma variação em <span class="math inline">\(x_{ik}\)</span> afeta apenas <span class="math inline">\(y_i\)</span>, sem desencadear <em>feedback</em> ou <em>spillovers</em> espaciais na média das unidades vizinhas <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst 2014</a>)</span>.</p>
 <p>Do ponto de vista da estimação, a imposição incorreta de <span class="math inline">\(\lambda = 0\)</span> e o uso de Mínimos Quadrados Ordinários (MQO) não comprometem a consistência dos estimadores pontuais de <span class="math inline">\(\boldsymbol{\beta}\)</span>, uma vez que a média dos erros permanece zero e ortogonal aos regressores. No entanto, essa estratégia produz estimadores ineficientes e, mais criticamente, enviesa a estimação da matriz de covariância dos parâmetros, invalidando a inferência baseada em testes <span class="math inline">\(t\)</span> e <span class="math inline">\(F\)</span> padrão <span class="citation" data-cites="anselin1988spatial">(<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">Anselin 1988</a>)</span>.</p>
 <p>A estimação eficiente exige métodos que incorporem explicitamente a estrutura não esférica da matriz de covariância dos erros:</p>
 <p><span class="math display">\[
@@ -3861,7 +3873,7 @@ y_i = \rho \sum_{j=1}^n w_{ij} y_j + \sum_{k=1}^K x_{ik}\beta_k + \sum_{k=1}^K \
 <li><p>máxima verossimilhança, que maximiza a função de log-verossimilhança condicional, incorporando o termo <span class="math inline">\(\ln |\mathbf{I}_n - \rho \mathbf{W}|\)</span> para corrigir a simultaneidade <span class="citation" data-cites="anselin1988spatial">(<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">Anselin 1988</a>)</span>.</p></li>
 <li><p>Abordagem Bayesiana (MCMC), na qual <span class="citation" data-cites="lesage1997bayesian">J. P. LeSage (<a href="references.html#ref-lesage1997bayesian" role="doc-biblioref">1997</a>)</span> desenvolveu um procedimento de inferência via Monte Carlo via Cadeias de Markov (MCMC). Esta abordagem é particularmente útil para realizar inferência sobre os impactos médios (diretos, indiretos e totais), que são funções não-lineares dos parâmetros, permitindo a construção direta de intervalos de credibilidade.</p></li>
 </ol>
-<p>Assim, o SDM serve como um modelo geral que aninha especificações mais simples: o SAR (<span class="math inline">\(\boldsymbol{\theta} = \mathbf{0}\)</span>), o SLX (<span class="math inline">\(\rho = 0\)</span>), e o SEM (sob a restrição <span class="math inline">\(\boldsymbol{\theta} = -\rho \boldsymbol{\beta}\)</span>). Por esta razão, uma estratégia de modelagem do geral para o específico, começando pelo SDM, é frequentemente recomendada para a análise de dados espaciais <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>)</span>.</p>
+<p>Assim, o SDM serve como um modelo geral que aninha especificações mais simples: o SAR (<span class="math inline">\(\boldsymbol{\theta} = \mathbf{0}\)</span>), o SLX (<span class="math inline">\(\rho = 0\)</span>), e o SEM (sob a restrição <span class="math inline">\(\boldsymbol{\theta} = -\rho \boldsymbol{\beta}\)</span>). Por esta razão, uma estratégia de modelagem do geral para o específico, começando pelo SDM, é frequentemente recomendada para a análise de dados espaciais <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst 2014</a>)</span>.</p>
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
@@ -4196,7 +4208,7 @@ Figura&nbsp;4.18: Diagnóstico do modelo SDM
 <section id="modelo-espacial-de-durbin-com-erro-sdem-spatial-durbin-error-model" class="level3" data-number="4.13.5">
 <h3 data-number="4.13.5" class="anchored" data-anchor-id="modelo-espacial-de-durbin-com-erro-sdem-spatial-durbin-error-model"><span class="header-section-number">4.13.5</span> Modelo Espacial de Durbin com Erro (SDEM – <em>Spatial Durbin Error Model</em>)</h3>
 <p>O Modelo Espacial de Durbin com Erro (SDEM) é uma especificação híbrida que combina a modelagem de efeitos contextuais exógenos locais com a correção para dependência espacial residual de natureza global. No contexto do Modelo Geral Espacial (GNS, <a href="#eq-GNS" class="quarto-xref">Eq.&nbsp;<span>4.4</span></a>), o SDEM é obtido ao impor a restrição paramétrica <span class="math inline">\(\rho = 0\)</span>, mantendo livres os parâmetros <span class="math inline">\(\boldsymbol{\theta}\)</span> e <span class="math inline">\(\lambda\)</span>.</p>
-<p>Esta estrutura pressupõe que o valor da variável dependente em uma unidade <span class="math inline">\(i\)</span> é explicado por: (1) suas próprias características observadas, (2) as características observadas de suas unidades vizinhas, e (3) um termo de erro que exibe autocorrelação espacial. O modelo é definido pelo seguinte sistema de equações <span class="citation" data-cites="anselin1988spatial elhorst2014spatial">(<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">Anselin 1988</a>; <a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>)</span>:</p>
+<p>Esta estrutura pressupõe que o valor da variável dependente em uma unidade <span class="math inline">\(i\)</span> é explicado por: (1) suas próprias características observadas, (2) as características observadas de suas unidades vizinhas, e (3) um termo de erro que exibe autocorrelação espacial. O modelo é definido pelo seguinte sistema de equações <span class="citation" data-cites="anselin1988spatial elhorst2014spatial">(<a href="references.html#ref-anselin1988spatial" role="doc-biblioref">Anselin 1988</a>; <a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst 2014</a>)</span>:</p>
 <p><span id="eq-SDEM"><span class="math display">\[
 \mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \mathbf{W}\mathbf{X}\boldsymbol{\theta} + \mathbf{u}, \quad \mathbf{u} = \lambda \mathbf{W}\mathbf{u} + \boldsymbol{\epsilon},
 \tag{4.9}\]</span></span> com erros independentes e identicamente distribuídos <span class="math inline">\(\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \sigma^2 \mathbf{I}_n)\)</span>.</p>
@@ -4233,7 +4245,7 @@ y_i = \sum_{k=1}^K x_{ik}\beta_k + \sum_{k=1}^K \theta_k \left( \sum_{j=1}^n w_{
 <li><p>máxima verossimilhança, que maximiza a função de log-verossimilhança que inclui o termo <span class="math inline">\(\ln |\mathbf{I}_n - \lambda \mathbf{W}|\)</span> associado à transformação do erro.</p></li>
 <li><p>Método dos Momentos Generalizados (GMM) que utiliza os momentos dos resíduos para estimar <span class="math inline">\(\lambda\)</span> de forma consistente, conforme proposto por <span class="citation" data-cites="kelejian1999generalized">H. H. Kelejian e Prucha (<a href="references.html#ref-kelejian1999generalized" role="doc-biblioref">1999</a>)</span> para modelos com erros espaciais.</p></li>
 </ol>
-<p>O SDEM é, portanto, uma ferramenta valiosa quando a teoria apoia a existência de <em>spillovers</em> contextuais locais, mas é necessário controlar rigorosamente a heterogeneidade espacial não observada de longo alcance. Conforme recomendado por <span class="citation" data-cites="elhorst2014spatial">Elhorst et al. (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span>, este modelo é preferível ao SDM quando testes de especificação rejeitam a dependência espacial na variável dependente (rejeitam <span class="math inline">\(\rho \neq 0\)</span> em favor de <span class="math inline">\(\rho = 0\)</span>), mas indicam a presença simultânea de efeitos contextuais (<span class="math inline">\(\boldsymbol{\theta} \neq \mathbf{0}\)</span>) e dependência residual nos erros (<span class="math inline">\(\lambda \neq 0\)</span>).</p>
+<p>O SDEM é, portanto, uma ferramenta valiosa quando a teoria apoia a existência de <em>spillovers</em> contextuais locais, mas é necessário controlar rigorosamente a heterogeneidade espacial não observada de longo alcance. Conforme recomendado por <span class="citation" data-cites="elhorst2014spatial">Elhorst (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span>, este modelo é preferível ao SDM quando testes de especificação rejeitam a dependência espacial na variável dependente (rejeitam <span class="math inline">\(\rho \neq 0\)</span> em favor de <span class="math inline">\(\rho = 0\)</span>), mas indicam a presença simultânea de efeitos contextuais (<span class="math inline">\(\boldsymbol{\theta} \neq \mathbf{0}\)</span>) e dependência residual nos erros (<span class="math inline">\(\lambda \neq 0\)</span>).</p>
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
@@ -5067,7 +5079,7 @@ u_i = \epsilon_i + \lambda \sum_{j=1}^n w_{ij} \epsilon_j.
 <p>Onde <span class="math inline">\(\lambda\)</span> é o coeficiente de média móvel espacial.</p>
 <p>A distinção fundamental entre o SMA e os modelos autorregressivos (SAR, SEM) reside na estrutura de propagação dos choques estocásticos.</p>
 <ol type="1">
-<li><p>Nos modelos autorregressivos, a dependência é modelada através da inversa de uma matriz de filtro espacial, por exemplo, <span class="math inline">\((\mathbf{I}_n - \lambda \mathbf{W})^{-1}\)</span>. A expansão em <a href="https://pt.wikipedia.org/wiki/S%C3%A9rie_de_Neumann">série de Neumann</a> desta inversa, <span class="math inline">\((\mathbf{I}_n - \lambda \mathbf{W})^{-1} = \mathbf{I}_n + \lambda \mathbf{W} + \lambda^2 \mathbf{W}^2 + \cdots\)</span>, implica que um choque em uma unidade <span class="math inline">\(i\)</span> afeta seus vizinhos diretos (<span class="math inline">\(\lambda \mathbf{W}\)</span>), os vizinhos dos vizinhos (<span class="math inline">\(\lambda^2 \mathbf{W}^2\)</span>), e assim sucessivamente, propagando-se por todo o sistema, ainda que com intensidade decrescente <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>)</span>. Isso caracteriza uma dependência de longo alcance.</p></li>
+<li><p>Nos modelos autorregressivos, a dependência é modelada através da inversa de uma matriz de filtro espacial, por exemplo, <span class="math inline">\((\mathbf{I}_n - \lambda \mathbf{W})^{-1}\)</span>. A expansão em <a href="https://pt.wikipedia.org/wiki/S%C3%A9rie_de_Neumann">série de Neumann</a> desta inversa, <span class="math inline">\((\mathbf{I}_n - \lambda \mathbf{W})^{-1} = \mathbf{I}_n + \lambda \mathbf{W} + \lambda^2 \mathbf{W}^2 + \cdots\)</span>, implica que um choque em uma unidade <span class="math inline">\(i\)</span> afeta seus vizinhos diretos (<span class="math inline">\(\lambda \mathbf{W}\)</span>), os vizinhos dos vizinhos (<span class="math inline">\(\lambda^2 \mathbf{W}^2\)</span>), e assim sucessivamente, propagando-se por todo o sistema, ainda que com intensidade decrescente <span class="citation" data-cites="elhorst2014spatial">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst 2014</a>)</span>. Isso caracteriza uma dependência de longo alcance.</p></li>
 <li><p>No modelo SMA, não há inversão de matriz na definição do erro <span class="math inline">\(\mathbf{u}\)</span>. Um choque <span class="math inline">\(\epsilon_i\)</span> afeta diretamente a unidade <span class="math inline">\(i\)</span> e, através do termo <span class="math inline">\(\lambda \mathbf{W}\boldsymbol{\epsilon}\)</span>, afeta apenas os vizinhos imediatos de <span class="math inline">\(i\)</span> (aqueles para os quais <span class="math inline">\(w_{ij} \neq 0\)</span>). O efeito é contido na primeira ordem de vizinhança; não há mecanismo de retransmissão para unidades mais distantes.</p></li>
 </ol>
 <p>A natureza local do SMA é explicitamente descrita por sua matriz de covariância. Dado que <span class="math inline">\(\mathbf{u} = (\mathbf{I}_n + \lambda \mathbf{W}) \boldsymbol{\epsilon}\)</span>, a matriz de covariância de <span class="math inline">\(\mathbf{u}\)</span> (condicional a <span class="math inline">\(\mathbf{X}\)</span>) é:</p>
@@ -6693,8 +6705,8 @@ Figura&nbsp;4.24: Diagnóstico Tobit: (A) Observado (Censurado), (B) Predito (La
 <p>Os modelos vistos até aqui (CAR, SAR, GNS e seus casos particulares) fundamentam-se na premissa de estacionariedade espacial, assumindo que a relação funcional entre a variável dependente e as variáveis explicativas permanece invariante em todo o domínio geográfico. Por exemplo, ao modelar o preço de imóveis no município de São Paulo, esses modelos pressupõem que o impacto de uma variável (como a área construída) é idêntico em todas as regiões. Contudo, em fenômenos geográficos, essa premissa é frequentemente violada, caracterizando a não estacionariedade ou heterogeneidade espacial <span class="citation" data-cites="brunsdon1996geographically">(<a href="references.html#ref-brunsdon1996geographically" role="doc-biblioref">Brunsdon, Fotheringham, e Charlton 1996</a>)</span>. Na prática, bairros periféricos, como os da Zona Leste (por exemplo, Guaianases, Jardim Ângela e São Mateus), podem apresentar uma valorização marginal menor por metro quadrado, enquanto bairros nobres, como Vila Madalena, Pinheiros, Vila Mariana, Higienópolis, Jardim Paulista e Moema, podem apresentar uma valorização superior devido a fatores de localização e infraestrutura.</p>
 <p><span class="citation" data-cites="sachdeva2022do">Sachdeva, Fotheringham, e Li (<a href="references.html#ref-sachdeva2022do" role="doc-biblioref">2022</a>)</span> demonstram, utilizando modelagem local, que é possível decompor o preço de um imóvel em componentes estruturais e um valor intrínseco da localização (capturado pelo intercepto local), permitindo quantificar quanto se paga apenas por estar em um determinado lugar, <a href="https://pt.wikipedia.org/wiki/Ceteris_paribus">ceteris paribus</a>. A aplicação de modelos globais a processos espacialmente heterogêneos tende a produzir estimativas de parâmetros que representam médias espaciais enganosas, mascarando variações locais relevantes e induzindo a erros de especificação <span class="citation" data-cites="fotheringham2002geographically fotheringham2017multiscale">(<a href="references.html#ref-fotheringham2002geographically" role="doc-biblioref">Binbin Lu et al. 2014</a>; <a href="references.html#ref-fotheringham2017multiscale" role="doc-biblioref">Fotheringham, Yang, e Kang 2017</a>)</span>.</p>
 <p>Para abordar esta limitação, desenvolveram-se abordagens de modelagem local, entre as quais a Regressão Geograficamente Ponderada (GWR) e a Regressão Geograficamente Ponderada Multiescalar (MGWR).</p>
-<section id="regressão-geograficamente-ponderada-gwr" class="level3" data-number="4.15.1">
-<h3 data-number="4.15.1" class="anchored" data-anchor-id="regressão-geograficamente-ponderada-gwr"><span class="header-section-number">4.15.1</span> Regressão Geograficamente Ponderada (GWR)</h3>
+<section id="sec-GWR" class="level3" data-number="4.15.1">
+<h3 data-number="4.15.1" class="anchored" data-anchor-id="sec-GWR"><span class="header-section-number">4.15.1</span> Regressão Geograficamente Ponderada (GWR)</h3>
 <p>A Regressão Geograficamente Ponderada (GWR) é uma técnica de análise espacial local que estende o modelo de regressão linear clássico, permitindo que os coeficientes variem continuamente no espaço. Em vez de estimar um único conjunto de parâmetros globais <span class="math inline">\(\boldsymbol{\beta}\)</span>, a GWR estima um conjunto distinto de parâmetros <span class="math inline">\(\boldsymbol{\beta}(u_i, v_i)\)</span> para cada localização <span class="math inline">\(i\)</span> da amostra <span class="citation" data-cites="fotheringham2002geographically">(<a href="references.html#ref-fotheringham2002geographically" role="doc-biblioref">Binbin Lu et al. 2014</a>)</span>.</p>
 <p>O modelo GWR para uma observação na localização <span class="math inline">\(i\)</span>, com coordenadas <span class="math inline">\((u_i, v_i)\)</span>, é expresso por:</p>
 <p><span class="math display">\[y_i = \beta_0(u_i, v_i) + \sum_{k=1}^{p} \beta_k(u_i, v_i) x_{ik} + \epsilon_i\]</span></p>
@@ -7388,10 +7400,10 @@ da Silva, Anderson R., e A. Stewart Fotheringham. 2016. <span>“The multiple te
 da Silva, Anderson R., e Flávio F. Mendes. 2018. <span>“On comparing some algorithms for finding the optimal bandwidth in geographically weighted regression”</span>. <em>Applied Soft Computing</em> 73: 943–57.
 </div>
 <div id="ref-elhorst2014spatial" class="csl-entry" role="listitem">
-Elhorst, J Paul et al. 2014. <em>Spatial econometrics: from cross-sectional data to spatial panels</em>. Vol. 479. Springer.
+Elhorst, J Paul. 2014. <span>“Spatial econometrics: from cross-sectional data to spatial panels”</span>. <em>Springer</em>.
 </div>
 <div id="ref-elhorst2022dynamic" class="csl-entry" role="listitem">
-Elhorst, J Paul. 2022. <span>“The dynamic general nesting spatial econometric model for spatial panels with common factors: Further raising the bar”</span>. <em>Review of Regional Research</em> 42 (3): 249–67.
+———. 2022. <span>“The dynamic general nesting spatial econometric model for spatial panels with common factors: Further raising the bar”</span>. <em>Review of Regional Research</em> 42 (3): 249–67.
 </div>
 <div id="ref-fleming2004techniques" class="csl-entry" role="listitem">
 Fleming, Mark M. 2004. <span>“Techniques for estimating spatially dependent discrete choice models”</span>. Em <em>Advances in spatial econometrics: methodology, tools and applications</em>, 145–68. Springer.
@@ -7562,7 +7574,7 @@ Rue, Havard, e Leonhard Held. 2005. <em>Gaussian Markov random fields: theory an
 Rue, Håvard, e Leonhard Held. 2005. <em>Gaussian Markov Random Fields: Theory and Applications</em>. Chapman &amp; Hall/CRC Monographs on Statistics &amp; Applied Probability. Boca Raton: Chapman; Hall/CRC.
 </div>
 <div id="ref-rue2009approximate" class="csl-entry" role="listitem">
-Rue, Håvard, Sara Martino, e Nicolas Chopin. 2009. <span>“Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations”</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 71 (2): 319–92.
+Rue, Håvard, Sara Martino, e Nicolas Chopin. 2009. <span>“Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations”</span>. <em>Journal of the royal statistical society: Series b (statistical methodology)</em> 71 (2): 319–92.
 </div>
 <div id="ref-rue2017bayesian" class="csl-entry" role="listitem">
 Rue, Håvard, Andrea Riebler, Sigrunn H Sørbye, Janine B Illian, Daniel P Simpson, e Finn K Lindgren. 2017. <span>“Bayesian computing with INLA: a review”</span>. <em>Annual Review of Statistics and Its Application</em> 4 (1): 395–421.
@@ -7616,7 +7628,7 @@ Whittle, Peter. 1954. <span>“On stationary processes in the plane”</span>. <
 Wilhelm, Stefan, e Miguel Godinho de Matos. 2013. <span>“Estimating spatial probit models in R”</span>.
 </div>
 <div id="ref-wu2018multiscale" class="csl-entry" role="listitem">
-Wu, Chengdong, Feng Ren, Wei Hu, e Qingyun Du. 2019. <span>“Multiscale geographically and temporally weighted regression: Exploring the spatiotemporal determinants of housing prices”</span>. <em>International Journal of Geographical Information Science</em> 33 (3): 489–511. <a href="https://doi.org/10.1080/13658816.2018.1528246">https://doi.org/10.1080/13658816.2018.1528246</a>.
+Wu, Chao, Fu Ren, Wei Hu, e Qingyun Du. 2019. <span>“Multiscale geographically and temporally weighted regression: exploring the spatiotemporal determinants of housing prices”</span>. <em>International Journal of Geographical Information Science</em> 33 (3): 489–511.
 </div>
 <div id="ref-yang2011extension" class="csl-entry" role="listitem">
 Yang, Wenbai, A. Stewart Fotheringham, e Paul Harris. 2011. <span>“An Extension of Geographically Weighted Regression with Flexible Bandwidths”</span>. Em <em>Proceedings of an International Conference on Spatial Analysis and Modelling</em>. St Andrews, Scotland, UK.

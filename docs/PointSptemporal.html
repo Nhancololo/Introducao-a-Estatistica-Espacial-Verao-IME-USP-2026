@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Processos Pontuais Espaço-Temporais – Introdução à Estatística Espacial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./STdados_Area.html" rel="next">
+<link href="./gstemporal.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./PointSptemporal.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introdução à Estatística Espacial</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Introdução ao R/Rstudio</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Fundamentos da Estatística Espacial</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Geostatística</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./geostat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Dados de Área (Lattice)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Processos Pontuais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./point_process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Processos Pontuais</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Espaço-Temporal</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./PointSptemporal.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./STdados_Area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Recursos Computacionais Complementares</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências Bibliográficas</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#definição-e-representação" id="toc-definição-e-representação" class="nav-link active" data-scroll-target="#definição-e-representação"><span class="header-section-number">7.0.1</span> Definição e Representação</a></li>
+  <li><a href="#sec-proc_pont_st_esda" id="toc-sec-proc_pont_st_esda" class="nav-link" data-scroll-target="#sec-proc_pont_st_esda"><span class="header-section-number">7.1</span> Análise Exploratória de Processos Pontuais Espaço-Temporais (ST-ESDA)</a>
+  <ul class="collapse">
+  <li><a href="#pré-processamento-e-harmonização-de-dados" id="toc-pré-processamento-e-harmonização-de-dados" class="nav-link" data-scroll-target="#pré-processamento-e-harmonização-de-dados"><span class="header-section-number">7.1.1</span> Pré-processamento e Harmonização de Dados</a></li>
+  </ul></li>
+  <li><a href="#intensidade-espaço-temporal-lambdast" id="toc-intensidade-espaço-temporal-lambdast" class="nav-link" data-scroll-target="#intensidade-espaço-temporal-lambdast"><span class="header-section-number">7.2</span> Intensidade espaço-temporal <span class="math inline">\(\lambda(s,t)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#estimadores-não-paramétricos" id="toc-estimadores-não-paramétricos" class="nav-link" data-scroll-target="#estimadores-não-paramétricos"><span class="header-section-number">7.2.1</span> Estimadores Não Paramétricos</a></li>
+  </ul></li>
+  <li><a href="#modelos-de-poisson-não-homogêneo" id="toc-modelos-de-poisson-não-homogêneo" class="nav-link" data-scroll-target="#modelos-de-poisson-não-homogêneo"><span class="header-section-number">7.3</span> Modelos de Poisson não homogêneo</a></li>
+  <li><a href="#sec-proc_pont_st_seg_ordem" id="toc-sec-proc_pont_st_seg_ordem" class="nav-link" data-scroll-target="#sec-proc_pont_st_seg_ordem"><span class="header-section-number">7.4</span> Dependência e interação espaço-tempo</a></li>
+  <li><a href="#sec-proc-pont-st-modelos" id="toc-sec-proc-pont-st-modelos" class="nav-link" data-scroll-target="#sec-proc-pont-st-modelos"><span class="header-section-number">7.5</span> Modelos paramétricos espaço-temporais</a>
+  <ul class="collapse">
+  <li><a href="#processos-de-poisson-espaço-temporais-não-homogêneos" id="toc-processos-de-poisson-espaço-temporais-não-homogêneos" class="nav-link" data-scroll-target="#processos-de-poisson-espaço-temporais-não-homogêneos"><span class="header-section-number">7.5.1</span> Processos de Poisson Espaço-Temporais não homogêneos</a></li>
+  <li><a href="#processos-de-cox-log-gaussianos-st-lgcp" id="toc-processos-de-cox-log-gaussianos-st-lgcp" class="nav-link" data-scroll-target="#processos-de-cox-log-gaussianos-st-lgcp"><span class="header-section-number">7.5.2</span> Processos de Cox Log-Gaussianos (ST-LGCP)</a></li>
+  </ul></li>
+  <li><a href="#processos-auto-excitáveis-hawkes-espaço-temporal" id="toc-processos-auto-excitáveis-hawkes-espaço-temporal" class="nav-link" data-scroll-target="#processos-auto-excitáveis-hawkes-espaço-temporal"><span class="header-section-number">7.6</span> Processos Auto-Excitáveis (Hawkes Espaço-Temporal)</a></li>
+  <li><a href="#prática-no-r" id="toc-prática-no-r" class="nav-link" data-scroll-target="#prática-no-r"><span class="header-section-number">7.7</span> Prática no R</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./PointSptemporal.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-proc-pont-st" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>No <a href="point_process.html" class="quarto-xref"><span>Capítulo 5</span></a>, exploramos a configuração de eventos cujas localizações espaciais <span class="math inline">\(s_i \in W\)</span> eram tratadas como estáticas, representando uma realização pontual em um recorte temporal fixo. Entretanto, tal como discutido na transição da geoestatística, a maioria dos processos pontuais de interesse científico desde a propagação de epidemias e a ocorrência de crimes até a sismicidade possui uma dinâmica intrínseca. Onde um evento ocorre é frequentemente indissociável de quando ele ocorre.</p>
+<p>Nesta seção, avançamos para o estudo dos Processos Pontuais Espaço-Temporais (STPP), onde o objeto de análise é o par <span class="math inline">\((s_i, t_i)\)</span>, representando a localização e o instante de um evento. De acordo com <span class="citation" data-cites="gonzalez2016spatio">Jonatan A. González et al. (<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">2016</a>)</span> e <span class="citation" data-cites="schoenberg2002point">Schoenberg, Brillinger, e Guttorp (<a href="references.html#ref-schoenberg2002point" role="doc-biblioref">2002</a>)</span>, essa transição exige que abandonemos a visão bidimensional para adotar um domínio misto <span class="math inline">\(W \times T\)</span>, onde <span class="math inline">\(W \subset \mathbb{R}^2\)</span> é a janela espacial e <span class="math inline">\(T \subset \mathbb{R}\)</span> é o intervalo temporal. É fundamental ressaltar, como adverte <span class="citation" data-cites="diggle2013statistical">Diggle (<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">2013</a>)</span>, que a geometria deste domínio não é puramente euclidiana em <span class="math inline">\(\mathbb{R}^3\)</span>: o tempo possui uma ordem causal e unidades distintas das espaciais, o que impede que o tratemos simplesmente como uma terceira dimensão geométrica.</p>
+<section id="definição-e-representação" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="definição-e-representação"><span class="header-section-number">7.0.1</span> Definição e Representação</h3>
+<p>Um processo pontual espaço-temporal <span class="math inline">\(N\)</span> é definido como uma medida aleatória sobre um subconjunto do espaço-tempo. Para qualquer região <span class="math inline">\(A \subseteq W\)</span> e intervalo <span class="math inline">\(B \subseteq T\)</span>, <span class="math inline">\(N(A \times B)\)</span> representa o número de pontos que caem no cilindro espácio-temporal definido por estas fronteiras <span class="citation" data-cites="gonzalez2016spatio schoenberg2002point">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>; <a href="references.html#ref-schoenberg2002point" role="doc-biblioref">Schoenberg, Brillinger, e Guttorp 2002</a>)</span>.</p>
+<p>A caracterização fundamental de um STPP é feita através da sua intensidade de primeira ordem <span class="math inline">\(\lambda(s, t)\)</span>. Enquanto na vertente puramente espacial a intensidade media pontos por área, aqui ela define a taxa esperada de eventos por unidade de volume espácio-temporal <span class="citation" data-cites="sun2014lecture">(<a href="references.html#ref-sun2014lecture" role="doc-biblioref">Sun 2014</a>)</span>:</p>
+<p><span id="eq-intensidade-st"><span class="math display">\[\lambda(s, t) = \lim_{|ds \times dt| \to 0} \frac{\mathbb{E}[N(ds \times dt)]}{|ds||dt|} \tag{7.1}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbb{E}[N(ds \times dt)]\)</span> é o número esperado de pontos em uma região infinitesimal ao redor de <span class="math inline">\((s, t)\)</span>.</p></li>
+<li><p><span class="math inline">\(|ds|\)</span> representa a área da vizinhança espacial infinitesimal.</p></li>
+<li><p><span class="math inline">\(|dt|\)</span> representa a duração do intervalo temporal infinitesimal.</p></li>
+</ul>
+<p>Seguindo a taxonomia proposta por <span class="citation" data-cites="gonzalez2016spatio">Jonatan A. González et al. (<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">2016</a>)</span>, os processos pontuais espaço-temporais podem ser classificados em três grandes famílias, dependendo da natureza do fenômeno:</p>
+<ul>
+<li><p>Eventos Instantâneos (Snapshots): Eventos que ocorrem em um ponto fixo no tempo e no espaço e não possuem duração (ex: epicentros de terremotos, disparos criminais). Este é o foco principal da modelagem via intensidades condicionais <span class="citation" data-cites="ogata1998space">(<a href="references.html#ref-ogata1998space" role="doc-biblioref">Ogata 1998</a>)</span>.</p></li>
+<li><p>Processos de Nascimento e Morte: Onde os pontos surgem, permanecem por um tempo e depois são removidos (ex: árvores em uma floresta ou indivíduos em um estudo epidemiológico).</p></li>
+<li><p>Trajetórias: Onde os objetos se movem continuamente, gerando caminhos <span class="math inline">\(Y_i(t) \in W\)</span> (ex: monitoramento de animais via GPS).</p></li>
+</ul>
+<p>Para representar a vizinhança de um evento no espaço-tempo, não utilizamos esferas 3D, mas sim a vizinhança cilíndrica <span class="math inline">\(B[(s, t), r, h]\)</span>, definida por <span class="citation" data-cites="gonzalez2016spatio">Jonatan A. González et al. (<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">2016</a>)</span> como:</p>
+<p><span class="math display">\[B[(s, t), r, h] = \{ (s', t') : \|s - s'\| \le r, |t - t'| \le h \}\]</span></p>
+<p>Esta métrica respeita a separação física entre a distância euclidiana espacial <span class="math inline">\(r\)</span> e o lag temporal <span class="math inline">\(h\)</span>.</p>
+<p>Uma das hipóteses mais cruciais na modelagem inicial de STPP é a separabilidade de primeira ordem. Um processo é dito separável se a sua intensidade puder ser decomposta de forma multiplicativa <span class="citation" data-cites="gonzalez2024doubly sun2014lecture">(<a href="references.html#ref-gonzalez2024doubly" role="doc-biblioref">Jonatan A. González et al. 2024</a>; <a href="references.html#ref-sun2014lecture" role="doc-biblioref">Sun 2014</a>)</span>:</p>
+<p><span class="math display">\[\lambda(s, t) = \lambda_1(s) \lambda_2(t)\]</span></p>
+<p>Nesta formulação, <span class="math inline">\(\lambda_1(s)\)</span> captura o padrão espacial estável (ex: a densidade populacional de uma cidade) e <span class="math inline">\(\lambda_2(t)\)</span> captura a tendência temporal global (ex: sazonalidade ou ciclos semanais). Contudo, <span class="citation" data-cites="medialdea2025analysis">Medialdea Villanueva (<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">2025</a>)</span> e <span class="citation" data-cites="siino2018joint">Siino, Adelfio, e Mateu (<a href="references.html#ref-siino2018joint" role="doc-biblioref">2018</a>)</span> enfatizam que, embora matematicamente conveniente, a separabilidade falha em capturar interações dinâmicas, como a propagação de um incêndio florestal ou o contágio de uma doença, onde o padrão espacial muda agressivamente com o tempo.</p>
+</section>
+<section id="sec-proc_pont_st_esda" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-proc_pont_st_esda"><span class="header-section-number">7.1</span> Análise Exploratória de Processos Pontuais Espaço-Temporais (ST-ESDA)</h2>
+<p>A exploração visual de Processos Pontuais Espaço-Temporais (STPP) é uma etapa crítica que precede a modelagem formal, permitindo diagnosticar a estrutura de dependência e a presença de interações dinâmicas. Diferente da vertente geoestatística, onde se analisa a continuidade de um valor, na ST-ESDA de pontos o foco recai sobre a densidade de ocorrências e a configuração geométrica dos eventos no domínio <span class="math inline">\(W \times T\)</span>.</p>
+<p><strong>O Cubo Espaço-Tempo</strong></p>
+<p>A representação fundamental de um STPP é o Cubo Espaço-Tempo (3D). Nesta construção, as coordenadas geográficas <span class="math inline">\((x, y)\)</span> formam a base, e o eixo vertical <span class="math inline">\(Z\)</span> representa o tempo <span class="math inline">\(t\)</span>. De acordo com <span class="citation" data-cites="diggle2005spatio">Diggle (<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">2005</a>)</span> e <span class="citation" data-cites="schoenberg2002point">Schoenberg, Brillinger, e Guttorp (<a href="references.html#ref-schoenberg2002point" role="doc-biblioref">2002</a>)</span>, essa visualização permite identificar imediatamente nuvens de pontos que sinalizam agrupamentos espaço-temporais.</p>
+<p>Surtos localizados aparecem como colunas densas, enquanto eventos puramente aleatórios (Poisson) assemelham-se a ruído uniformemente distribuído no volume. No R, o pacote <code>stpp</code> <span class="citation" data-cites="gabriel2013stpp">(<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">Gabriel, Rowlingson, e Diggle 2013</a>)</span> permite a manipulação desses objetos e a visualização via <code>stan()</code>, que utiliza a biblioteca <code>rgl</code> para interatividade tridimensional.</p>
+<p><strong>Dinâmica Temporal e Curvas de Acumulação</strong></p>
+<p>Para diagnosticar a tendência temporal global, a ferramenta primária é a curva cumulativa de eventos <span class="math inline">\(N(t)\)</span>. Conforme discutido por <span class="citation" data-cites="rasmussen_temporal">(<a href="references.html#ref-rasmussen_temporal" role="doc-biblioref"><strong>rasmussen_temporal?</strong></a>)</span> e observado nos dados de epidemias de <span class="citation" data-cites="diggle2005spatio">Diggle (<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">2005</a>)</span>, um processo de Poisson homogêneo no tempo resulta em uma reta. Desvios para formatos em “S” (sigmoides) indicam processos de aceleração, típicos de mecanismos auto-excitáveis (<code>Hawkes</code>), onde um evento gera réplicas próximas, como terremotos <span class="citation" data-cites="ogata1998space">(<a href="references.html#ref-ogata1998space" role="doc-biblioref">Ogata 1998</a>)</span> ou contágio criminal <span class="citation" data-cites="mohler2011self">(<a href="references.html#ref-mohler2011self" role="doc-biblioref">Mohler et al. 2011</a>)</span>.</p>
+<p><strong>Projeções de Hovmöller e Snapshots de Intensidade</strong></p>
+<p>Adaptando o rigor da geoestatística espaço-temporal (ver <a href="gstemporal.html" class="quarto-xref"><span>Capítulo 6</span></a>), utilizamos os diagramas de Hovmöller para detectar a propagação geográfica. Ao colapsar uma das dimensões espaciais (ex: longitude) e plotar a outra (latitude) contra o tempo, identificamos se a densidade de eventos está se deslocando (ex: uma frente epidêmica ou o espalhamento de um incêndio) <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p>
+<p>Complementarmente, <span class="citation" data-cites="gonzalez2023non">Jonatan A. González e Moraga (<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">2023</a>)</span> sugerem a técnica de Snapshots de Intensidade. Em vez de uma única estimativa de kernel espacial, o tempo é fatiado em janelas <span class="math inline">\([t_k, t_{k+1}]\)</span>, e para cada janela calcula-se a intensidade <span class="math inline">\(\hat{\lambda}(s)\)</span> <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>:</p>
+<p><span id="eq-kernel-st"><span class="math display">\[\hat{\lambda}(s, t) = \sum_{i=1}^{n} \kappa_\epsilon(s - s_i) \kappa_\delta(t - t_i) \tag{7.2}\]</span></span></p>
+<p>Onde <span class="math inline">\(\kappa_\epsilon\)</span> e <span class="math inline">\(\kappa_\delta\)</span> são os kernels espacial e temporal, respectivamente. Essa técnica permite observar a dissipação ou o surgimento de novos focos de risco.</p>
+<section id="pré-processamento-e-harmonização-de-dados" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="pré-processamento-e-harmonização-de-dados"><span class="header-section-number">7.1.1</span> Pré-processamento e Harmonização de Dados</h3>
+<p>Antes da análise, os dados brutos exigem um tratamento para garantir que as premissas de um processo pontual ordenado (<code>orderly process</code>) sejam respeitadas <span class="citation" data-cites="diggle2005spatio">(<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">Diggle 2005</a>)</span>:</p>
+<ul>
+<li><p>Tratamento de Duplicatas: Processos pontuais não permitem múltiplos eventos no mesmo local e tempo exatos. Duplicatas espaciais (ex: vários crimes no mesmo edifício) podem exigir um pequeno <code>jittering</code> (perturbação nas coordenadas) para viabilizar estimadores de segunda ordem <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p></li>
+<li><p>Harmonização Temporal: Conversão de fusos horários e unidades. <span class="citation" data-cites="gabriel2013stpp">Gabriel, Rowlingson, e Diggle (<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">2013</a>)</span> recomenda a conversão de datas para formatos numéricos contínuos para facilitar o cálculo de lags temporais.</p></li>
+<li><p>Binning e Cadência: A escolha do passo temporal (ex: diário, semanal) e da malha espacial é crucial. Um passo muito fino gera excesso de zeros (esparsidade), dificultando a convergência de modelos como o LGCP <span class="citation" data-cites="diggle2013statistical">(<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>)</span>. Por outro lado, um passo muito largo mascara interações de curto alcance, como o efeito <em>near-repeat</em> em crimes <span class="citation" data-cites="mohler2011self">(<a href="references.html#ref-mohler2011self" role="doc-biblioref">Mohler et al. 2011</a>)</span>.</p></li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stpp, viridis, splancs, ggplot2, ragg)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Utilizando o conjunto de dados da febre aftosa (fmd)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(fmd)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(northcumbria)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fmd_st <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd[,<span class="dv">1</span>], fmd[,<span class="dv">2</span>], fmd[,<span class="dv">3</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot do Cubo Espaço-Tempo (Projeção estática)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># O tempo é o eixo vertical</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fmd_st) </span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span>(<span class="at">main =</span> <span class="st">"Cubo Espaço-Tempo: Febre Aftosa"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Histograma Espaço-Tempo (Binning)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Útil para visualizar a densidade em células discretas</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>st_hist <span class="ot">&lt;-</span> <span class="cf">function</span>(pts) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pts[,<span class="dv">3</span>], <span class="at">breaks =</span> <span class="st">"FD"</span>, <span class="at">main =</span> <span class="st">"Contagens Temporais (Bursts)"</span>, </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"Tempo (Dias)"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">st_hist</span>(fmd_st)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">animation</span>(fmd_st, <span class="at">runtime =</span> <span class="dv">15</span>, <span class="at">cex =</span> <span class="fl">0.7</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(scatterplot3d)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>s3d <span class="ot">&lt;-</span> <span class="fu">scatterplot3d</span>(fmd_st[,<span class="dv">1</span>], fmd_st[,<span class="dv">2</span>], fmd_st[,<span class="dv">3</span>],</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">color =</span> <span class="fu">viridis</span>(<span class="dv">100</span>)[<span class="fu">as.numeric</span>(<span class="fu">cut</span>(fmd_st[,<span class="dv">3</span>], <span class="dv">100</span>))],</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                    <span class="at">type =</span> <span class="st">"h"</span>,                    </span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">main =</span> <span class="st">"Cubo Espaço-Tempo: Febre Aftosa"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">xlab =</span> <span class="st">"Longitude (X)"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">ylab =</span> <span class="st">"Latitude (Y)"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">zlab =</span> <span class="st">"Tempo (Dias)"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                    <span class="at">angle =</span> <span class="dv">45</span>,                    </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                    <span class="at">grid =</span> <span class="cn">TRUE</span>, <span class="at">box =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>s3d<span class="sc">$</span><span class="fu">plane3d</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="at">lty =</span> <span class="st">"dotted"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="intensidade-espaço-temporal-lambdast" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="intensidade-espaço-temporal-lambdast"><span class="header-section-number">7.2</span> Intensidade espaço-temporal <span class="math inline">\(\lambda(s,t)\)</span></h2>
+<p>A análise de processos pontuais espaço-temporais (STPP) inicia-se, pela caracterização das suas propriedades de primeira ordem. Enquanto no caso puramente espacial ( <a href="point_process.html" class="quarto-xref"><span>Capítulo 5</span></a>) focamos na densidade de pontos por unidade de área, no domínio <span class="math inline">\(W \times T\)</span> a atenção volta-se para a taxa de ocorrência de eventos em um volume infinitesimal de espaço-tempo <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p>
+<p>A função intensidade <span class="math inline">\(\lambda(s, t)\)</span> representa o número esperado de eventos por unidade de área e unidade de tempo em uma vizinhança infinitesimal do ponto <span class="math inline">\((s, t) \in W \times T\)</span>. Formalmente, ela é definida como o limite da esperança matemática da medida de contagem <span class="math inline">\(N\)</span> sobre um volume infinitesimal dividido pela magnitude desse volume <span class="citation" data-cites="sun2014lecture schoenberg2002point">(<a href="references.html#ref-sun2014lecture" role="doc-biblioref">Sun 2014</a>; <a href="references.html#ref-schoenberg2002point" role="doc-biblioref">Schoenberg, Brillinger, e Guttorp 2002</a>)</span>:</p>
+<p><span id="eq-def-lambda-st"><span class="math display">\[\lambda(s, t) = \lim_{|ds \times dt| \to 0} \frac{\mathbb{E}[N(ds \times dt)]}{|ds||dt|} \tag{7.3}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(N(ds \times dt)\)</span> é o número de eventos em uma região espacial <span class="math inline">\(ds\)</span> ao redor de <span class="math inline">\(s\)</span> e intervalo de tempo <span class="math inline">\(dt\)</span> ao redor de <span class="math inline">\(t\)</span>.</p></li>
+<li><p><span class="math inline">\(|ds|\)</span> e <span class="math inline">\(|dt|\)</span> denotam, respectivamente, a medida de Lebesgue (área e duração) de tais intervalos.</p></li>
+</ul>
+<p>A intensidade captura a propensão de um evento ocorrer. Um processo é dito homogêneo se <span class="math inline">\(\lambda(s, t) = \lambda\)</span> (constante em todo o domínio), o que implica em uma distribuição uniforme de eventos sob a hipótese de independência (Processo de Poisson). No entanto, na prática, a maioria dos fenômenos exibe inhomogeneidade, onde <span class="math inline">\(\lambda(s, t)\)</span> varia sistematicamente em função da localização e do tempo <span class="citation" data-cites="diggle2013statistical">(<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>)</span>.</p>
+<section id="estimadores-não-paramétricos" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="estimadores-não-paramétricos"><span class="header-section-number">7.2.1</span> Estimadores Não Paramétricos</h3>
+<p>Quando não se dispõe de conhecimento prévio sobre a forma funcional da intensidade, recorre-se a estimadores não paramétricos, sendo o método de Kernel o mais difundido.</p>
+<p><strong>Kernel Espaço-Temporal</strong></p>
+<p>O estimador de kernel para STPP é uma generalização da densidade de kernel bidimensional. A intensidade em um ponto arbitrário <span class="math inline">\((s, t)\)</span> é estimada como a soma ponderada das distâncias espaciais e temporais de todos os <span class="math inline">\(n\)</span> eventos observados <span class="citation" data-cites="gonzalez2023non gonzalez2016spatio">(<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">Jonatan A. González e Moraga 2023</a>; <a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>:</p>
+<p><span id="eq-kernel-st-estim"><span class="math display">\[\hat{\lambda}(s, t) = \sum_{i=1}^{n} \frac{\kappa_{\epsilon}(s - s_i)}{e_s(s_i)} \frac{\kappa_{\delta}(t - t_i)}{e_t(t_i)} \tag{7.4}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\kappa_{\epsilon}\)</span> e <span class="math inline">\(\kappa_{\delta}\)</span> são as funções de densidade kernel (usualmente Gaussianas ou de Quartic) com largura de banda (bandwidth) espacial <span class="math inline">\(\epsilon\)</span> e temporal <span class="math inline">\(\delta\)</span>.</p></li>
+<li><p><span class="math inline">\(e_s(s_i)\)</span> e <span class="math inline">\(e_t(t_i)\)</span> são fatores de correção de borda (ex: correção de Jones-Diggle) que compensam a perda de massa do kernel nas fronteiras de <span class="math inline">\(W \times T\)</span> (ver <a href="point_process.html" class="quarto-xref"><span>Capítulo 5</span></a>).</p></li>
+</ul>
+<p>A escolha de kernels pode ser separável (como o produto acima) ou anisotrópica, onde as dimensões são tratadas conjuntamente através de uma métrica de distância ajustada, embora o produto de kernels seja preferido pela interpretabilidade e facilidade computacional <span class="citation" data-cites="gabriel2013stpp">(<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">Gabriel, Rowlingson, e Diggle 2013</a>)</span>.</p>
+<p><strong>Escolha da Largura de Banda (Bandwidth)</strong></p>
+<p>O desempenho do estimador de kernel depende de <span class="math inline">\(\epsilon\)</span> e <span class="math inline">\(\delta\)</span>.</p>
+<ul>
+<li><p>Heurísticas: Regras baseadas na distribuição dos dados, como a regra de Scott ou a de Silverman <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p></li>
+<li><p>Validação Cruzada (Cross-validation): Minimiza critérios como o erro quadrático médio (MSE) ou maximiza a verossimilhança de deixar-um-fora (leave-one-out likelihood). Como discutido por <span class="citation" data-cites="gonzalez2023non">Jonatan A. González e Moraga (<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">2023</a>)</span>, este último é robusto mas computacionalmente intensivo em grandes conjuntos de dados.</p></li>
+</ul>
+<p><strong>Estimadores Separáveis</strong></p>
+<p>Sob a hipótese de que o padrão espacial é invariante ao longo do tempo (apenas sua magnitude global muda), o estimador pode ser simplificado como o produto das intensidades marginais <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>:</p>
+<p><span id="eq-estimador-separavel"><span class="math display">\[\hat{\lambda}(s, t) = \frac{\hat{\lambda}_{space}(s) \hat{\lambda}_{time}(t)}{n} \tag{7.5}\]</span></span></p>
+<p>Aqui, <span class="math inline">\(\hat{\lambda}_{space}(s)\)</span> é a intensidade espacial acumulada (ignorando o tempo) e <span class="math inline">\(\hat{\lambda}_{time}(t)\)</span> é a intensidade temporal global.</p>
+<p><strong>Testes e Diagnóstico de Separabilidade</strong></p>
+<p>A separabilidade é uma premissa que se ela for rejeitada, modelos simples não serão suficientes para explicar os dados <span class="citation" data-cites="medialdea2025analysis">(<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">Medialdea Villanueva 2025</a>)</span>.</p>
+<p>A separabilidade implica que <span class="math inline">\(\lambda(s, t) = \lambda_1(s)\lambda_2(t)\)</span>. Fisicamente, significa que a localização de um surto de doença ou crime não se desloca no mapa ao longo do tempo.</p>
+<p>O teste baseado na estatística <span class="math inline">\(\chi^2\)</span> (qui-quadrado), onde o domínio <span class="math inline">\(W \times T\)</span> é dividido em células (bins). Compara-se o número de pontos observados em cada bin com o esperado sob o produto das margens <span class="citation" data-cites="gonzalez2023non">(<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">Jonatan A. González e Moraga 2023</a>)</span>.</p>
+<p>Para validar a significância, simula-se <span class="math inline">\(m\)</span> vezes um processo de Poisson separável com as intensidades marginais estimadas. O p-valor é calculado comparando a estatística dos dados reais com a distribuição gerada pelas simulações.</p>
+</section>
+</section>
+<section id="modelos-de-poisson-não-homogêneo" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="modelos-de-poisson-não-homogêneo"><span class="header-section-number">7.3</span> Modelos de Poisson não homogêneo</h2>
+<p>Para explicar a variação da intensidade por meio de fatores externos, utilizamos modelos paramétricos conhecidos como regressões de intensidade <span class="citation" data-cites="diggle2005spatio">(<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">Diggle 2005</a>)</span>.</p>
+<p>Assume-se que <span class="math inline">\(\lambda(s, t)\)</span> segue uma forma log-linear associada a um vetor de covariáveis <span class="math inline">\(Z(s, t)\)</span> <span class="citation" data-cites="gonzalez2024doubly">(<a href="references.html#ref-gonzalez2024doubly" role="doc-biblioref">Jonatan A. González et al. 2024</a>)</span>:</p>
+<p><span id="eq-regressao-lambda"><span class="math display">\[\log \lambda(s, t) = \beta_0 + \sum_{k=1}^{p} \beta_k Z_k(s, t) + \text{offset}(s) \tag{7.6}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\beta_0\)</span>: Intercepto representando a intensidade de fundo.</p></li>
+<li><p><span class="math inline">\(Z_k(s, t)\)</span>: Covariáveis que podem variar no espaço e tempo (ex: temperatura diária, proximidade de infraestrutura).</p></li>
+<li><p>Offsets: Termos conhecidos (como log-densidade populacional) que ajustam a intensidade base sem serem estimados <span class="citation" data-cites="diggle2005spatio">(<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">Diggle 2005</a>)</span>.</p></li>
+<li><p>Sazonalidade: Modelada via regressão harmônica, usando termos de seno e cosseno para capturar ciclos periódicos <span class="citation" data-cites="medialdea2025analysis">(<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">Medialdea Villanueva 2025</a>)</span>:</p></li>
+</ul>
+<p><span class="math inline">\(\beta_{sin} \sin(2\pi t / \omega) + \beta_{cos} \cos(2\pi t / \omega)\)</span>.</p>
+<p><strong>Exemplo:</strong> Considere o caso dos incêndios florestais no Nepal <span class="citation" data-cites="medialdea2025analysis">(<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">Medialdea Villanueva 2025</a>)</span>. A intensidade não é apenas espacialmente heterogênea devido à altitude, mas temporalmente dinâmica devido ao clima.</p>
+<p>Um modelo robusto para este fenômeno incluiria:</p>
+<ul>
+<li><p>Componente Espacial Estática: Distância a estradas ou elevação.</p></li>
+<li><p>Componente Temporal Dinâmica: Velocidade do vento, precipitação e temperatura média do dia.</p></li>
+</ul>
+<p>A equação de predição resultante no modelo IPP (Inhomogeneous Poisson Process) seria:</p>
+<p><span class="math display">\[\lambda(s, t) = \exp \{ \beta_0 + \beta_1 \text{Vento}(t) + \beta_2 \text{Temp}(t) + \beta_3 \text{Sazonalidade}(t) + f(s) \}\]</span></p>
+<p>Onde <span class="math inline">\(f(s)\)</span> pode ser um termo spline espacial (GAM) para capturar o efeito da geografia. Segundo <span class="citation" data-cites="medialdea2025analysis">Medialdea Villanueva (<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">2025</a>)</span>, a inclusão dessas covariáveis climáticas dinâmicas é o que permite transitar de um modelo meramente descritivo para um modelo preditivo de risco, capturando a interação que a hipótese de separabilidade ignoraria.</p>
+</section>
+<section id="sec-proc_pont_st_seg_ordem" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-proc_pont_st_seg_ordem"><span class="header-section-number">7.4</span> Dependência e interação espaço-tempo</h2>
+<p>Enquanto a intensidade de primeira ordem (<span class="math inline">\(\lambda\)</span>) descreve a densidade média de eventos no domínio <span class="math inline">\(W \times T\)</span>, as propriedades de segunda ordem investigam a correlação entre pares de eventos. Elas permitem responder se a ocorrência de um fenômeno em uma coordenada <span class="math inline">\((s, t)\)</span> aumenta ou diminui a probabilidade de outros eventos ocorrerem nas proximidades espaciais e temporais <span class="citation" data-cites="gonzalez2016spatio diggle2013statistical">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>; <a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>)</span>.</p>
+<p><strong>Intensidade de Segunda Ordem e Correlação de Pares</strong></p>
+<p>O ponto de partida teórico é a intensidade de segunda ordem <span class="math inline">\(\lambda^{(2)}(\xi_i, \xi_j)\)</span>, que define a densidade conjunta de encontrar dois eventos nos locais <span class="math inline">\(\xi_i = (s_i, t_i)\)</span> e <span class="math inline">\(\xi_j = (s_j, t_j)\)</span>. De acordo com <span class="citation" data-cites="gonzalez2016spatio">Jonatan A. González et al. (<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">2016</a>)</span>, uma forma mais interpretável de descrever esta relação é a função de correlação de pares espaço-temporal (PCF<span class="math inline">\(_{st}\)</span>), denotada por <span class="math inline">\(g(r, u)\)</span>:</p>
+<p><span id="eq-pcf-st"><span class="math display">\[g(r, u) = \frac{\lambda^{(2)}(s_i, s_j, t_i, t_j)}{\lambda(s_i, t_i)\lambda(s_j, t_j)} \tag{7.7}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(r = \|s_i - s_j\|\)</span> é a distância euclidiana espacial.</p></li>
+<li><p><span class="math inline">\(u = |t_i - t_j|\)</span> é o lag temporal.</p></li>
+<li><p><span class="math inline">\(\lambda(s, t)\)</span> é a intensidade de primeira ordem em cada ponto.</p></li>
+</ul>
+<p>Se <span class="math inline">\(g(r, u) = 1\)</span>, o processo é independente (Poisson), indicando que os eventos não interagem.</p>
+<ul>
+<li><p>Se <span class="math inline">\(g(r, u) &gt; 1\)</span>, existe atração ou agrupamento (clustering), comum em processos contagiosos <span class="citation" data-cites="mohler2011self">(<a href="references.html#ref-mohler2011self" role="doc-biblioref">Mohler et al. 2011</a>)</span>.</p></li>
+<li><p>Se <span class="math inline">\(g(r, u) &lt; 1\)</span>, existe repulsão ou inibição, sugerindo competição por espaço ou recursos <span class="citation" data-cites="raeisi2021spatio">(<a href="references.html#ref-raeisi2021spatio" role="doc-biblioref">Raeisi, Bonneu, e Gabriel 2021</a>)</span>.</p></li>
+</ul>
+<p><strong>Extensão da Função K de Ripley: <span class="math inline">\(K_{st}(r, u)\)</span></strong></p>
+<p>A função <span class="math inline">\(K\)</span> espaço-temporal (<span class="math inline">\(K_{ST}\)</span>) é também utilizada para detectar desvios da aleatoriedade em múltiplas escalas. Ela representa a esperança do número de eventos adicionais dentro de um cilindro de raio espacial <span class="math inline">\(r\)</span> e janela temporal <span class="math inline">\(u\)</span> ao redor de um evento típico, normalizada pela intensidade <span class="citation" data-cites="gabriel2013stpp diggle2005spatio">(<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">Gabriel, Rowlingson, e Diggle 2013</a>; <a href="references.html#ref-diggle2005spatio" role="doc-biblioref">Diggle 2005</a>)</span>:</p>
+<p><span class="math display">\[K_{ST}(r, u) = 2\pi \int_{0}^{u} \int_{0}^{r} g(r', u') r' \, dr' \, du'\]</span></p>
+<p>Para um processo de Poisson homogêneo, o valor teórico é <span class="math inline">\(K_{ST}(r, u) = \pi r^2 u\)</span>. Valores observados superiores a este benchmark indicam agregação espaço-temporal significativa <span class="citation" data-cites="gonzalez2016spatio">(<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p>
+<p><strong>Estimadores Práticos e Correções de Borda</strong></p>
+<p>Para dados reais, o estimador <span class="math inline">\(\hat{K}_{ST}(r, u)\)</span> exige o tratamento de eventos próximos às fronteiras do mapa e do período de estudo. Seguindo <span class="citation" data-cites="gabriel2013stpp">Gabriel, Rowlingson, e Diggle (<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">2013</a>)</span> temos:</p>
+<p><span id="eq-estimador-k-st"><span class="math display">\[\hat{K}_{ST}(r, u) = \frac{1}{|W \times T|} \sum_{i=1}^{n} \sum_{j \neq i} \frac{\mathbb{I}(\|s_i - s_j\| \le r, |t_i - t_j| \le u)}{\hat{\lambda}(s_i, t_i)\hat{\lambda}(s_j, t_j) w_{ij} v_{ij}} \tag{7.8}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbb{I}(\cdot)\)</span> é a função indicadora de pertinência ao cilindro.</p></li>
+<li><p><span class="math inline">\(w_{ij}\)</span> é a correção de borda espacial (proporção da circunferência do círculo dentro de <span class="math inline">\(W\)</span>).</p></li>
+<li><p><span class="math inline">\(v_{ij}\)</span> é a correção de borda temporal (análoga unidimensional para o intervalo <span class="math inline">\(T\)</span>).</p></li>
+<li><p><span class="math inline">\(\hat{\lambda}\)</span> é a intensidade estimada (ver <a href="#sec-proc_pont_st_esda" class="quarto-xref"><span>Seção 7.1</span></a>).</p></li>
+</ul>
+<p><strong>Separabilidade e a Estatística <span class="math inline">\(D(r, u)\)</span></strong></p>
+<p>Uma questão central na análise de segunda ordem é se a interação é puramente espacial somada a uma interação temporal, ou se existe uma interação sinérgica entre as duas dimensões <span class="citation" data-cites="siino2018joint">(<a href="references.html#ref-siino2018joint" role="doc-biblioref">Siino, Adelfio, e Mateu 2018</a>)</span>.</p>
+<p>Sob a hipótese de separabilidade de segunda ordem, a função <span class="math inline">\(K\)</span> pode ser decomposta como o produto das funções marginais espacial (<span class="math inline">\(K_s\)</span>) e temporal (<span class="math inline">\(K_t\)</span>):</p>
+<p><span class="math display">\[K_{ST}(r, u) = K_s(r) K_t(u)\]</span></p>
+<p>Para diagnosticar desvios desta hipótese, <span class="citation" data-cites="diggle2013statistical">Diggle (<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">2013</a>)</span> e <span class="citation" data-cites="gonzalez2016spatio">Jonatan A. González et al. (<a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">2016</a>)</span> propõem a estatística de diagnóstico:</p>
+<p><span class="math display">\[D(r, u) = \hat{K}_{ST}(r, u) - \hat{K}_s(r) \hat{K}_t(u)\]</span></p>
+<p>Se <span class="math inline">\(D(r, u) &gt; 0\)</span>, há uma interação espaço-temporal positiva (atração específica no espaço-tempo), o que significa que o agrupamento não é explicado apenas pelas tendências isoladas de cada dimensão <span class="citation" data-cites="medialdea2025analysis">(<a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">Medialdea Villanueva 2025</a>)</span>.</p>
+<p><strong>Testes de Hipótese e Envelopes de Monte Carlo</strong></p>
+<p>Para validar se o agrupamento observado é estatisticamente significativo, utilizamos o Teste de Independência Espaço-Temporal via simulação <span class="citation" data-cites="gabriel2013stpp gonzalez2023non">(<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">Gabriel, Rowlingson, e Diggle 2013</a>; <a href="references.html#ref-gonzalez2023non" role="doc-biblioref">Jonatan A. González e Moraga 2023</a>)</span>.</p>
+<ul>
+<li><p>Nulidade: A hipótese nula (<span class="math inline">\(H_0\)</span>) assume que não há interação espaço-temporal (os tempos são independentes das localizações).</p></li>
+<li><p>Permutação: Uma técnica comum, citada por <span class="citation" data-cites="sun2014lecture">Sun (<a href="references.html#ref-sun2014lecture" role="doc-biblioref">2014</a>)</span>, consiste em permutar aleatoriamente os selos temporais (<span class="math inline">\(t_i\)</span>) entre as localizações fixas (<span class="math inline">\(s_i\)</span>). Isso preserva a estrutura espacial e a tendência temporal, mas quebra qualquer ligação entre ambas.</p></li>
+<li><p>Envelopes: Geram-se <span class="math inline">\(m\)</span> (ex: 99 ou 999) padrões permutados e calcula-se <span class="math inline">\(\hat{K}_{ST}\)</span> para cada um. O envelope define os limites de variação esperados sob <span class="math inline">\(H_0\)</span>. Se a curva dos dados reais romper o limite superior do envelope, rejeita-se a independência em favor do agrupamento (clustering).</p></li>
+</ul>
+</section>
+<section id="sec-proc-pont-st-modelos" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-proc-pont-st-modelos"><span class="header-section-number">7.5</span> Modelos paramétricos espaço-temporais</h2>
+<p>A modelagem paramétrica de STPP visa descrever o mecanismo gerador dos dados através de funções matemáticas cujos parâmetros possuem interpretação científica. Enquanto os estimadores de kernel (ver <a href="#sec-proc_pont_st_esda" class="quarto-xref"><span>Seção 7.1</span></a>) são puramente descritivos, os modelos paramétricos permitem testar hipóteses sobre causalidade, prever riscos futuros e quantificar a incerteza estatística <span class="citation" data-cites="diggle2013statistical gonzalez2016spatio">(<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>; <a href="references.html#ref-gonzalez2016spatio" role="doc-biblioref">Jonatan A. González et al. 2016</a>)</span>.</p>
+<section id="processos-de-poisson-espaço-temporais-não-homogêneos" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="processos-de-poisson-espaço-temporais-não-homogêneos"><span class="header-section-number">7.5.1</span> Processos de Poisson Espaço-Temporais não homogêneos</h3>
+<p>O Processo de Poisson não homogêneos (IPP) é a classe fundamental onde a variação da intensidade é tratada como puramente determinística. A premissa central é a independência condicional: dado que conhecemos a função intensidade <span class="math inline">\(\lambda(s, t)\)</span>, a ocorrência de um evento em <span class="math inline">\((s, t)\)</span> não altera a probabilidade de ocorrência em qualquer outro ponto <span class="citation" data-cites="diggle2005spatio schoenberg2002point">(<a href="references.html#ref-diggle2005spatio" role="doc-biblioref">Diggle 2005</a>; <a href="references.html#ref-schoenberg2002point" role="doc-biblioref">Schoenberg, Brillinger, e Guttorp 2002</a>)</span>.</p>
+<p>A intensidade é modelada vinculando-a a covariáveis <span class="math inline">\(Z(s, t)\)</span> através de uma função de ligação logarítmica para garantir a não-negatividade <span class="citation" data-cites="gonzalez2023non">(<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">Jonatan A. González e Moraga 2023</a>)</span>:</p>
+<p><span id="eq-ipp-st"><span class="math display">\[\lambda(s, t) = \exp\left( \beta_0 + \sum_{k=1}^p \beta_k Z_k(s, t) \right) \tag{7.9}\]</span></span></p>
+<p>A estimativa dos parâmetros <span class="math inline">\(\beta\)</span> é realizada via Máxima Verossimilhança (MLE). A função de log-verossimilhança para um padrão observado <span class="math inline">\(\{(s_i, t_i)\}_{i=1}^n\)</span> é <span class="citation" data-cites="sun2014lecture">(<a href="references.html#ref-sun2014lecture" role="doc-biblioref">Sun 2014</a>)</span>:</p>
+<p><span id="eq-lik-ipp"><span class="math display">\[\ell(\beta) = \sum_{i=1}^n \log \lambda(s_i, t_i; \beta) - \int_T \int_W \lambda(s, t; \beta) \, ds \, dt \tag{7.10}\]</span></span></p>
+</section>
+<section id="processos-de-cox-log-gaussianos-st-lgcp" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="processos-de-cox-log-gaussianos-st-lgcp"><span class="header-section-number">7.5.2</span> Processos de Cox Log-Gaussianos (ST-LGCP)</h3>
+<p>Os Processos de Cox Log-Gaussianos (LGCP) são processos duplamente estocásticos. Eles estendem o IPP ao assumir que a própria intensidade é uma superfície aleatória, capaz de capturar heterogeneidades não explicadas pelas covariáveis <span class="citation" data-cites="diggle2013statistical moller1998log">(<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>; <a href="references.html#ref-moller1998log" role="doc-biblioref">Møller, Syversveen, e Waagepetersen 1998</a>)</span>.</p>
+<p>A intensidade estocástica <span class="math inline">\(\Lambda(s, t)\)</span> é definida como <span class="citation" data-cites="diggle2013statistical medialdea2025analysis">(<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">Diggle 2013</a>; <a href="references.html#ref-medialdea2025analysis" role="doc-biblioref">Medialdea Villanueva 2025</a>)</span>:</p>
+<p><span class="math display">\[\log \Lambda(s, t) = \mu(s, t) + Y(s, t)\]</span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mu(s, t)\)</span> é a componente de tendência (similar ao Poisson).</p></li>
+<li><p><span class="math inline">\(Y(s, t)\)</span> é um Campo Aleatório Gaussiano (GRF) com média zero e função de covariância <span class="math inline">\(C((s, t), (s', t'))\)</span>.</p></li>
+</ul>
+<p>Devido à natureza latente de <span class="math inline">\(Y(s, t)\)</span>, a verossimilhança é intratável analiticamente. Existem duas rotas principais:</p>
+<ul>
+<li><p>MCMC (Monte Carlo via Cadeias de Markov): Utiliza o algoritmo MALA (Metropolis-Adjusted Langevin Algorithm) para amostrar o campo latente, conforme implementado no pacote lgcp <span class="citation" data-cites="taylor2013lgcp">(<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">Taylor et al. 2013</a>)</span>.</p></li>
+<li><p>Abordagem SPDE/INLA: Proposta por <span class="citation" data-cites="simpson2015going">Simpson et al. (<a href="references.html#ref-simpson2015going" role="doc-biblioref">2015</a>)</span>, esta técnica converte o campo contínuo em uma malha de elementos finitos (mesh), permitindo uma inferência Bayesiana muito mais rápida através de aproximações de Laplace integradas.</p></li>
+</ul>
+</section>
+</section>
+<section id="processos-auto-excitáveis-hawkes-espaço-temporal" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="processos-auto-excitáveis-hawkes-espaço-temporal"><span class="header-section-number">7.6</span> Processos Auto-Excitáveis (Hawkes Espaço-Temporal)</h2>
+<p>Os Processos de Hawkes são fundamentais para modelar fenômenos de auto-excitação, onde a ocorrência de um evento desencadeia outros temporária e localmente. Eles são amplamente aplicados em sismologia (modelo ETAS) e criminologia <span class="citation" data-cites="ogata1998space mohler2011self">(<a href="references.html#ref-ogata1998space" role="doc-biblioref">Ogata 1998</a>; <a href="references.html#ref-mohler2011self" role="doc-biblioref">Mohler et al. 2011</a>)</span>.</p>
+<p>Diferente dos anteriores, a intensidade aqui depende explicitamente do histórico <span class="math inline">\(\mathcal{H}_t\)</span> de eventos passados <span class="citation" data-cites="bernabeu2024spatio">(<a href="references.html#ref-bernabeu2024spatio" role="doc-biblioref">Bernabeu, Zhuang, e Mateu 2024</a>)</span>:</p>
+<p><span class="math display">\[\lambda(s, t | \mathcal{H}_t) = \mu(s, t) + \sum_{i: t_i &lt; t} g(s - s_i, t - t_i)\]</span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mu(s, t)\)</span>: Intensidade de fundo (background), representando eventos espontâneos.</p></li>
+<li><p><span class="math inline">\(g(\cdot)\)</span>: Função de disparo (triggering kernel). Ela define como o risco decai no espaço e no tempo após um evento. Um exemplo comum é o produto de um kernel espacial Gaussiano e um decaimento temporal de Omori (lei de potência) <span class="citation" data-cites="ogata1998space">(<a href="references.html#ref-ogata1998space" role="doc-biblioref">Ogata 1998</a>)</span>.</p></li>
+</ul>
+<p><strong>Declustering Estocástico</strong></p>
+<p>Uma técnica de inferência crucial para estes modelos é o algoritmo EM de declustering estocástico. Segundo <span class="citation" data-cites="bernabeu2024spatio">Bernabeu, Zhuang, e Mateu (<a href="references.html#ref-bernabeu2024spatio" role="doc-biblioref">2024</a>)</span>, este método calcula a probabilidade de cada evento ser um evento de fundo ou ter sido gerado por um evento anterior.</p>
+<p>Uma nota prática importante feita por <span class="citation" data-cites="mohler2011self">Mohler et al. (<a href="references.html#ref-mohler2011self" role="doc-biblioref">2011</a>)</span> é o desafio de distinguir entre uma intensidade de fundo <span class="math inline">\(\mu\)</span> muito alta e variável (tendência) de um processo de excitação forte <span class="math inline">\(g\)</span> (interação). O rigor no diagnóstico de segunda ordem (ver <a href="#sec-proc_pont_st_seg_ordem" class="quarto-xref"><span>Seção 7.4</span></a>) é essencial para resolver essa ambiguidade.</p>
+</section>
+<section id="prática-no-r" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="prática-no-r"><span class="header-section-number">7.7</span> Prática no R</h2>
+<ol type="1">
+<li>Preparação e Estruturação de Dados</li>
+</ol>
+<p>Diferente dos objetos espaciais estáticos (ppp), os dados espaço-temporais requerem objetos que vinculem as coordenadas <span class="math inline">\((x, y)\)</span> a um índice temporal <span class="math inline">\(t\)</span>.</p>
+<ul>
+<li>Pacote stpp : Utiliza a função <code>as.3dpoints()</code> para criar uma matriz tridimensional ou <code>stppp()</code> para definir o padrão dentro de uma janela espacial (owin) e um intervalo temporal <span class="citation" data-cites="gabriel2013stpp">(<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">Gabriel, Rowlingson, e Diggle 2013</a>)</span>.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stpp, lgcp, stopp, spatstat)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(fmd)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir a janela espacial (owin) e o limite temporal (tlim)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>janela <span class="ot">&lt;-</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">280000</span>, <span class="dv">400000</span>), <span class="fu">c</span>(<span class="dv">480000</span>, <span class="dv">580000</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fmd_obj <span class="ot">&lt;-</span> <span class="fu">stppp</span>(<span class="fu">list</span>(<span class="at">data =</span> fmd, <span class="at">tlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">200</span>), <span class="at">window =</span> janela))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>fmd_3d <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd[,<span class="dv">1</span>], fmd[,<span class="dv">2</span>], fmd[,<span class="dv">3</span>])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fmd_3d)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stpp, stopp, lgcp, spatstat, splancs)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(fmd)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(northcumbria)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>janela_poly <span class="ot">&lt;-</span> <span class="fu">owin</span>(<span class="at">poly =</span> northcumbria)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>fmd_obj <span class="ot">&lt;-</span> <span class="fu">stppp</span>(<span class="fu">list</span>(<span class="at">data =</span> fmd, <span class="at">tlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">220</span>), <span class="at">window =</span> janela_poly))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>fmd_3d <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd[,<span class="dv">1</span>], fmd[,<span class="dv">2</span>], fmd[,<span class="dv">3</span>])</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>df_stopp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> fmd[,<span class="dv">1</span>], <span class="at">y =</span> fmd[,<span class="dv">2</span>], <span class="at">t =</span> fmd[,<span class="dv">3</span>])</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>fmd_stp <span class="ot">&lt;-</span> <span class="fu">stp</span>(df_stopp)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">class</span>(fmd_obj)) <span class="co"># Deve ser "stppp"</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">class</span>(fmd_stp)) <span class="co"># Deve ser "stp"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Pacote lgcp: Exige a função <code>stppp()</code>. Um tratamento crítico aqui é a função <code>integerise()</code>. Como os algoritmos de MCMC e FFT operam de forma mais eficiente em grades discretas, esta função converte tempos reais em inteiros (ex: dias ou horas), garantindo que a intensidade temporal <span class="math inline">\(\mu(t)\)</span> seja escalonada corretamente <span class="citation" data-cites="taylor2013lgcp">(<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">Taylor et al. 2013</a>)</span>.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fmd_int <span class="ot">&lt;-</span> <span class="fu">integerise</span>(fmd_obj)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fmd_int)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Pacote stopp: Introduz a classe <code>stp()</code>, que armazena os dados em um data.frame otimizado. Se os eventos ocorrerem em ruas, utiliza-se <code>stlp()</code> para vincular o padrão a uma rede linear (linnet) <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span>.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stpp, stopp,lgcp, stopp, spatstat,spatstat.data)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(chicago)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>df_raw <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">as.numeric</span>(chicago<span class="sc">$</span>data<span class="sc">$</span>x),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">as.numeric</span>(chicago<span class="sc">$</span>data<span class="sc">$</span>y),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="fu">as.numeric</span>(chicago<span class="sc">$</span>data<span class="sc">$</span>tp)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>chicago_stp <span class="ot">&lt;-</span> <span class="fu">stp</span>(df_raw, <span class="at">L =</span> <span class="fu">domain</span>(chicago))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(chicago_stp)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(chicago_stp, <span class="at">main =</span> <span class="st">"Crimes em Chicago (Formatado para stopp)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>L_fmd <span class="ot">&lt;-</span> <span class="fu">linnet</span>(<span class="at">vertices =</span> <span class="fu">ppp</span>(<span class="fu">c</span>(<span class="dv">300000</span>, <span class="dv">380000</span>), <span class="fu">c</span>(<span class="dv">500000</span>, <span class="dv">570000</span>), </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                             <span class="at">window =</span> <span class="fu">owin</span>(<span class="fu">c</span>(<span class="dv">290000</span>, <span class="dv">390000</span>), <span class="fu">c</span>(<span class="dv">490000</span>, <span class="dv">580000</span>))),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">edges =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">ncol =</span> <span class="dv">2</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>fmd_stlp <span class="ot">&lt;-</span> <span class="fu">stp</span>(fmd, <span class="at">L =</span> L_fmd)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fmd_stlp)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ol start="2" type="1">
+<li>Análise Exploratória (ST-ESDA) e Visualização</li>
+</ol>
+<p>O objetivo é identificar visualmente o agrupamento (clustering) antes de iniciar o ajuste de parâmetros.</p>
+<ul>
+<li>Animação: A função <code>animation(obj)</code> do pacote <code>stpp</code> gera uma sequência de frames.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(northcumbria) </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fmd_3d <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd[,<span class="dv">1</span>], fmd[,<span class="dv">2</span>], fmd[,<span class="dv">3</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># runtime define o tempo total em segundos; cex controla o tamanho dos pontos</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">animation</span>(fmd_3d, <span class="at">runtime =</span> <span class="dv">10</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">s.region =</span> northcumbria)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(ggplot2, gganimate, sf)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>border_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(<span class="fu">SpatialPolygons</span>(<span class="fu">list</span>(<span class="fu">Polygons</span>(<span class="fu">list</span>(<span class="fu">Polygon</span>(northcumbria)), <span class="st">"Cumbria"</span>))))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>fmd_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(fmd)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>p_anim <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> border_sf, <span class="at">fill =</span> <span class="st">"gray95"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> fmd_df, <span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> Y, <span class="at">color =</span> ReportedDay), <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">option =</span> <span class="st">"plasma"</span>) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Expansão da Febre Aftosa - Dia: {frame_time}"</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Cúmbria, Reino Unido"</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Easting"</span>, <span class="at">y =</span> <span class="st">"Northing"</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_time</span>(ReportedDay) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">shadow_mark</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">0.5</span>) </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(p_anim, </span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">nframes =</span> <span class="dv">100</span>, </span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">device =</span> <span class="st">"ragg_png"</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">renderer =</span> <span class="fu">magick_renderer</span>(), </span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">width =</span> <span class="dv">800</span>, <span class="at">height =</span> <span class="dv">600</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Observe se os pontos surgem em “rajadas” em locais específicos (indicação de auto-excitação ou campo latente) ou se aparecem de forma esparsa (Poisson).</p>
+<ul>
+<li>Cubo Espaço-Tempo Interativo: A função <code>stan()</code> do stpp permite rotacionar o volume 3D.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bgpoly desenha a fronteira da janela espacial no fundo do cubo</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(rgl, rpanel)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stan</span>(fmd_3d, <span class="at">bgpoly =</span> northcumbria)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Colunas verticais de pontos indicam persistência espacial ao longo do tempo (ex: um ponto de venda de drogas ou uma fonte de poluição fixa).</p>
+<ul>
+<li>Intensidade Marginal: <code>plot(stp_obj)</code> no pacote <code>stopp</code> decompõe a saída em três painéis: o mapa espacial, o histograma temporal e a curva cumulativa <span class="math inline">\(N(t)\)</span> <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span>.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># O painel da direita (tcum = TRUE) é essencial para diagnosticar aceleração da taxa</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fmd_stp, <span class="at">tcum =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ol start="3" type="1">
+<li>Estimativa de Intensidade de Primeira Ordem</li>
+</ol>
+<p>Para entender a tendência de fundo <span class="math inline">\(\lambda(s, t)\)</span>, utilizamos estimadores de Kernel.</p>
+<ul>
+<li>Função kernel2d() (via <code>splancs</code>) ou <code>density.ppp()</code>: Permitem criar “snapshots” temporais.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fmd_km <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd[,<span class="dv">1</span>]<span class="sc">/</span><span class="dv">1000</span>, fmd[,<span class="dv">2</span>]<span class="sc">/</span><span class="dv">1000</span>, fmd[,<span class="dv">3</span>])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>regiao_km <span class="ot">&lt;-</span> northcumbria<span class="sc">/</span><span class="dv">1000</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># intensidade temporal marginal mu(t)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>Mt <span class="ot">&lt;-</span> <span class="fu">density</span>(fmd_km[, <span class="dv">3</span>], <span class="at">n =</span> <span class="dv">1000</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>mut <span class="ot">&lt;-</span> Mt<span class="sc">$</span>y[<span class="fu">findInterval</span>(fmd_km[, <span class="dv">3</span>], Mt<span class="sc">$</span>x)] <span class="sc">*</span> <span class="fu">nrow</span>(fmd_km)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Usamos kernel2d do pacote splancs para a componente espacial</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(splancs)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>h_fixo <span class="ot">&lt;-</span> <span class="dv">5</span> </span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>Ms <span class="ot">&lt;-</span> <span class="fu">kernel2d</span>(<span class="fu">as.points</span>(fmd_km[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]), regiao_km, <span class="at">h =</span> h_fixo, <span class="at">nx =</span> <span class="dv">100</span>, <span class="at">ny =</span> <span class="dv">100</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(Ms, <span class="at">main =</span> <span class="st">"Intensidade Espacial de Fundo (Kernel)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>O <code>stpp</code> oferece a função <code>mse2d()</code> para selecionar o <span class="math inline">\(\epsilon\)</span> (espacial) que minimiza o erro quadrático médio. Uma largura de banda muito pequena produz um mapa pontilhado; uma muito grande mascara focos epidêmicos <span class="citation" data-cites="gonzalez2023non">(<a href="references.html#ref-gonzalez2023non" role="doc-biblioref">Jonatan A. González e Moraga 2023</a>)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fmd_pts <span class="ot">&lt;-</span> <span class="fu">as.points</span>(fmd[,<span class="dv">1</span>], fmd[,<span class="dv">2</span>])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>poly_pts <span class="ot">&lt;-</span> northcumbria</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>busca_h <span class="ot">&lt;-</span> <span class="fu">mse2d</span>(fmd_pts, poly_pts, <span class="at">nsmse =</span> <span class="dv">30</span>, <span class="at">range =</span> <span class="dv">5000</span>) </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>h_otimo <span class="ot">&lt;-</span> busca_h<span class="sc">$</span>h[<span class="fu">which.min</span>(busca_h<span class="sc">$</span>mse)]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Largura de banda ótima:"</span>, <span class="fu">round</span>(h_otimo, <span class="dv">2</span>)))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ol start="4" type="1">
+<li>Diagnóstico de Segunda Ordem (Interação)</li>
+</ol>
+<p>Aqui determinamos se o espaço e o tempo interagem de forma não separável.</p>
+<ul>
+<li>Função STIKhat() (<code>stpp</code>): Estima a função <span class="math inline">\(K\)</span> espaço-temporal.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(stpp, spatstat, splancs)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>win <span class="ot">&lt;-</span> <span class="fu">owin</span>(<span class="at">poly =</span> <span class="fu">list</span>(<span class="at">x =</span> regiao_km[,<span class="dv">1</span>], <span class="at">y =</span> regiao_km[,<span class="dv">2</span>]))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>fmd_ppp <span class="ot">&lt;-</span> <span class="fu">ppp</span>(fmd_km[,<span class="dv">1</span>], fmd_km[,<span class="dv">2</span>], <span class="at">window =</span> win)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># h_otimo = 3.68 km</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>mus <span class="ot">&lt;-</span> <span class="fu">density</span>(fmd_ppp, <span class="at">sigma =</span> h_otimo, <span class="at">at =</span> <span class="st">"points"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Componente Temporal mut (Marginal)</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>Mt <span class="ot">&lt;-</span> <span class="fu">density</span>(fmd_km[, <span class="dv">3</span>], <span class="at">n =</span> <span class="dv">1000</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>mut <span class="ot">&lt;-</span> Mt<span class="sc">$</span>y[<span class="fu">findInterval</span>(fmd_km[, <span class="dv">3</span>], Mt<span class="sc">$</span>x)] <span class="sc">*</span> <span class="fu">nrow</span>(fmd_km)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>lambda_estimada <span class="ot">&lt;-</span> mus <span class="sc">*</span> (mut <span class="sc">/</span> <span class="fu">area</span>(win))</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"Vetor lambda criado com"</span>, <span class="fu">length</span>(lambda_estimada), <span class="st">"observações."</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fmd_st_km <span class="ot">&lt;-</span> <span class="fu">as.3dpoints</span>(fmd_km[,<span class="dv">1</span>], fmd_km[,<span class="dv">2</span>], fmd_km[,<span class="dv">3</span>])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Lags para KM (u) e Dias (v)</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>u_km <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="dv">1</span>) </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>v_dias <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>stik <span class="ot">&lt;-</span> <span class="fu">STIKhat</span>(<span class="at">xyt =</span> fmd_st_km, </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">lambda =</span> lambda_estimada, </span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                <span class="at">s.region =</span> regiao_km, </span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                <span class="at">t.region =</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">200</span>),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>                <span class="at">dist =</span> u_km, </span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>                <span class="at">times =</span> v_dias, </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">infectious =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plotK</span>(stik, <span class="at">type =</span> <span class="st">"persp"</span>, <span class="at">main =</span> <span class="st">"Superfície da Função K-ST (Febre Aftosa)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Função PCFhat() (stpp): Estima a correlação de pares <span class="math inline">\(g(r, u)\)</span>.</li>
+</ul>
+<p>Se o gráfico 3D da PCF mostrar um pico em distâncias <span class="math inline">\(r\)</span> e <span class="math inline">\(u\)</span> curtas, o processo é auto-excitável. Se houver um “buraco” (valores próximos a zero) em <span class="math inline">\(r\)</span> pequeno, o processo exibe inibição (ex: o incêndio consumiu o combustível e impede outro fogo imediato no mesmo local) <span class="citation" data-cites="raeisi2021spatio">(<a href="references.html#ref-raeisi2021spatio" role="doc-biblioref">Raeisi, Bonneu, e Gabriel 2021</a>)</span>.</p>
+<ol start="5" type="1">
+<li>Ajuste de Modelos Paramétricos</li>
+</ol>
+<ul>
+<li>Processos de Poisson (IPP)</li>
+</ul>
+<p>Utiliza-se a função stppm() do pacote <code>stopp.</code> Exemplo: stppm(dados, formula = ~ x + y + t + covariavel).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>modelo_ipp <span class="ot">&lt;-</span> <span class="fu">stppm</span>(fmd_stp, <span class="at">formula =</span> <span class="sc">~</span> x <span class="sc">+</span> y <span class="sc">+</span> t)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ipp)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo_ipp)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>O pacote gera pontos “dummy” para aproximar o integral da verossimilhança.</p>
+<p>Verifique o <code>summary()</code>. Coeficientes positivos para uma covariável (ex: temperatura) indicam que o aumento desta eleva a taxa de eventos <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ipp)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo_ipp)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>5.2 Processos de Cox Log-Gaussianos (LGCP)</p>
+<p>A inferência em LGCP é computacionalmente intensiva. Para viabilizá-la, o pacote lgcp utiliza a Transformada Rápida de Fourier (FFT). Isso exige a definição de uma grade retangular onde o número de células em cada dimensão é, preferencialmente, uma potência de 2 (ex: <span class="math inline">\(128 \times 128\)</span>). De acordo com <span class="citation" data-cites="taylor2013lgcp">Taylor et al. (<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">2013</a>)</span>, os parâmetros de covariância (<span class="math inline">\(\sigma^2\)</span> para variância, <span class="math inline">\(\phi\)</span> para escala espacial e <span class="math inline">\(\theta\)</span> para decaimento temporal) devem ser estimados previamente, geralmente por métodos de momentos ou contraste mínimo.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># theta: escala temporal</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>parametros <span class="ot">&lt;-</span> <span class="fu">lgcppars</span>(<span class="at">sigma =</span> <span class="fl">1.6</span>, <span class="at">phi =</span> <span class="fl">1.9</span>, <span class="at">theta =</span> <span class="fl">1.4</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>largura_celula <span class="ot">&lt;-</span> <span class="dv">2</span> </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co"># mala.length: iterações totais; burnin: descarte inicial; retain: afinamento (thinning)</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>mcmc_ctrl <span class="ot">&lt;-</span> <span class="fu">mcmcpars</span>(<span class="at">mala.length =</span> <span class="dv">100000</span>, </span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">burnin =</span> <span class="dv">20000</span>, </span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>                      <span class="at">retain =</span> <span class="dv">100</span>, </span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>                      <span class="at">adaptivescheme =</span> <span class="fu">andrieuthomsh</span>(<span class="at">inith =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Execução da Predição Espácio-Temporal</strong></p>
+<p>A função <code>lgcpPredict()</code> realiza a inferência Bayesiana para o campo latente <span class="math inline">\(Y\)</span>. Ela utiliza o algoritmo MALA (Metropolis-Adjusted Langevin Algorithm), que usa o gradiente da densidade para guiar as simulações. Segundo o rigor de <span class="citation" data-cites="taylor2013lgcp">Taylor et al. (<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">2013</a>)</span>, é possível calcular “on-line” as probabilidades de excedência, que indicam o risco de a intensidade ultrapassar um limiar crítico <span class="math inline">\(k\)</span> (ex: o dobro da média).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fmd_lgcp <span class="ot">&lt;-</span> fmd_obj </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>grid_obj <span class="ot">&lt;-</span> <span class="fu">lgcpGrid</span>(fmd_lgcp, <span class="at">cellwidth =</span> <span class="dv">2000</span>) </span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>pars <span class="ot">&lt;-</span> <span class="fu">lgcppars</span>(<span class="at">sigma =</span> <span class="fl">1.5</span>, <span class="at">phi =</span> <span class="dv">3000</span>, <span class="at">theta =</span> <span class="dv">10</span>) <span class="co"># phi em metros</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>mcmc_ctrl <span class="ot">&lt;-</span> <span class="fu">mcmcpars</span>(<span class="at">mala.length =</span> <span class="dv">5000</span>, <span class="at">burnin =</span> <span class="dv">1000</span>, <span class="at">retain =</span> <span class="dv">10</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>                      <span class="at">adaptivescheme =</span> <span class="fu">andrieuthomsh</span>(<span class="at">inith =</span> <span class="dv">1</span>))</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>res_lgcp <span class="ot">&lt;-</span> <span class="fu">lgcpPredict</span>(<span class="at">xyt =</span> fmd_lgcp, </span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                        <span class="at">T =</span> <span class="fu">max</span>(fmd[,<span class="dv">3</span>]), </span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>                        <span class="at">laglength =</span> <span class="dv">5</span>,</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>                        <span class="at">model.parameters =</span> pars,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>                        <span class="at">grid =</span> grid_obj,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>                        <span class="at">mcmc.control =</span> mcmc_ctrl)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Diagnóstico de Convergência (MALA)</strong></p>
+<p>Um aspecto crítico do MALA é a escolha do tamanho do passo <span class="math inline">\(h\)</span>. O pacote lgcp implementa um esquema adaptativo de <span class="citation" data-cites="andrieu2008tutorial">(<a href="references.html#ref-andrieu2008tutorial" role="doc-biblioref"><strong>andrieu2008tutorial?</strong></a>)</span>. O pesquisador deve monitorar a convergência através da função <code>hvals()</code>. Se o gráfico mostrar que <span class="math inline">\(h\)</span> estabilizou em um valor constante após o burn-in, a cadeia atingiu a ergodicidade necessária <span class="citation" data-cites="taylor2013lgcp">(<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">Taylor et al. 2013</a>)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">hvals</span>(res_lgcp), <span class="at">type =</span> <span class="st">"l"</span>, </span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Convergência do Parâmetro h (MALA)"</span>, </span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Iteração"</span>, <span class="at">ylab =</span> <span class="st">"h"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>trace_y <span class="ot">&lt;-</span> <span class="fu">extract</span>(res_lgcp, <span class="at">x =</span> <span class="dv">10</span>, <span class="at">y =</span> <span class="dv">10</span>, <span class="at">t =</span> <span class="dv">1</span>, <span class="at">s =</span> <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(trace_y, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">main =</span> <span class="st">"Trace Plot do Campo Latente Y"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>O resultado final de um LGCP é uma superfície de risco probabilístico. A saída mais valiosa para a tomada de decisão é o mapa de excedência. Conforme destacado por <span class="citation" data-cites="diggle2013statistical">Diggle (<a href="references.html#ref-diggle2013statistical" role="doc-biblioref">2013</a>)</span>, uma afirmação como “há 90% de probabilidade de o risco nesta coordenada ser 3 vezes maior que a média histórica” permite que gestores identifiquem surtos (outbreaks) reais, filtrando a variação aleatória comum de processos de Poisson.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plotExceed</span>(res_lgcp, <span class="at">fun =</span> <span class="st">"exceed"</span>, <span class="at">index =</span> <span class="dv">3</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>media_intensidade <span class="ot">&lt;-</span> <span class="fu">intens</span>(res_lgcp)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(media_intensidade, <span class="at">main =</span> <span class="st">"Intensidade Média Predita (Poisson Rate)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li><p>Campo Latente (<span class="math inline">\(Y\)</span>): Representa “fatores ambientais escondidos”. Se for alto e persistente, há um fator local (ex: água parada) favorecendo o evento.</p></li>
+<li><p>Probabilidade de Excedência: Valores próximos a 1 (cor vermelha no mapa) indicam áreas de intervenção urgente.</p></li>
+<li><p>H-values: Se o gráfico for errático ou não estabilizar, os resultados de predição são matematicamente inválidos e o mala.length deve ser aumentado <span class="citation" data-cites="taylor2013lgcp">(<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">Taylor et al. 2013</a>)</span>.</p></li>
+</ul>
+<ol start="6" type="1">
+<li>Validação e Verificação</li>
+</ol>
+<p>A etapa final e mais rigorosa da modelagem de Processos Pontuais Espaço-Temporais (STPP) é a validação. Um modelo bem ajustado deve ser capaz de descrever não apenas a densidade média de eventos (primeira ordem), mas também a estrutura de interação residual (segunda ordem). Conforme discutido por <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span> e <span class="citation" data-cites="taylor2013lgcp">Taylor et al. (<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">2013</a>)</span>, utilizamos diagnósticos baseados em resíduos e simulações para garantir que o modelo não “mentiu” sobre o mecanismo gerador dos dados.</p>
+<ul>
+<li>Envelopes de Monte Carlo</li>
+</ul>
+<p>Para avaliar se a estrutura de dependência do modelo capturou o agrupamento real, utilizamos os Envelopes de Monte Carlo. O procedimento consiste em simular o modelo ajustado <span class="math inline">\(m\)</span> vezes (geralmente <span class="math inline">\(n=39, 99\)</span> ou <span class="math inline">\(199\)</span>) para gerar uma faixa de variação esperada (área cinza). Segundo <span class="citation" data-cites="gabriel2013stpp">Gabriel, Rowlingson, e Diggle (<a href="references.html#ref-gabriel2013stpp" role="doc-biblioref">2013</a>)</span>, se a curva da estatística observada (como a função <span class="math inline">\(K_{ST}\)</span>) romper os limites deste envelope, o modelo é estatisticamente inadequado para representar a interação entre os pontos.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>env_modelo <span class="ot">&lt;-</span> <span class="fu">envelope</span>(fmd_obj, STIKhat, <span class="at">nsim =</span> <span class="dv">39</span>, </span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">simulate =</span> <span class="fu">expression</span>(<span class="fu">rstpp</span>(<span class="at">lambda =</span> modelo_ipp<span class="sc">$</span>l)),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(env_modelo, <span class="at">main =</span> <span class="st">"Envelopes de Monte Carlo para o Modelo IPP"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Diagnóstico Global e Local (STOPP)</strong></p>
+<p>O pacote <code>stopp</code> fornece ferramentas avançadas para identificar falhas estruturais e pontos influentes. A função <code>globaldiag()</code> realiza uma verificação de bondade de ajuste comparando a função <span class="math inline">\(K\)</span> espacial e temporal simultaneamente. Complementarmente, a função <code>localdiag()</code> é utilizada para identificar “outliers” espácio-temporais pontos individuais que possuem um valor de resíduo significativamente alto, indicando que a intensidade do modelo falhou localmente <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>diag_global <span class="ot">&lt;-</span> <span class="fu">globaldiag</span>(modelo_ipp)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(diag_global)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># p = 0.9 indica que estamos buscando os 10% de pontos menos explicados pelo modelo</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>res_local <span class="ot">&lt;-</span> <span class="fu">localdiag</span>(fmd_stp, modelo_ipp<span class="sc">$</span>l, <span class="at">p =</span> <span class="fl">0.9</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(res_local)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Interpretação de Pontos de Influência</strong></p>
+<p>Pontos identificados como discrepantes sugerem que o modelo de Poisson (IPP) pode ser insuficiente, possivelmente devido à falta de uma covariável importante ou à existência de um processo de auto-excitação (Hawkes) não contabilizado. A função <code>infl()</code> permite visualizar a contribuição individual de cada ponto “outlier” para a estatística de segunda ordem. Conforme destacado por <span class="citation" data-cites="dangelo2025stopp">(<a href="references.html#ref-dangelo2025stopp" role="doc-biblioref"><strong>dangelo2025stopp?</strong></a>)</span>, esta análise local é o que permite transitar de uma análise global simplista para uma compreensão detalhada de surtos inesperados no espaço-tempo.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">infl</span>(res_local)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li><p>Envelopes: O rompimento do envelope indica que o modelo de Poisson é “pobre” e talvez um modelo de Cox (LGCP) ou Hawkes seja necessário para explicar a atração entre os pontos <span class="citation" data-cites="taylor2013lgcp">(<a href="references.html#ref-taylor2013lgcp" role="doc-biblioref">Taylor et al. 2013</a>)</span>.</p></li>
+<li><p>Globaldiag: Uma diferença sistemática crescente indica que o modelo falha em grandes escalas espaciais ou temporais.</p></li>
+<li><p>Localdiag: Se os pontos discrepantes se agrupam em uma região específica, isso é evidência de um “ponto quente” (hotspot) persistente que exige investigação de campo ou novas variáveis ambientais <span class="citation" data-cites="mohler2011self">(<a href="references.html#ref-mohler2011self" role="doc-biblioref">Mohler et al. 2011</a>)</span>.</p></li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Alguns pacotes tem apresentado alguns erros, sugiro ver sempre se houve atualização do pacote.</p></li>
+<li><p>Os livros <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="wikle2019spatio">Wikle, Zammit-Mangion, e Cressie (<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">2019</a>)</span> tem a teoria e a prática respectivamente.</p></li>
+</ol>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-bernabeu2024spatio" class="csl-entry" role="listitem">
+Bernabeu, Alba, Jiancang Zhuang, e Jorge Mateu. 2024. <span>“Spatio-<span>T</span>emporal <span>H</span>awkes <span>P</span>oint <span>P</span>rocesses: <span>A</span> <span>R</span>eview”</span>. <em>Journal of Agricultural, Biological and Environmental Statistics</em>.
+</div>
+<div id="ref-cressie2011statistics" class="csl-entry" role="listitem">
+Cressie, Noel, e Christopher K Wikle. 2011. <em>Statistics for Spatio-Temporal Data</em>. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-diggle2005spatio" class="csl-entry" role="listitem">
+Diggle, Peter J. 2005. <span>“Spatio-temporal <span>P</span>oint <span>P</span>rocesses: <span>M</span>ethods and <span>A</span>pplications”</span>. <em>Johns Hopkins University, Dept. of Biostatistics Working Papers</em>, nº 78.
+</div>
+<div id="ref-diggle2013statistical" class="csl-entry" role="listitem">
+———. 2013. <em>Statistical Analysis of Spatial and Spatio-Temporal Point Patterns</em>. 3rd ed. CRC Press.
+</div>
+<div id="ref-gabriel2013stpp" class="csl-entry" role="listitem">
+Gabriel, Edith, Barry S Rowlingson, e Peter J Diggle. 2013. <span>“stpp: <span>A</span>n <span>R</span> package for plotting, simulating and analyzing spatio-temporal point patterns”</span>. <em>Journal of Statistical Software</em> 53 (2): 1–29.
+</div>
+<div id="ref-gonzalez2024doubly" class="csl-entry" role="listitem">
+González, Jonatan A., Jorge Mateu, Nubia E. Céspedes, Erika A. Camacho, e Luis C. Cervantes. 2024. <span>“A doubly stochastic point process approach for spatio-temporal dynamics of crime data”</span>. <em>Statistical Modelling</em> 25 (4): 343–65.
+</div>
+<div id="ref-gonzalez2023non" class="csl-entry" role="listitem">
+González, Jonatan A, e Paula Moraga. 2023. <span>“Non-parametric analysis of spatial and spatio-temporal point patterns”</span>. <em>The R Journal</em> 15 (1): 65–82.
+</div>
+<div id="ref-gonzalez2016spatio" class="csl-entry" role="listitem">
+González, Jonatan A, Francisco J Rodrı́guez-Cortés, Ottmar Cronie, e Jorge Mateu. 2016. <span>“Spatio-temporal point process statistics: A review”</span>. <em>Spatial Statistics</em> 18: 505–44.
+</div>
+<div id="ref-medialdea2025analysis" class="csl-entry" role="listitem">
+Medialdea Villanueva, Adriana. 2025. <span>“Analysis and Modeling of Spatio-Temporal Point Processes. Information Theory-Based Approaches and Risk Assessment”</span>. PhD Thesis, University of Granada.
+</div>
+<div id="ref-mohler2011self" class="csl-entry" role="listitem">
+Mohler, George O, Martin B Short, P Jeffrey Brantingham, George E Tita, e Frederic Paik Schoenberg. 2011. <span>“Self-exciting point process modeling of crime”</span>. <em>Journal of the American Statistical Association</em> 106 (493): 100–108.
+</div>
+<div id="ref-moller1998log" class="csl-entry" role="listitem">
+Møller, Jesper, Anne Randi Syversveen, e Rasmus Plenge Waagepetersen. 1998. <span>“Log <span>G</span>aussian <span>C</span>ox processes”</span>. <em>Scandinavian Journal of Statistics</em> 25 (3): 451–82.
+</div>
+<div id="ref-ogata1998space" class="csl-entry" role="listitem">
+Ogata, Yosihiko. 1998. <span>“Space-time point-process models for earthquake occurrences”</span>. <em>Annals of the Institute of Statistical Mathematics</em> 50 (2): 379–402.
+</div>
+<div id="ref-raeisi2021spatio" class="csl-entry" role="listitem">
+Raeisi, Morteza, Florent Bonneu, e Edith Gabriel. 2021. <span>“A spatio-temporal multi-scale model for <span>G</span>eyer saturation point process: <span>A</span>pplication to forest fire occurrences”</span>. <em>Spatial Statistics</em> 41: 100492.
+</div>
+<div id="ref-schoenberg2002point" class="csl-entry" role="listitem">
+Schoenberg, Frederic Paik, David R Brillinger, e Peter Guttorp. 2002. <span>“Point processes, spatial–temporal”</span>. Em <em>Encyclopedia of Environmetrics</em>, editado por Abdel H. El-Shaarawi e Walter W. Piegorsch, 3:1573–77. Wiley.
+</div>
+<div id="ref-siino2018joint" class="csl-entry" role="listitem">
+Siino, Marianna, Giada Adelfio, e Jorge Mateu. 2018. <span>“Joint second-order parameter estimation for spatio-temporal log-<span>G</span>aussian <span>C</span>ox processes”</span>. <em>Stochastic Environmental Research and Risk Assessment</em> 32: 3525–39.
+</div>
+<div id="ref-simpson2015going" class="csl-entry" role="listitem">
+Simpson, Daniel, Janine B Illian, Finn Lindgren, Sigrunn H Sørbye, e Håvard Rue. 2015. <span>“Going off grid: <span>C</span>omputationally efficient inference for log-<span>G</span>aussian <span>C</span>ox processes”</span>. <em>Biometrika</em> 103 (1): 49–70.
+</div>
+<div id="ref-sun2014lecture" class="csl-entry" role="listitem">
+Sun, Dennis. 2014. <span>“Lecture 10: <span>S</span>patio-<span>T</span>emporal <span>P</span>oint <span>P</span>rocesses”</span>. Course Stats 253, Stanford University.
+</div>
+<div id="ref-taylor2013lgcp" class="csl-entry" role="listitem">
+Taylor, Benjamin M, Tilman M Davies, Barry S Rowlingson, e Peter J Diggle. 2013. <span>“lgcp: <span>A</span>n <span>R</span> <span>P</span>ackage for <span>I</span>nference with <span>S</span>patial and <span>S</span>patio-<span>T</span>emporal <span>L</span>og-<span>G</span>aussian <span>C</span>ox <span>P</span>rocesses”</span>. <em>Journal of Statistical Software</em> 52 (4): 1–40.
+</div>
+<div id="ref-wikle2019spatio" class="csl-entry" role="listitem">
+Wikle, Christopher K, Andrew Zammit-Mangion, e Noel Cressie. 2019. <em>Spatio-temporal statistics with R</em>. Chapman; Hall/CRC.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./gstemporal.html" class="pagination-link" aria-label="Geoestatística Espaço-Temporal">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./STdados_Area.html" class="pagination-link" aria-label="Dados de Área Espaço-Temporais">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Nhancololo/Introducao-a-Estatistica-Espacial">
+      <i class="bi bi-github" role="img" aria-label="Código Fonte">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://linkedin.com/in/almonha">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://nhancololo.github.io/">
+      <i class="bi bi-globe" role="img" aria-label="Website Pessoal">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

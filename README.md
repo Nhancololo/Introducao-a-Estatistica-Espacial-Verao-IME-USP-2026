@@ -35,7 +35,8 @@ O curso está estruturado em módulos que cobrem desde a base computacional até
 Se este material for útil para sua pesquisa ou trabalho, por favor, utilize as citações abaixo.
 
 ### Citação Geral do Curso
-> Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). *Introdução à Estatística Espacial: Teoria e Aplicações com R*. Notas de aula do Curso de Verão IME-USP. Disponível em: https://introducao-estatistica-espacial.netlify.app/
+
+> Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). *Introdução à Estatística Espacial: Teoria e Aplicações com R*. Notas de aula do Curso de Verão IME-USP. DOI: [10.5281/zenodo.19256838](https://zenodo.org/records/19256839). Disponível em: https://introducao-estatistica-espacial.netlify.app/
 
 ### Para a seção de Processos Pontuais
 > Nhancololo, A. M. (2024). *Processos pontuais espaciais univariados aplicados à distribuição de espécies arbóreas em florestas naturais*. Dissertação (Mestrado em Estatística e Experimentação Agropecuária) - Universidade Federal de Lavras, Lavras.

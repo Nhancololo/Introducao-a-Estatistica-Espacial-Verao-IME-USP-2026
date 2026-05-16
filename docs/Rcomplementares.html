@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Recursos Computacionais Complementares – Introdução à Estatística Espacial</title>
+<title>9&nbsp; Recursos Computacionais Complementares – Introdução à Estatística Espacial</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./references.html" rel="next">
-<link href="./spatiotemporal.html" rel="prev">
+<link href="./STdados_Area.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -141,7 +141,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -268,8 +268,20 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./spatiotemporal.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelagem Espaço-Temporal</span></span></a>
+  <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./PointSptemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./STdados_Area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span></a>
   </div>
 </li>
       </ul>
@@ -286,7 +298,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
   </div>
 </li>
       </ul>
@@ -307,19 +319,20 @@ div.csl-indent {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#shinyappspatialmodelfeedback" id="toc-shinyappspatialmodelfeedback" class="nav-link active" data-scroll-target="#shinyappspatialmodelfeedback"><span class="header-section-number">7.1</span> ShinyAppSpatialModelFeedback</a></li>
-  <li><a href="#spatialepiapp" id="toc-spatialepiapp" class="nav-link" data-scroll-target="#spatialepiapp"><span class="header-section-number">7.2</span> SpatialEpiApp</a></li>
-  <li><a href="#sstcdapp" id="toc-sstcdapp" class="nav-link" data-scroll-target="#sstcdapp"><span class="header-section-number">7.3</span> SSTCDapp</a></li>
-  <li><a href="#repositório-brverse" id="toc-repositório-brverse" class="nav-link" data-scroll-target="#repositório-brverse"><span class="header-section-number">7.4</span> Repositório brverse</a></li>
+  <li><a href="#sdmtmb" id="toc-sdmtmb" class="nav-link active" data-scroll-target="#sdmtmb"><span class="header-section-number">9.1</span> sdmTMB</a></li>
+  <li><a href="#shinyappspatialmodelfeedback" id="toc-shinyappspatialmodelfeedback" class="nav-link" data-scroll-target="#shinyappspatialmodelfeedback"><span class="header-section-number">9.2</span> ShinyAppSpatialModelFeedback</a></li>
+  <li><a href="#spatialepiapp" id="toc-spatialepiapp" class="nav-link" data-scroll-target="#spatialepiapp"><span class="header-section-number">9.3</span> SpatialEpiApp</a></li>
+  <li><a href="#sstcdapp" id="toc-sstcdapp" class="nav-link" data-scroll-target="#sstcdapp"><span class="header-section-number">9.4</span> SSTCDapp</a></li>
+  <li><a href="#repositório-brverse" id="toc-repositório-brverse" class="nav-link" data-scroll-target="#repositório-brverse"><span class="header-section-number">9.5</span> Repositório brverse</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></h1>
 </div>
 
 
@@ -337,8 +350,30 @@ div.csl-indent {
 
 
 <p>Para estudantes e pesquisadores que compreendem a teoria da estatística espacial (abordagem frequentista ou Bayesiana), mas que não possuem proficiência na escrita de códigos em R, existem ferramentas facilitadoras.</p>
-<section id="shinyappspatialmodelfeedback" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="shinyappspatialmodelfeedback"><span class="header-section-number">7.1</span> ShinyAppSpatialModelFeedback</h2>
+<section id="sdmtmb" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sdmtmb"><span class="header-section-number">9.1</span> sdmTMB</h2>
+<p>Desenvolvido por <span class="citation" data-cites="anderson2025sdmtmb">Anderson et al. (<a href="references.html#ref-anderson2025sdmtmb" role="doc-biblioref">2025</a>)</span>, o <a href="https://sdmtmb.github.io/sdmTMB/">sdmTMB</a> é uma alternativa voltada para o ajuste de modelos geoestatísticos hierárquicos (mistos) lineares generalizados com campos aleatórios espaciais e espaço-temporais. Ele implementa a metodologia SPDE (<em>Stochastic Partial Differential Equation</em>, ver <span class="citation" data-cites="krainski2018advanced">Krainski et al. (<a href="references.html#ref-krainski2018advanced" role="doc-biblioref">2018</a>)</span>) acoplando a velocidade computacional do <em>Template Model Builder</em> (<a href="https://kaskr.github.io/adcomp/Introduction.html">TMB</a>, ver <span class="citation" data-cites="osgood2023statistical">Osgood-Zimmerman e Wakefield (<a href="references.html#ref-osgood2023statistical" role="doc-biblioref">2023</a>)</span>) à flexibilidade das malhas estruturadas pelo <a href="https://inlabru-org.github.io/fmesher/">fmesher</a> ou <a href="https://www.r-inla.org/">R-INLA</a>. O principal diferencial do pacote é oferecer uma interface familiar para usuários de pacotes consolidados como <code>lme4</code> <span class="citation" data-cites="bates2015fitting">(<a href="references.html#ref-bates2015fitting" role="doc-biblioref">Bates et al. 2015</a>)</span>, <a href="https://glmmtmb.github.io/glmmTMB/">glmmTMB</a> (ver <a href="https://fhernanb.github.io/libro_modelos_mixtos/pac-glmmTMB.html">aqui</a> ) e <a href="https://webhomes.maths.ed.ac.uk/~swood34/mgcv/">mgcv</a>,(ver <span class="citation" data-cites="wood2025generalized">Wood (<a href="references.html#ref-wood2025generalized" role="doc-biblioref">2025</a>)</span>).</p>
+<p><strong>Funções principais</strong></p>
+<ul>
+<li><p><strong>Componentes não-estacionários:</strong> Suporte para coeficientes que variam ao longo do tempo (via <em>random walks</em> ou processos AR1) e coeficientes que variam no espaço (SVC).</p></li>
+<li><p><strong>Estrutura delta:</strong> Formulação nativa de modelos de duas partes (<em>hurdle</em>), incluindo a abordagem <em>Poisson-link</em> para o tratamento robusto de bases de dados inflacionadas de zeros.</p></li>
+<li><p><strong>Flexibilidade espacial:</strong> Capacidade de modelar anisotropia geométrica, permitindo que a dependência espacial apresente taxas de decaimento distintas dependendo da direção geográfica.</p></li>
+<li><p><strong>Suavizadores penalizados:</strong> Integração direta com a sintaxe de <em>splines</em> <code>s()</code> e <code>t2()</code> derivada do <code>mgcv</code>.</p></li>
+<li><p><strong>Amostragem Bayesiana:</strong> Transição direta para inferência Bayesiana por meio da integração com os pacotes <a href="https://github.com/kaskr/tmbstan">tmbstan</a> e <a href="https://github.com/stan-dev/rstan/wiki/Rstan-Getting-Started">rstan</a>.</p></li>
+</ul>
+<p><strong>Como utilizar</strong></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(sdmTMB)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Para mais informações sugiro a leitura do artigo <span class="citation" data-cites="anderson2025sdmtmb">Anderson et al. (<a href="references.html#ref-anderson2025sdmtmb" role="doc-biblioref">2025</a>)</span>.</p>
+</section>
+<section id="shinyappspatialmodelfeedback" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="shinyappspatialmodelfeedback"><span class="header-section-number">9.2</span> ShinyAppSpatialModelFeedback</h2>
 <p>Desenvolvido por Mario Figueira Pereira e colaboradores (Universidade de Valência).</p>
 <p>Trata-se de uma aplicação Shiny (<em>ShinyAppSpatialModelFeedback</em>) projetada especificamente para ajuste de modelos espaciais utilizando pacote INLA (<em>Integrated Nested Laplace Approximation</em>) e a abordagem SPDE (<em>Stochastic Partial Differential Equations</em>). A interface gráfica permite ao usuário realizar desde a simulação de dados espaciais até o ajuste de modelos complexos sem a necessidade de programar manualmente a estrutura do modelo.</p>
 <p><strong>Funções suportadas</strong></p>
@@ -354,17 +389,17 @@ div.csl-indent {
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(shiny)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runGitHub</span>(<span class="at">repo =</span> <span class="st">"ShinyAppSpatialModelFeedback"</span>, <span class="at">username =</span> <span class="st">"MarioFigueiraP"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(shiny)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runGitHub</span>(<span class="at">repo =</span> <span class="st">"ShinyAppSpatialModelFeedback"</span>, <span class="at">username =</span> <span class="st">"MarioFigueiraP"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para mais detalhes consulte o Github do Mário clicando <a href="https://github.com/MarioFigueiraP/ShinyAppSpatialModelFeedback">aqui</a> bem como o artigo <span class="citation" data-cites="figueira2024shiny">Figueira, Conesa, e López-Quı́lez (<a href="references.html#ref-figueira2024shiny" role="doc-biblioref">2024</a>)</span> .</p>
 </section>
-<section id="spatialepiapp" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="spatialepiapp"><span class="header-section-number">7.2</span> SpatialEpiApp</h2>
+<section id="spatialepiapp" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="spatialepiapp"><span class="header-section-number">9.3</span> SpatialEpiApp</h2>
 <p>Desenvolvido pela professora Paula Moraga (KAUST), o <em>SpatialEpiApp</em> é uma aplicação web baseada em Shiny focada na análise de dados epidemiológicos usando abordagens espaciais e espaço-temporais.</p>
 <p>A aplicação integra visualização interativa de dados com dois dos métodos: inferência Bayesiana via INLA e estatística de varredura (<a href="https://en.wikipedia.org/wiki/Scan_statistic">scan statistics</a>).</p>
 <p><strong>Funções suportadas</strong></p>
@@ -380,18 +415,18 @@ div.csl-indent {
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(remotes)) <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"Paula-Moraga/SpatialEpiApp"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(SpatialEpiApp)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">run_app</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(remotes)) <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"Paula-Moraga/SpatialEpiApp"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(SpatialEpiApp)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">run_app</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para mais detalhes, consulte o repositório oficial clicando <a href="https://www.paulamoraga.com/software.html">aqui</a> bem como o artigo original <span class="citation" data-cites="moraga2017spatialepiapp">Moraga (<a href="references.html#ref-moraga2017spatialepiapp" role="doc-biblioref">2017</a>)</span> .</p>
 </section>
-<section id="sstcdapp" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="sstcdapp"><span class="header-section-number">7.3</span> SSTCDapp</h2>
+<section id="sstcdapp" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sstcdapp"><span class="header-section-number">9.4</span> SSTCDapp</h2>
 <p>Desenvolvido pelo grupo de estatística espacial da Universidade Pública de Navarra (<a href="https://spatialstatisticsupna.github.io/">UPNA</a>), o <code>SSTCDapp</code> é uma aplicação Shiny focada na análise de dados de contagem (por exemplo, número de casos de doenças ou crimes) em contextos espaciais e espaço-temporais.</p>
 <p>A ferramenta permite o ajuste de modelos hierárquicos Bayesianos espaciais e oferece uma interface amigável para quem deseja analisar riscos relativos e padrões temporais sem escrever código extensivo em R/Rstudio.</p>
 <p><strong>Funções principais</strong></p>
@@ -404,8 +439,8 @@ div.csl-indent {
 <p>A ferramenta é gratuita, mas requer um registro simples para obtenção de senha de acesso. Qualquer problema eles disponibilizaram o email <a href="mailto:app.estadistica@unavarra.es">app.estadistica@unavarra.es</a>.</p>
 <p><strong>Nota:</strong> Não encontrei um artigo referente ao uso deste app. Caso tenha conhecimento de alguma publicação relacionada, por favor, informe-me pelo email <a href="mailto:amnhancololo@gmail.com">amnhancololo@gmail.com</a>, porém os slides <span class="citation" data-cites="Adin2019ShinyDiseaseMapping">Adin, Goicoa, e Ugarte (<a href="references.html#ref-Adin2019ShinyDiseaseMapping" role="doc-biblioref">2019</a>)</span> dão uma visão geral.</p>
 </section>
-<section id="repositório-brverse" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="repositório-brverse"><span class="header-section-number">7.4</span> Repositório brverse</h2>
+<section id="repositório-brverse" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="repositório-brverse"><span class="header-section-number">9.5</span> Repositório brverse</h2>
 <p>De Rafael H. M. Pereira e colaboradores, o <em>brverse</em> é um repositório que contém vários pacotes <code>R</code> que permitem o acesso a dados Brasileiros.</p>
 <p><strong>Áreas de dados abrangidas</strong></p>
 <p>O repositório organiza dezenas de pacotes divididos por temas, incluindo:</p>
@@ -420,9 +455,9 @@ div.csl-indent {
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(geobr, ipeadatar, censobr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(geobr, ipeadatar, censobr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para acessar a lista completa de pacotes e suas respectivas documentações, consulte o repositório oficial no GitHub clicando <a href="https://github.com/ipeaGIT/brverse">aqui</a>.</p>
@@ -445,11 +480,26 @@ Dica
 <div id="ref-Adin2019ShinyDiseaseMapping" class="csl-entry" role="listitem">
 Adin, Aritz, Tomás Goicoa, e Lola Ugarte. 2019. <span>“Shiny web application for disease mapping: Making easy the fit of spatio-temporal models”</span>. Em <em>Proceedings of the UseR! 2019 Conference</em>. Toulouse, France: Public University of Navarre.
 </div>
+<div id="ref-anderson2025sdmtmb" class="csl-entry" role="listitem">
+Anderson, Sean C, Eric J Ward, Philina A English, Lewis AK Barnett, e James T Thorson. 2025. <span>“sdmTMB: an R package for fast, flexible, and user-friendly generalized linear mixed effects models with spatial and spatiotemporal random fields”</span>. <em>Journal of Statistical Software</em> 115: 1–46.
+</div>
+<div id="ref-bates2015fitting" class="csl-entry" role="listitem">
+Bates, Douglas, Martin Mächler, Ben Bolker, e Steve Walker. 2015. <span>“Fitting linear mixed-effects models using lme4”</span>. <em>Journal of statistical software</em> 67: 1–48.
+</div>
 <div id="ref-figueira2024shiny" class="csl-entry" role="listitem">
 Figueira, Mario, David Conesa, e Antonio López-Quı́lez. 2024. <span>“A shiny R app for spatial analysis of species distribution models”</span>. <em>Ecological Informatics</em> 80: 102542.
 </div>
+<div id="ref-krainski2018advanced" class="csl-entry" role="listitem">
+Krainski, Elias, Virgilio Gómez-Rubio, Haakon Bakka, Amanda Lenzi, Daniela Castro-Camilo, Daniel Simpson, Finn Lindgren, e Håvard Rue. 2018. <em>Advanced spatial modeling with stochastic partial differential equations using R and INLA</em>. Chapman; Hall/CRC.
+</div>
 <div id="ref-moraga2017spatialepiapp" class="csl-entry" role="listitem">
 Moraga, Paula. 2017. <span>“SpatialEpiApp: A Shiny web application for the analysis of spatial and spatio-temporal disease data”</span>. <em>Spatial and Spatio-temporal Epidemiology</em> 23: 47–57.
+</div>
+<div id="ref-osgood2023statistical" class="csl-entry" role="listitem">
+Osgood-Zimmerman, Aaron, e Jon Wakefield. 2023. <span>“A statistical review of template model builder: A flexible tool for spatial modelling”</span>. <em>International Statistical Review</em> 91 (2): 318–42.
+</div>
+<div id="ref-wood2025generalized" class="csl-entry" role="listitem">
+Wood, Simon N. 2025. <span>“Generalized additive models”</span>. <em>Annual Review of Statistics and Its Application</em> 12 (1): 497–526.
 </div>
 </div>
 </section>
@@ -857,8 +907,8 @@ Moraga, Paula. 2017. <span>“SpatialEpiApp: A Shiny web application for the ana
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./spatiotemporal.html" class="pagination-link" aria-label="Modelagem Espaço-Temporal">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelagem Espaço-Temporal</span></span>
+      <a href="./STdados_Area.html" class="pagination-link" aria-label="Dados de Área Espaço-Temporais">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

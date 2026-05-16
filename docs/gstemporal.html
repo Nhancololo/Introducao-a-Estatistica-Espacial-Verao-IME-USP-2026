@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Geoestatística Espaço-Temporal – Introdução à Estatística Espacial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./PointSptemporal.html" rel="next">
+<link href="./point_process.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./gstemporal.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introdução à Estatística Espacial</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Introdução ao R/Rstudio</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Fundamentos da Estatística Espacial</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Geostatística</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./geostat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Dados de Área (Lattice)</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Processos Pontuais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./point_process.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Processos Pontuais</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Espaço-Temporal</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./gstemporal.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./PointSptemporal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./STdados_Area.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Recursos Computacionais Complementares</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências Bibliográficas</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#conceitos-básicos" id="toc-conceitos-básicos" class="nav-link active" data-scroll-target="#conceitos-básicos"><span class="header-section-number">7</span> Conceitos básicos</a>
+  <ul class="collapse">
+  <li><a href="#escala-e-a-anisotropia" id="toc-escala-e-a-anisotropia" class="nav-link" data-scroll-target="#escala-e-a-anisotropia"><span class="header-section-number">7.1</span> Escala e a Anisotropia</a></li>
+  <li><a href="#análise-exploratória-de-dados-espaço-temporais-st-esda" id="toc-análise-exploratória-de-dados-espaço-temporais-st-esda" class="nav-link" data-scroll-target="#análise-exploratória-de-dados-espaço-temporais-st-esda"><span class="header-section-number">7.2</span> Análise Exploratória de Dados Espaço-Temporais (ST-ESDA)</a>
+  <ul class="collapse">
+  <li><a href="#criação-da-estrutura-de-dados-espaço-temporais-no-r" id="toc-criação-da-estrutura-de-dados-espaço-temporais-no-r" class="nav-link" data-scroll-target="#criação-da-estrutura-de-dados-espaço-temporais-no-r"><span class="header-section-number">7.2.1</span> Criação da estrutura de dados espaço-temporais no R</a></li>
+  </ul></li>
+  <li><a href="#sec-estacionaridade-st" id="toc-sec-estacionaridade-st" class="nav-link" data-scroll-target="#sec-estacionaridade-st"><span class="header-section-number">7.3</span> Estacionariedade no Espaço-Tempo</a></li>
+  <li><a href="#sec-variograma-st" id="toc-sec-variograma-st" class="nav-link" data-scroll-target="#sec-variograma-st"><span class="header-section-number">7.4</span> Variograma Espaço-Temporal</a>
+  <ul class="collapse">
+  <li><a href="#variogramas-marginais" id="toc-variogramas-marginais" class="nav-link" data-scroll-target="#variogramas-marginais"><span class="header-section-number">7.4.1</span> Variogramas Marginais</a></li>
+  <li><a href="#modelos-de-covariância-espaço-temporal" id="toc-modelos-de-covariância-espaço-temporal" class="nav-link" data-scroll-target="#modelos-de-covariância-espaço-temporal"><span class="header-section-number">7.4.2</span> Modelos de Covariância Espaço-Temporal</a></li>
+  <li><a href="#visualização-e-diagnóstico" id="toc-visualização-e-diagnóstico" class="nav-link" data-scroll-target="#visualização-e-diagnóstico"><span class="header-section-number">7.4.3</span> Visualização e Diagnóstico</a></li>
+  <li><a href="#prática-no-r" id="toc-prática-no-r" class="nav-link" data-scroll-target="#prática-no-r"><span class="header-section-number">7.4.4</span> Prática no R</a></li>
+  </ul></li>
+  <li><a href="#sec-krigagem-st" id="toc-sec-krigagem-st" class="nav-link" data-scroll-target="#sec-krigagem-st"><span class="header-section-number">7.5</span> Krigagem Espaço-Temporal</a>
+  <ul class="collapse">
+  <li><a href="#prática-no-r-krigagem-espaço-temporal" id="toc-prática-no-r-krigagem-espaço-temporal" class="nav-link" data-scroll-target="#prática-no-r-krigagem-espaço-temporal"><span class="header-section-number">7.5.1</span> Prática no R: Krigagem Espaço-Temporal</a></li>
+  </ul></li>
+  <li><a href="#sec-validacao-st" id="toc-sec-validacao-st" class="nav-link" data-scroll-target="#sec-validacao-st"><span class="header-section-number">7.6</span> Validação e Diagnóstico</a>
+  <ul class="collapse">
+  <li><a href="#métricas-de-desempenho" id="toc-métricas-de-desempenho" class="nav-link" data-scroll-target="#métricas-de-desempenho"><span class="header-section-number">7.6.1</span> Métricas de Desempenho</a></li>
+  </ul></li>
+  <li><a href="#desafios-e-abordagens-modernas" id="toc-desafios-e-abordagens-modernas" class="nav-link" data-scroll-target="#desafios-e-abordagens-modernas"><span class="header-section-number">7.7</span> Desafios e Abordagens Modernas</a>
+  <ul class="collapse">
+  <li><a href="#spde-no-espaço-tempo" id="toc-spde-no-espaço-tempo" class="nav-link" data-scroll-target="#spde-no-espaço-tempo"><span class="header-section-number">7.7.1</span> SPDE no Espaço-Tempo</a></li>
+  <li><a href="#modelos-dinâmicos-lineares-dlm" id="toc-modelos-dinâmicos-lineares-dlm" class="nav-link" data-scroll-target="#modelos-dinâmicos-lineares-dlm"><span class="header-section-number">7.7.2</span> Modelos Dinâmicos Lineares (DLM)</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./gstemporal.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-geoest_st" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Geoestatística Espaço-Temporal</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>No <a href="geostat.html" class="quarto-xref"><span>Capítulo 3</span></a>, dedicamo-nos à modelagem de fenômenos espaciais estáticos, onde a variável regionalizada <span class="math inline">\(Y(\mathbf{s})\)</span> era tratada como uma “fotografia” instantânea de um processo num tempo fixo <span class="math inline">\(t_0\)</span>. Contudo, a realidade raramente é estática. Fenômenos ambientais, como a dispersão de poluentes atmosféricos, a propagação de doenças ou a dinâmica de chuvas, evoluem simultaneamente no espaço e no tempo.</p>
+<p>Este capítulo expande o que foi visto no <a href="geostat.html" class="quarto-xref"><span>Capítulo 3</span></a>, para o domínio espaço-temporal. O objeto de estudo deixa de ser uma superfície estática para se tornar um processo dinâmico estocástico <span class="math inline">\(Y(\mathbf{s}, t)\)</span>. O objetivo central desloca-se da interpolação espacial pura para a previsão do comportamento do fenômeno em locais não monitorados e instantes futuros, integrando a autocorrelação espacial com a dinâmica temporal <span class="citation" data-cites="cressie2011statistics">(<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">Cressie e Wikle 2011</a>)</span>.</p>
+<section id="conceitos-básicos" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Conceitos básicos</h1>
+<p>A Geoestatística espaço-temporal generaliza a teoria das variáveis regionalizadas para o domínio misto <span class="math inline">\(D \times T\)</span>, onde <span class="math inline">\(D \subseteq \mathbb{R}^d\)</span> representa o domínio espacial e <span class="math inline">\(T \subseteq \mathbb{R}\)</span> o domínio temporal.</p>
+<p>Definimos um Campo Aleatório Espaço-Temporal (ou Processo Estocástico) como uma coleção de variáveis aleatórias:</p>
+<p><span class="math display">\[\{Y(\mathbf{s}, t) : \mathbf{s} \in D, t \in T\}\]</span></p>
+<p>Onde <span class="math inline">\(Y(\mathbf{s}, t)\)</span> representa o valor do processo na localização <span class="math inline">\(\mathbf{s}\)</span> e no instante <span class="math inline">\(t\)</span>.</p>
+<p>Ao contrário da geoestatística puramente espacial, onde a ordenação dos dados em <span class="math inline">\(\mathbb{R}^2\)</span> não é natural, a componente temporal introduz uma ordenação intrínseca e uma causalidade (o passado influencia o futuro, mas não o inverso). <span class="citation" data-cites="kyriakidis1999geostatistical">Kyriakidis e Journel (<a href="references.html#ref-kyriakidis1999geostatistical" role="doc-biblioref">1999</a>)</span> classificam as abordagens de modelagem em duas categorias principais:</p>
+<ul>
+<li><p>Vetores de séries temporais: Onde o foco é a dinâmica temporal em locais discretos.</p></li>
+<li><p>Campos aleatórios contínuos: Onde espaço e tempo são tratados como um continuum unificado, permitindo a definição de covariâncias conjuntas <span class="math inline">\(C(\mathbf{h}, u)\)</span>, onde <span class="math inline">\(\mathbf{h}\)</span> é a separação espacial e <span class="math inline">\(u\)</span> é a separação temporal.</p></li>
+</ul>
+<p>A grande vantagem desta segunda abordagem, adotada aqui, é a capacidade de realizar Krigagem Espaço-Temporal, permitindo prever valores em qualquer coordenada <span class="math inline">\((\mathbf{s}_0, t_0)\)</span> do domínio contínuo, preenchendo lacunas de dados de sensores e prevendo estados futuros.</p>
+<section id="escala-e-a-anisotropia" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="escala-e-a-anisotropia"><span class="header-section-number">7.1</span> Escala e a Anisotropia</h2>
+<p>A transição do espaço para o espaço-tempo introduz um desafio de incomensurabilidade das unidades. No caso puramente espacial, as coordenadas <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> são isotrópicas ou geometricamente ajustáveis, pois ambas representam distâncias físicas (metros). No domínio espaço-temporal, estamos a tentar medir a “distância” entre dois pontos <span class="math inline">\(A=(\mathbf{s}_i, t_k)\)</span> e <span class="math inline">\(B=(\mathbf{s}_j, t_l)\)</span> cujas unidades são heterogêneas (metros vs.&nbsp;segundos/dias).</p>
+<p>Como definir se o ponto <span class="math inline">\(A\)</span> está próximo de <span class="math inline">\(B\)</span>? Uma distância euclidiana simples <span class="math inline">\(\sqrt{\|\mathbf{h}\|^2 + u^2}\)</span> não faz sentido físico, pois soma metros quadrados com segundos quadrados.</p>
+<p>Para resolver este problema, a literatura propõe tratar o tempo como uma dimensão espacial adicional, mas redimensionada por um fator de velocidade. <span class="citation" data-cites="graler2016spatio">Gr"aler, Pebesma, e Heuvelink (<a href="references.html#ref-graler2016spatio" role="doc-biblioref">2016</a>)</span> e <span class="citation" data-cites="gneiting2002nonseparable">Gneiting (<a href="references.html#ref-gneiting2002nonseparable" role="doc-biblioref">2002</a>)</span> formalizam isso através de uma métrica espaço-temporal ajustada. A distância espaço-temporal <span class="math inline">\(d_{ST}\)</span> entre dois pontos separados por um lag espacial <span class="math inline">\(\mathbf{h}\)</span> e um lag temporal <span class="math inline">\(u\)</span> é definida como:</p>
+<p><span id="eq-distancia_st"><span class="math display">\[d_{ST}(\mathbf{h}, u) = \sqrt{\|\mathbf{h}\|^2 + (\kappa \cdot u)^2} \tag{7.1}\]</span></span></p>
+<p>Onde <span class="math inline">\(\kappa\)</span> é um parâmetro de conversão de unidades (velocidade média característica do fenômeno), que transforma unidades de tempo em unidades de espaço (ex: <span class="math inline">\(m/s \cdot s = m\)</span>). Este parâmetro torna o tempo equivalente ao espaço, permitindo o uso de modelos de variograma estacionários em <span class="math inline">\(\mathbb{R}^{d+1}\)</span>. A estimação correta de <span class="math inline">\(\kappa\)</span> é crucial; se <span class="math inline">\(\kappa \to 0\)</span>, o tempo torna-se irrelevante (processo puramente espacial repetido); se <span class="math inline">\(\kappa \to \infty\)</span>, o espaço torna-se irrelevante.</p>
+</section>
+<section id="análise-exploratória-de-dados-espaço-temporais-st-esda" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="análise-exploratória-de-dados-espaço-temporais-st-esda"><span class="header-section-number">7.2</span> Análise Exploratória de Dados Espaço-Temporais (ST-ESDA)</h2>
+<p>Antes de ajustar modelos de covariância complexos, é imperativo compreender a estrutura dinâmica dos dados. A Análise Exploratória de Dados Espaciais (ESDA), vista no <a href="geostat.html" class="quarto-xref"><span>Capítulo 3</span></a>, evolui aqui para ST-ESDA (<em>Spatio-Temporal Exploratory Data Analysis</em>).</p>
+<p>Utilizaremos o conjunto de dados air (qualidade do ar na Alemanha) do pacote <em>spacetime</em> para ilustrar estas técnicas.</p>
+<p>Os dados espaço-temporais no R são frequentemente geridos por estruturas específicas que organizam a geometria espacial e o índice temporal. O pacote <em>spacetime</em> <span class="citation" data-cites="pebesma2012spacetime">(<a href="references.html#ref-pebesma2012spacetime" role="doc-biblioref">Pebesma 2012</a>)</span> fornece a classe STFDF (<em>Space-Time Full Data Frame</em>), ideal para esta tarefa.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(spacetime, gstat, ggplot2, viridis, dplyr, sf, lubridate, ragg)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(air) </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># air_st é um objeto STFDF (Space-Time Full Data Frame)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Contém:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># - sp: geometria das estações (SpatialPoints)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># - time: datas das observações</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># - data: medições de PM10</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>rural <span class="ot">=</span> <span class="fu">STFDF</span>(stations, dates, <span class="fu">data.frame</span>(<span class="at">PM10 =</span> <span class="fu">as.vector</span>(air)))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertendo para formato longo (Tidy) para facilitar o uso com ggplot2</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>df_st <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(rural) <span class="sc">%&gt;%</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>   dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">date =</span> <span class="fu">as.Date</span>(time) </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="at">PM10 =</span> PM10) <span class="sc">%&gt;%</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(PM10))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(df_st)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 149,151
+Columns: 8
+$ coords.x1 &lt;dbl&gt; 9.207747, 9.207747, 9.207747, 9.207747, 9.207747, 9.207747, …
+$ coords.x2 &lt;dbl&gt; 48.3454, 48.3454, 48.3454, 48.3454, 48.3454, 48.3454, 48.345…
+$ sp.ID     &lt;fct&gt; DEBW087, DEBW087, DEBW087, DEBW087, DEBW087, DEBW087, DEBW08…
+$ time      &lt;date&gt; 1998-01-01, 1998-01-02, 1998-01-03, 1998-01-04, 1998-01-05,…
+$ endTime   &lt;dttm&gt; 1998-01-02, 1998-01-03, 1998-01-04, 1998-01-05, 1998-01-06,…
+$ timeIndex &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1…
+$ PM10      &lt;dbl&gt; 14.625, 7.625, 3.292, 6.000, 6.125, 12.167, 10.125, 6.167, 9…
+$ date      &lt;date&gt; 1998-01-01, 1998-01-02, 1998-01-03, 1998-01-04, 1998-01-05,…</code></pre>
+</div>
+</div>
+<p><strong>Mapas de Séries Temporais (<em>Spaghetti Plots</em>)</strong></p>
+<p>A primeira abordagem visual é inspecionar a evolução temporal de todas as localizações simultaneamente. Este gráfico, conhecido como <em>Spaghetti Plot</em>, permite identificar:</p>
+<ul>
+<li><p>Tendência Global: Se todas as linhas sobem ou descem juntas.</p></li>
+<li><p>Sazonalidade: Padrões cíclicos anuais ou diários.</p></li>
+<li><p>Outliers Espaciais: Estações (linhas) que se comportam de forma distinta da “massa” de dados.</p></li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_st, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> PM10, <span class="at">group =</span> sp.ID)) <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">color =</span> <span class="st">"darkred"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Evolução Temporal do PM10 (Alemanha)"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Séries temporais de estações rurais de fundo"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tempo"</span>, <span class="at">y =</span> <span class="st">"Concentração PM10"</span>) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-spaghetti" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spaghetti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gstemporal_files/figure-html/fig-spaghetti-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spaghetti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.1: Spaghetti Plot das concentrações de PM10. Cada linha representa uma estação de monitoramento. A linha vermelha indica a tendência média suavizada.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Diagramas de Hovmöller</strong></p>
+<p>Uma das ferramentas mais poderosas na análise espaço-temporal é o Diagrama de Hovmöller. Originalmente desenvolvido na meteorologia, este gráfico colapsa uma das dimensões espaciais (latitude ou longitude) para visualizar o transporte ou propagação de fenômenos ao longo do tempo.</p>
+<p>Imagine que temos um poluente a ser transportado por ventos de Oeste para Este. Num gráfico onde o eixo X é o Tempo e o eixo Y é a Longitude, veríamos faixas diagonais de concentração, indicando que o pico de poluição se move para leste à medida que o tempo avança.</p>
+<ul>
+<li><p>Hovmöller Latitude-Tempo: Útil para ver padrões Norte-Sul.</p></li>
+<li><p>Hovmöller Longitude-Tempo: Útil para ver padrões Leste-Oeste.</p></li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Precisamos das coordenadas lat/long no dataframe</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>df_st <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">lon =</span> coords.x1,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">lat =</span> coords.x2,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">station_id =</span> sp.ID</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>df_estacoes_media <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(station_id, lon, lat) <span class="sc">%&gt;%</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">PM10_medio =</span> <span class="fu">mean</span>(PM10, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(df_estacoes_media)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_st, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> lat, <span class="at">fill =</span> PM10)) <span class="sc">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"inferno"</span>, <span class="at">name =</span> <span class="st">"PM10"</span>) <span class="sc">+</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Diagrama de Hovmöller"</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Variação Latitudinal ao longo do Tempo"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tempo"</span>, <span class="at">y =</span> <span class="st">"Latitude (Norte-Sul)"</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A interpretação da <span class="quarto-unresolved-ref">?fig-hovmoller</span> permite diagnosticar a estacionariedade. Se observarmos faixas verticais claras (cores constantes ao longo de Y para um dado X), significa que o fenômeno ocorre em todo o espaço simultaneamente (apenas dependência temporal). Se virmos manchas localizadas, há forte interação espaço-tempo.</p>
+<p>A visualização da sequência de mapas no tempo é também fundamental para entender a difusão do processo. No R, o pacote <em>gganimate</em> facilita esta tarefa.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Dica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A animação permite ao analista perceber intuitivamente o alcance temporal da correlação. Se o mapa “pisca” erraticamente de um dia para o outro, a correlação temporal é baixa. Se as manchas de alta concentração se movem e se dissipam lentamente, a correlação temporal é alta.</p>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(gganimate, rnaturalearth, gifski,magick)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>germany <span class="ot">&lt;-</span> <span class="fu">ne_countries</span>(<span class="at">scale =</span> <span class="st">"medium"</span>, <span class="at">country =</span> <span class="st">"Germany"</span>, <span class="at">returnclass =</span> <span class="st">"sf"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>df_subset <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2005-01-01"</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">"2005-01-31"</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>anim <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> germany, <span class="at">fill =</span> <span class="st">"gray95"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> df_subset, <span class="fu">aes</span>(<span class="at">x =</span> lon, <span class="at">y =</span> lat, <span class="at">color =</span> PM10, <span class="at">size =</span> PM10), <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_viridis_c</span>(<span class="at">option =</span> <span class="st">"magma"</span>) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Data: {frame_time}'</span>, <span class="at">x =</span> <span class="st">"Longitude"</span>, <span class="at">y =</span> <span class="st">"Latitude"</span>) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transition_time</span>(date) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ease_aes</span>(<span class="st">'linear'</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">animate</span>(anim, </span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">nframes =</span> <span class="dv">100</span>, </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">fps =</span> <span class="dv">10</span>, </span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="at">renderer =</span> <span class="fu">gifski_renderer</span>(),</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">width =</span> <span class="dv">700</span>, </span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        <span class="at">height =</span> <span class="dv">500</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="criação-da-estrutura-de-dados-espaço-temporais-no-r" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="criação-da-estrutura-de-dados-espaço-temporais-no-r"><span class="header-section-number">7.2.1</span> Criação da estrutura de dados espaço-temporais no R</h3>
+<p>A análise de dados espaço-temporais requer estruturas que consigam armazenar, de forma eficiente e integrada, a informação geográfica, a informação temporal e os valores das variáveis de interesse. No ambiente R, o pacote <em>spacetime</em> <span class="citation" data-cites="pebesma2012spacetime">(<a href="references.html#ref-pebesma2012spacetime" role="doc-biblioref">Pebesma 2012</a>)</span> estabeleceu o padrão para lidar com este tipo de dados através da classe <em>ST (Space-Time)</em> e suas subclasses.</p>
+<p>A classe mais comum e versátil para dados de monitoramento (como estações meteorológicas ou sensores de qualidade do ar) é a <em>STFDF (Space-Time Full Data Frame)</em>. Esta classe é ideal quando temos um conjunto fixo de localizações espaciais e, para cada localização, temos observações em todos os instantes de tempo definidos (uma grelha completa espaço-tempo).</p>
+<p>Um objeto STFDF é composto por três elementos fundamentais:</p>
+<ul>
+<li><p>Componente Espacial (sp): Um objeto da classe Spatial (do pacote <em>sp</em> ou convertível para tal) que contém as coordenadas geográficas das estações de monitoramento ou pontos de amostragem.</p></li>
+<li><p>Componente Temporal (time): Um objeto de classe temporal (geralmente <em>xts</em> ou <em>POSIXct</em>) que define os instantes ou intervalos de tempo das observações.</p></li>
+<li><p>Dados (data): Um data.frame contendo as medições das variáveis. A estrutura deste data frame deve seguir uma ordem específica: os dados devem estar ordenados primeiro pelo tempo e depois pelo espaço (ou vice-versa, dependendo da construção, mas o padrão do <em>spacetime</em> assume uma estrutura longa onde o índice espacial roda mais rápido que o temporal ou o inverso, exigindo consistência).</p></li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para construir um STFDF corretamente, o vetor de dados deve estar ordenado de forma específica. O spacetime assume que o índice espacial roda mais rápido que o índice temporal. Ou seja, a ordem dos dados deve ser:</p>
+<p><span class="math display">\[(\mathbf{s}_1, t_1), (\mathbf{s}_2, t_1), \dots, (\mathbf{s}_n, t_1), (\mathbf{s}_1, t_2), \dots\]</span></p>
+</div>
+</div>
+<p><strong>Construção de um objeto STFDF</strong></p>
+<p>Para ilustrar a criação de um objeto STFDF, vamos simular um cenário prático: suponha que temos dados de temperatura recolhidos em 3 estações meteorológicas durante 5 dias consecutivos.</p>
+<ul>
+<li>Passo 1: Definir a Componente Espacial</li>
+</ul>
+<p>Primeiro, definimos as localizações das estações. Vamos criar um objeto <em>SpatialPoints</em> (do pacote sp) ou <em>sf</em> (do pacote sf e depois converter, ver <a href="fundEstspatial.html#sec-formato_dados" class="quarto-xref"><span>Seção 2.6</span></a>).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(sp, spacetime, xts)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Criando coordenadas para 3 estações</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">"Estacao_A"</span>, <span class="st">"Estacao_B"</span>, <span class="st">"Estacao_C"</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">lon =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">9.13</span>, <span class="sc">-</span><span class="fl">8.62</span>, <span class="sc">-</span><span class="fl">7.91</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">lat =</span> <span class="fu">c</span>(<span class="fl">38.72</span>, <span class="fl">41.15</span>, <span class="fl">37.02</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertendo para SpatialPoints</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>sp_points <span class="ot">&lt;-</span> <span class="fu">SpatialPoints</span>(coords[, <span class="fu">c</span>(<span class="st">"lon"</span>, <span class="st">"lat"</span>)], </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                           <span class="at">proj4string =</span> <span class="fu">CRS</span>(<span class="st">"+proj=longlat +datum=WGS84"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Passo 2: Definir a Componente Temporal</li>
+</ul>
+<p>Em seguida, criamos a sequência temporal. O pacote <em>spacetime</em> integra-se bem com objetos de data/hora padrão do R.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Criando uma sequência de 5 dias</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>datas <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2023-01-01"</span>) <span class="sc">+</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Passo 3: Organizar os Dados</li>
+</ul>
+<p>A parte mais crítica é garantir que os dados estejam no formato correto. Para um STFDF, precisamos de <span class="math inline">\(n \times m\)</span> observações, onde <span class="math inline">\(n\)</span> é o número de locais espaciais e <span class="math inline">\(m\)</span> é o número de instantes temporais. Os dados devem ser fornecidos num vetor ou data frame que represente esta grelha completa.</p>
+<p>O padrão do construtor STFDF assume que os dados estão ordenados de forma a que o espaço varia primeiro (para cada tempo fixo, temos todos os locais) ou o tempo varia primeiro (para cada local fixo, temos todos os tempos). O argumento data deve ter <span class="math inline">\(n \times m\)</span> linhas.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>temperatura <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">mean =</span> <span class="dv">20</span>, <span class="at">sd =</span> <span class="dv">3</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Organizando num data.frame</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Importante: A ordem deve ser consistente com a construção do STFDF.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Geralmente: Local 1 (t1, t2, ...), Local 2 (t1, t2, ...), ...</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># OU Tempo 1 (l1, l2, ...), Tempo 2 (l1, l2, ...)</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Vamos criar um data frame expandido para garantir a ordem</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>df_dados <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">time =</span> datas, <span class="at">sp =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(sp_points))</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>df_dados<span class="sc">$</span>temp <span class="ot">&lt;-</span> temperatura </span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Note que expand.grid roda o primeiro argumento (time) mais rápido. </span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Então temos: t1-s1, t2-s1, t3-s1... depois t1-s2...</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Isso corresponde à ordenação: Estação 1 (todos os tempos), Estação 2 (todos os tempos)...</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Passo 4: Criar o Objeto STFDF</li>
+</ul>
+<p>Agora unimos tudo usando a função construtora STFDF. É importante notar que a classe STFDF armazena os dados de uma forma eficiente, não repetindo as coordenadas nem as datas para cada observação, mas sim mantendo a estrutura de grelha.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construção do objeto STFDF</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sp: objeto espacial com 3 pontos</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># time: vetor de 5 datas</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># data: data frame com 15 linhas (3 * 5)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># A função STFDF espera que o data frame de dados esteja ordenado de forma que</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># as localizações espaciais girem mais rápido que o tempo, OU SEJA:</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># (s1,t1), (s2,t1), (s3,t1), (s1,t2), (s2,t2)...</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Vamos reordenar nosso df_dados para garantir isso:</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>df_dados_ordenado <span class="ot">&lt;-</span> df_dados[<span class="fu">order</span>(df_dados<span class="sc">$</span>time, df_dados<span class="sc">$</span>sp), ]</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>stfdf_obj <span class="ot">&lt;-</span> <span class="fu">STFDF</span>(<span class="at">sp =</span> sp_points, </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>                   <span class="at">time =</span> datas, </span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">temp =</span> df_dados_ordenado<span class="sc">$</span>temp))</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(stfdf_obj)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Object of class STFDF
+ with Dimensions (s, t, attr): (3, 5, 1)
+[[Spatial:]]
+Object of class SpatialPoints
+Coordinates:
+      min   max
+lon -9.13 -7.91
+lat 37.02 41.15
+Is projected: FALSE 
+proj4string : [+proj=longlat +datum=WGS84 +no_defs]
+Number of points: 3
+[[Temporal:]]
+     Index              timeIndex
+ Min.   :2023-01-01   Min.   :1  
+ 1st Qu.:2023-01-02   1st Qu.:2  
+ Median :2023-01-03   Median :3  
+ Mean   :2023-01-03   Mean   :3  
+ 3rd Qu.:2023-01-04   3rd Qu.:4  
+ Max.   :2023-01-05   Max.   :5  
+[[Data attributes:]]
+      temp      
+ Min.   :16.20  
+ 1st Qu.:18.50  
+ Median :20.33  
+ Mean   :20.46  
+ 3rd Qu.:21.29  
+ Max.   :25.15  </code></pre>
+</div>
+</div>
+<p>Uma vez criado, o objeto STFDF pode ser manipulado e visualizado facilmente. Podemos aceder aos dados como se fosse uma matriz (espaço nas linhas, tempo nas colunas) ou usar métodos de plotagem integrados.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stplot</span>(stfdf_obj, <span class="at">main =</span> <span class="st">"Temperatura nas Estações (Simulado)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A transformação correta para STFDF é um pré-requisito fundamental para a aplicação de métodos de variografia e krigagem espaço-temporal que veremos nas secções seguintes. Uma vez estruturados os dados neste formato, o pacote <em>gstat</em> <span class="citation" data-cites="graler2016spatio">(<a href="references.html#ref-graler2016spatio" role="doc-biblioref">Gr"aler, Pebesma, e Heuvelink 2016</a>)</span> consegue reconhecer automaticamente a topologia espaço-temporal para o cálculo do variograma amostral conjunto e posterior krigagem, aplicando a métrica <span class="math inline">\(d_{ST}\)</span> discutida na <a href="#eq-distancia_st" class="quarto-xref">Eq.&nbsp;<span>7.1</span></a>.</p>
+</section>
+</section>
+<section id="sec-estacionaridade-st" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-estacionaridade-st"><span class="header-section-number">7.3</span> Estacionariedade no Espaço-Tempo</h2>
+<p>A hipótese de estacionariedade, fundamental na geoestatística clássica, exige uma reformulação cuidadosa ao transitar para o domínio espaço-temporal. Enquanto no espaço puramente estático assumimos homogeneidade das propriedades estatísticas sob translação espacial, no domínio misto <span class="math inline">\(D \times T\)</span> enfrentamos a heterogeneidade intrínseca entre as dimensões espacial e temporal.</p>
+<p>Definimos um campo aleatório espaço-temporal <span class="math inline">\(Y(\mathbf{s}, t)\)</span> como estacionário de segunda ordem se satisfizer simultaneamente:</p>
+<ul>
+<li>Média constante: A esperança matemática é invariante no espaço e no tempo:</li>
+</ul>
+<p><span class="math display">\[E[Y(\mathbf{s}, t)] = \mu, \quad \forall (\mathbf{s}, t) \in D \times T\]</span></p>
+<ul>
+<li>Covariância dependente do lag: A função de covariância depende apenas dos vetores de separação espacial <span class="math inline">\(\mathbf{h}\)</span> e temporal <span class="math inline">\(u\)</span>:</li>
+</ul>
+<p><span class="math display">\[C(\mathbf{h}, u) = \text{Cov}(Y(\mathbf{s}, t), Y(\mathbf{s}+\mathbf{h}, t+u)), \quad \forall (\mathbf{s}, t) \in D \times T\]</span></p>
+<p>Esta definição implica que a variância do processo é constante e finita (<span class="math inline">\(C(\mathbf{0}, 0) = \sigma^2 &lt; \infty\)</span>). Contudo, em fenômenos ambientais reais, a média raramente é constante. A temperatura varia com a latitude e a estação do ano; a concentração de poluentes varia com a proximidade de fontes e a hora do dia.</p>
+<p>Uma distinção crucial na modelagem espaço-temporal é a possibilidade de estacionariedade parcial. Um processo pode ser estacionário no espaço, mas não no tempo, e vice-versa. Seguindo <span class="citation" data-cites="kyriakidis1999geostatistical">Kyriakidis e Journel (<a href="references.html#ref-kyriakidis1999geostatistical" role="doc-biblioref">1999</a>)</span> temos:</p>
+<ul>
+<li><p>Estacionariedade Espacial: Para qualquer instante fixo <span class="math inline">\(t\)</span>, o campo espacial <span class="math inline">\(\{Y(\mathbf{s}, t) : \mathbf{s} \in D\}\)</span> é estacionário. Isso significa que a estrutura de correlação espacial não muda com o tempo (embora a média possa mudar).</p></li>
+<li><p>Estacionariedade Temporal: Para qualquer localização fixa <span class="math inline">\(\mathbf{s}\)</span>, a série temporal <span class="math inline">\(\{Y(\mathbf{s}, t) : t \in T\}\)</span> é estacionária. Isso implica que a estrutura de correlação temporal é a mesma em todos os locais.</p></li>
+</ul>
+<p>A violação destas hipóteses exige a decomposição do processo em componentes determinísticas e estocásticas, isolando a tendência para recuperar um resíduo estacionário.</p>
+<p><strong>Modelagem da Tendência Espaço-Temporal</strong></p>
+<p>A abordagem padrão para lidar com a não-estacionariedade na média é a decomposição aditiva do processo <span class="math inline">\(Y(\mathbf{s}, t)\)</span> <span class="citation" data-cites="cressie2011statistics">(<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">Cressie e Wikle 2011</a>)</span>:</p>
+<p><span class="math display">\[Y(\mathbf{s}, t) = \mu(\mathbf{s}, t) + R(\mathbf{s}, t)\]</span></p>
+<p>Onde <span class="math inline">\(\mu(\mathbf{s}, t)\)</span> é a função média determinística (tendência) e <span class="math inline">\(R(\mathbf{s}, t)\)</span> é o resíduo estocástico, assumido como estacionário de segunda ordem com média zero. A modelagem correta de <span class="math inline">\(\mu(\mathbf{s}, t)\)</span> é crítica, pois qualquer estrutura não capturada na tendência contaminará o variograma dos resíduos, enviesando a inferência.</p>
+<p>Uma decomposição comum e eficaz para <span class="math inline">\(\mu(\mathbf{s}, t)\)</span>, sugerida por <span class="citation" data-cites="graler2016spatio">Gr"aler, Pebesma, e Heuvelink (<a href="references.html#ref-graler2016spatio" role="doc-biblioref">2016</a>)</span>, separa as influências puramente espaciais das puramente temporais:</p>
+<p><span class="math display">\[\mu(\mathbf{s}, t) = m(\mathbf{s}) + m(t)\]</span></p>
+<p>Resultando no modelo completo:</p>
+<p><span class="math display">\[Y(\mathbf{s}, t) = \underbrace{m(\mathbf{s})}_{\text{Tendência Espacial}} + \underbrace{m(t)}_{\text{Tendência Temporal}} + \underbrace{R(\mathbf{s}, t)}_{\text{Resíduo Estocástico}}\]</span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(m(\mathbf{s})\)</span>: Representa a variação espacial sistemática que é constante no tempo. Exemplo: Em dados de temperatura, <span class="math inline">\(m(\mathbf{s})\)</span> capturaria o efeito da elevação ou da latitude média de cada local. Pode ser estimada pela média temporal em cada local (<span class="math inline">\(\bar{y}(\mathbf{s}) = \frac{1}{T}\sum_{t=1}^T y(\mathbf{s}, t)\)</span>) ou por regressão com covariáveis espaciais (latitude, elevação).</p></li>
+<li><p><span class="math inline">\(m(t)\)</span>: Representa a variação temporal global que afeta todo o domínio espacial simultaneamente. Exemplo: Sazonalidade anual ou tendência de aquecimento global. Pode ser estimada pela média espacial em cada instante (<span class="math inline">\(\bar{y}(t) = \frac{1}{N}\sum_{i=1}^N y(\mathbf{s}_i, t)\)</span>) ou por funções harmônicas (senos e cossenos para sazonalidade).</p></li>
+</ul>
+<p><span class="math inline">\(R(\mathbf{s}, t)\)</span>: É o componente residual que contém a interação espaço-temporal e a aleatoriedade local. O objetivo da geoestatística é modelar a covariância deste termo, <span class="math inline">\(C_R(\mathbf{h}, u)\)</span>, assumindo que ele satisfaz a hipótese de estacionariedade.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esta decomposição assume aditividade simples. Em casos mais complexos, pode ser necessário incluir termos de interação na tendência, <span class="math inline">\(\mu(\mathbf{s}, t) = m(\mathbf{s}) + m(t) + m(\mathbf{s}, t)_{int}\)</span>, ou utilizar covariáveis dinâmicas (ex: temperatura do ar como preditor de ozônio).</p>
+</div>
+</div>
+<p>A validação desta decomposição é feita através da análise dos resíduos estimados <span class="math inline">\(\hat{R}(\mathbf{s}, t) = y(\mathbf{s}, t) - \hat{m}(\mathbf{s}) - \hat{m}(t)\)</span>. Se a tendência foi removida com sucesso, o variograma experimental dos resíduos deve estabilizar num patamar claro e não deve exibir tendências sistemáticas no espaço ou no tempo.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(ggplot2, patchwork, viridis)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Assegurando que os dados estão carregados (do exemplo anterior)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>df_st <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lon =</span> coords.x1,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">lat =</span> coords.x2,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">station_id =</span> sp.ID</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Média temporal para cada estação</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>m_s <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(station_id) <span class="sc">%&gt;%</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_spatial =</span> <span class="fu">mean</span>(PM10, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimativa da Tendência Temporal m(t)</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>global_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(df_st<span class="sc">$</span>PM10, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>m_t <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(date) <span class="sc">%&gt;%</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_temporal =</span> <span class="fu">mean</span>(PM10, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> global_mean)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Resíduo R(s, t)</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>df_decomp <span class="ot">&lt;-</span> df_st <span class="sc">%&gt;%</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(m_s, <span class="at">by =</span> <span class="st">"station_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(m_t, <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">trend =</span> mean_spatial <span class="sc">+</span> mean_temporal,</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">residual =</span> PM10 <span class="sc">-</span> trend</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_decomp, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> PM10, <span class="at">group =</span> station_id)) <span class="sc">+</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Original Z(s,t)"</span>, <span class="at">y =</span> <span class="st">"PM10"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_decomp, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> trend, <span class="at">group =</span> station_id)) <span class="sc">+</span></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tendência Estimada m(s) + m(t)"</span>, <span class="at">y =</span> <span class="st">"PM10 (Trend)"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_decomp, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> residual, <span class="at">group =</span> station_id)) <span class="sc">+</span></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Resíduos R(s,t)"</span>, <span class="at">y =</span> <span class="st">"PM10 (Residual)"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>(p1<span class="sc">+</span> p2)  <span class="sc">/</span> p3</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gstemporal_files/figure-html/decomposicao-tendencia-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Na <span class="quarto-unresolved-ref">?fig-decomposicao_tendencia</span>, observamos que a componente de tendência captura a variação sazonal forte e as diferenças médias entre estações. Os resíduos resultantes, centrados em zero, são o objeto adequado para a modelagem do variograma espaço-temporal, pois aproximam-se mais da hipótese de estacionariedade exigida.</p>
+</section>
+<section id="sec-variograma-st" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-variograma-st"><span class="header-section-number">7.4</span> Variograma Espaço-Temporal</h2>
+<p>A análise da estrutura de dependência em processos estocásticos espaço-temporais <span class="math inline">\(Y(\mathbf{s}, t)\)</span> exige uma generalização do variograma clássico. Contudo, ao contrário da extensão trivial de <span class="math inline">\(\mathbb{R}^2\)</span> para <span class="math inline">\(\mathbb{R}^3\)</span>, a incorporação da dimensão temporal não pode ser tratada de forma isotrópica com as dimensões espaciais. A natureza física do tempo (unidirecional e com unidades distintas) impõe restrições teóricas que invalidam a simples utilização de um variograma 3D convencional <span class="citation" data-cites="kyriakidis1999geostatistical">(<a href="references.html#ref-kyriakidis1999geostatistical" role="doc-biblioref">Kyriakidis e Journel 1999</a>)</span>.</p>
+<p>Sob a hipótese de estacionariedade intrínseca espaço-temporal, definimos o semivariograma espaço-temporal <span class="math inline">\(\gamma(\mathbf{h}, u)\)</span> como:</p>
+<p><span class="math display">\[2\gamma(\mathbf{h}, u) = \text{Var}(Y(\mathbf{s}, t) - Y(\mathbf{s}+\mathbf{h}, t+u)) = E\left[ (Y(\mathbf{s}, t) - Y(\mathbf{s}+\mathbf{h}, t+u))^2 \right]\]</span></p>
+<p>Onde <span class="math inline">\(\mathbf{h} \in \mathbb{R}^d\)</span> é o vetor de separação espacial e <span class="math inline">\(u \in \mathbb{R}\)</span> é o intervalo temporal (lag). A modelagem desta função <span class="math inline">\(\gamma(\mathbf{h}, u)\)</span> é o desafio central da geoestatística espaço-temporal.</p>
+<p>Uma abordagem fundamental é decompor a variabilidade total em componentes marginais e interações.</p>
+<section id="variogramas-marginais" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="variogramas-marginais"><span class="header-section-number">7.4.1</span> Variogramas Marginais</h3>
+<p>Os variogramas marginais representam o comportamento do processo quando uma das dimensões (espaço ou tempo) é fixada na origem (lag zero).</p>
+<ul>
+<li>Variograma Puramente Espacial (<span class="math inline">\(\gamma_s(\mathbf{h})\)</span>): Descreve a dependência espacial instantânea (quando <span class="math inline">\(u=0\)</span>).</li>
+</ul>
+<p><span class="math display">\[\gamma_s(\mathbf{h}) = \gamma(\mathbf{h}, 0)\]</span></p>
+<p>Este variograma captura a estrutura espacial média ao longo de todo o período de observação.</p>
+<ul>
+<li>Variograma Puramente Temporal (<span class="math inline">\(\gamma_t(u)\)</span>): Descreve a dependência temporal numa localização fixa (quando <span class="math inline">\(\mathbf{h}=\mathbf{0}\)</span>).</li>
+</ul>
+<p><span class="math display">\[\gamma_t(u) = \gamma(\mathbf{0}, u)\]</span></p>
+<p>Este variograma captura a dinâmica temporal média em todas as localizações espaciais.</p>
+<p>A modelagem conjunta requer funções que interpolam validamente entre estes dois extremos, respeitando a condição de definição positiva da função de covariância subjacente.</p>
+</section>
+<section id="modelos-de-covariância-espaço-temporal" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="modelos-de-covariância-espaço-temporal"><span class="header-section-number">7.4.2</span> Modelos de Covariância Espaço-Temporal</h3>
+<p>A escolha da estrutura da função de covariância <span class="math inline">\(C(\mathbf{h}, u)\)</span> determina como o modelo trata a interação entre espaço e tempo. O pacote <em>gstat</em> implementa as principais classes teóricas de modelos espaço-temporais, permitindo ajustar a complexidade do modelo à realidade dos dados <span class="citation" data-cites="graler2016spatio">(<a href="references.html#ref-graler2016spatio" role="doc-biblioref">Gr"aler, Pebesma, e Heuvelink 2016</a>)</span>.</p>
+<p>Lembramos que, sob estacionariedade de segunda ordem, a relação entre variograma e covariância é dada por <span class="math inline">\(\gamma(\mathbf{h}, u) = C(\mathbf{0}, 0) - C(\mathbf{h}, u)\)</span>, onde <span class="math inline">\(C(\mathbf{0}, 0)\)</span> é a variância total do processo (patamar global), ver <a href="geostat.html#sec-estacioridade_inferencia" class="quarto-xref"><span>Seção 3.2</span></a>.</p>
+<ul>
+<li><strong>Modelos Separáveis</strong></li>
+</ul>
+<p>A classe mais simples de modelos assume que a estrutura de correlação espaço-temporal pode ser fatorada em componentes puramente espaciais e temporais independentes. Um modelo de covariância é dito separável se puder ser escrito como:</p>
+<p><span id="eq-separavel"><span class="math display">\[C_{sep}(\mathbf{h}, u) = C_s(\mathbf{h}) \cdot C_t(u) \tag{7.2}\]</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(C_s(\mathbf{h})\)</span> é uma função de covariância espacial válida (normalizada tal que <span class="math inline">\(C_s(\mathbf{0})=1\)</span>).</p></li>
+<li><p><span class="math inline">\(C_t(u)\)</span> é uma função de covariância temporal válida.</p></li>
+</ul>
+<p>O patamar global <span class="math inline">\(\sigma^2\)</span> é incorporado em <span class="math inline">\(C_t(0)\)</span> ou distribuído.</p>
+<p>Em termos de variograma, a <a href="#eq-separavel" class="quarto-xref">Eq.&nbsp;<span>7.2</span></a> traduz-se em:</p>
+<p><span class="math display">\[\gamma_{sep}(\mathbf{h}, u) = \text{Sill} \cdot \left( \bar{\gamma}_s(\mathbf{h}) + \bar{\gamma}_t(u) - \bar{\gamma}_s(\mathbf{h})\bar{\gamma}_t(u) \right)\]</span></p>
+<p>Onde <span class="math inline">\(\bar{\gamma}\)</span> denota semivariogramas normalizados (com patamar unitário).</p>
+<p>A principal vantagem é a eficiência computacional. A matriz de covariância espaço-temporal <span class="math inline">\(\Sigma_{ST}\)</span> pode ser construída como o Produto de Kronecker das matrizes espacial e temporal (<span class="math inline">\(\Sigma_S \otimes \Sigma_T\)</span>), o que simplifica a inversão matricial necessária para a krigagem.</p>
+<p>Contudo, esta simplificação assume que a estrutura de correlação espacial não muda com o tempo e que a correlação temporal é idêntica em todos os locais. Fenômenos como a difusão ou advecção (vento, correntes) violam esta premissa, pois a correlação espacial tende a decair e espalhar-se ao longo do tempo, o que modelos separáveis não conseguem capturar <span class="citation" data-cites="gneiting2002nonseparable">(<a href="references.html#ref-gneiting2002nonseparable" role="doc-biblioref">Gneiting 2002</a>)</span>.</p>
+<ul>
+<li><strong>Modelos Produto-Soma</strong></li>
+</ul>
+<p>Para superar a rigidez dos modelos separáveis, <span class="citation" data-cites="de2001estimating">De Cesare, Myers, e Posa (<a href="references.html#ref-de2001estimating" role="doc-biblioref">2001</a>)</span> introduziram a classe Produto-Soma. Esta formulação adiciona flexibilidade permitindo uma mistura entre separabilidade e aditividade:</p>
+<p><span id="eq-produto-soma"><span class="math display">\[C_{ps}(\mathbf{h}, u) = k \cdot C_s(\mathbf{h}) \cdot C_t(u) + C_s(\mathbf{h}) + C_t(u) \tag{7.3}\]</span></span></p>
+<p>Onde <span class="math inline">\(k &gt; 0\)</span> é um parâmetro que controla a interação entre espaço e tempo.</p>
+<p>A expressão equivalente para o variograma é:</p>
+<p><span class="math display">\[\gamma_{ps}(\mathbf{h}, u) = (k \cdot \sigma_t^2 + 1)\gamma_s(\mathbf{h}) + (k \cdot \sigma_s^2 + 1)\gamma_t(u) - k\gamma_s(\mathbf{h})\gamma_t(u)\]</span></p>
+<p>Este modelo é estritamente não-separável e demonstrou ser eficaz em capturar interações complexas em dados ambientais onde a separabilidade falha, mantendo ainda uma forma analítica tratável.</p>
+<ul>
+<li><strong>Modelos Métricos</strong></li>
+</ul>
+<p>Os modelos métricos tratam o tempo como uma dimensão espacial adicional, após um reescalonamento adequado para resolver o problema da anisotropia métrica discutido na secção anterior. Assume-se que existe uma única função de covariância isotrópica conjunta <span class="math inline">\(C_{joint}\)</span> que opera sobre uma distância espaço-temporal <span class="math inline">\(d_{ST}\)</span>:</p>
+<p><span id="eq-metrico"><span class="math display">\[C_{met}(\mathbf{h}, u) = C_{joint}\left( \sqrt{\|\mathbf{h}\|^2 + (\kappa \cdot u)^2} \right) \tag{7.4}\]</span></span></p>
+<p>Onde <span class="math inline">\(\kappa\)</span> é o parâmetro de anisotropia espaço-temporal que converte unidades de tempo em unidades de distância.</p>
+<p>Este modelo garante uma forte interação espaço-tempo, pois uma mudança no tempo é geometricamente equivalente a uma mudança no espaço. É fisicamente intuitivo para processos de difusão simples. No entanto, impõe que a forma funcional da dependência (ex: exponencial, esférica) seja idêntica para o espaço e para o tempo, o que pode ser restritivo se a dinâmica temporal for muito diferente da estrutura espacial (ex: periodicidade no tempo vs.&nbsp;decaimento monótono no espaço).</p>
+<ul>
+<li><strong>Modelo Soma-Métrico (Sum-Metric)</strong></li>
+</ul>
+<p>O modelo Soma-Métrico representa a abordagem mais robusta e flexível disponível no pacote <em>gstat.</em> Ele combina as vantagens da decomposição aditiva com a interação métrica, permitindo modelar três componentes distintos da variabilidade:</p>
+<ul>
+<li><p>Variabilidade puramente espacial (ex: heterogeneidade do solo persistente).</p></li>
+<li><p>Variabilidade puramente temporal (ex: tendências globais ou ruído temporal).</p></li>
+<li><p>Interação espaço-temporal dinâmica.</p></li>
+</ul>
+<p>A função de covariância é definida como a soma de três covariâncias independentes:</p>
+<p><span id="eq-soma-metrico"><span class="math display">\[C_{sm}(\mathbf{h}, u) = C_s(\mathbf{h}) + C_t(u) + C_{joint}\left( \sqrt{\|\mathbf{h}\|^2 + (\kappa \cdot u)^2} \right) \tag{7.5}\]</span></span></p>
+<p>Em termos de variograma:</p>
+<p><span class="math display">\[\gamma_{sm}(\mathbf{h}, u) = \gamma_s(\mathbf{h}) + \gamma_t(u) + \gamma_{joint}\left( \sqrt{\|\mathbf{h}\|^2 + (\kappa \cdot u)^2} \right)\]</span></p>
+<p>Este modelo permite, por exemplo, que a componente espacial tenha um alcance curto e forma esférica, a componente temporal tenha um alcance longo e forma exponencial, e a interação siga um modelo gaussiano com a sua própria anisotropia <span class="math inline">\(\kappa\)</span>. Esta flexibilidade torna-o superior na modelagem de fenômenos complexos, como a qualidade do ar, onde existem fontes fixas de poluição (componente espacial), ciclos diários (componente temporal) e dispersão pelo vento (interação métrica) <span class="citation" data-cites="graler2016spatio">(<a href="references.html#ref-graler2016spatio" role="doc-biblioref">Gr"aler, Pebesma, e Heuvelink 2016</a>)</span>.</p>
+</section>
+<section id="visualização-e-diagnóstico" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="visualização-e-diagnóstico"><span class="header-section-number">7.4.3</span> Visualização e Diagnóstico</h3>
+<p>Uma ferramenta essencial para escolher entre estes modelos é a visualização do variograma amostral como uma superfície ou mapa de calor (Heatmap), onde o eixo X é a distância espacial <span class="math inline">\(\mathbf{h}\)</span> e o eixo Y é o lag temporal <span class="math inline">\(u\)</span>.</p>
+<ul>
+<li><p>Se as isolinhas de semivariância forem paralelas aos eixos (retangulares), sugere Separabilidade.</p></li>
+<li><p>Se as isolinhas formarem elipses perfeitas em torno da origem, sugere um modelo Métrico.</p></li>
+</ul>
+<p>Formas mais complexas ou distorcidas indicam a necessidade de modelos Produto-Soma ou Soma-Métrico.</p>
+</section>
+<section id="prática-no-r" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="prática-no-r"><span class="header-section-number">7.4.4</span> Prática no R</h3>
+<ol type="1">
+<li>Cálculo do Variograma Espaço-Temporal Experimental</li>
+</ol>
+<p>O primeiro passo é calcular a superfície do variograma amostral <span class="math inline">\(\hat{\gamma}(\mathbf{h}, u)\)</span>. Utilizamos a função <code>variogramST.</code></p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(gstat, spacetime, sp, lattice, viridis)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(air) </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir projeção para UTM para ter distâncias métricas (em km)</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>rural <span class="ot">&lt;-</span> <span class="fu">spTransform</span>(rural, <span class="fu">CRS</span>(<span class="st">"+proj=utm +zone=32 +ellps=WGS84 +units=km"</span>))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Variograma Experimental</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># width: largura do lag espacial (km)</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># cutoff: distância espacial máxima (km)</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># tunit: unidade temporal</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># tlags: intervalo de lags temporais (0 a 6 dias)</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>v_st <span class="ot">&lt;-</span> <span class="fu">variogramST</span>(PM10 <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> rural, </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>                    <span class="at">tunit =</span> <span class="st">"days"</span>, </span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>                    <span class="at">width =</span> <span class="dv">10</span>, </span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>                    <span class="at">cutoff =</span> <span class="dv">200</span>, </span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>                    <span class="at">tlags =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Eixo X: Distância Espacial (h)</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Eixo Y: Lag Temporal (u)</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(v_st, <span class="at">map =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Mapa de Variograma Espaço-Temporal"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Diagnóstico Visual:</strong> Observe o mapa acima.</p>
+<ul>
+<li><p>Se as cores formassem retângulos perfeitos alinhados aos eixos, usaríamos um modelo Separável.</p></li>
+<li><p>Se as cores formassem arcos elípticos perfeitos, usaríamos um modelo Métrico.</p></li>
+<li><p>Como vemos uma estrutura mais complexa (a dependência espacial persiste por dias, mas decai), modelos Produto-Soma ou Soma-Métrico são candidatos fortes.</p></li>
+</ul>
+<ol start="2" type="1">
+<li>Ajuste dos Modelos Teóricos</li>
+</ol>
+<p>A função <code>vgmST</code> define a estrutura do modelo, e <code>fit.StVariogram</code> estima os parâmetros (ver <a href="geostat.html" class="quarto-xref"><span>Capítulo 3</span></a> para mais detalhes).</p>
+<ul>
+<li>Modelo Separável</li>
+</ul>
+<p><span class="math inline">\(C_{sep}(\mathbf{h}, u) = C_s(\mathbf{h}) \cdot C_t(u)\)</span></p>
+<p>Precisamos definir um variograma puramente espacial e um puramente temporal como valores iniciais.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>v_space <span class="ot">&lt;-</span> <span class="fu">vgm</span>(<span class="at">psill =</span> <span class="dv">10</span>, <span class="at">model =</span> <span class="st">"Exp"</span>, <span class="at">range =</span> <span class="dv">50</span>, <span class="at">nugget =</span> <span class="dv">2</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>v_time  <span class="ot">&lt;-</span> <span class="fu">vgm</span>(<span class="at">psill =</span> <span class="dv">10</span>, <span class="at">model =</span> <span class="st">"Exp"</span>, <span class="at">range =</span> <span class="dv">2</span>, <span class="at">nugget =</span> <span class="dv">1</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Definição da estrutura Separável</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>model_sep <span class="ot">&lt;-</span> <span class="fu">vgmST</span>(<span class="st">"separable"</span>, </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">space =</span> v_space, </span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">time =</span> v_time, </span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">sill =</span> <span class="dv">20</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>fit_sep <span class="ot">&lt;-</span> <span class="fu">fit.StVariogram</span>(v_st, model_sep)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fit_sep, <span class="st">"MSE"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Modelo Produto-Soma</li>
+</ul>
+<p><span class="math inline">\(C_{ps}(\mathbf{h}, u) = k \cdot C_s(\mathbf{h}) \cdot C_t(u) + C_s(\mathbf{h}) + C_t(u)\)</span></p>
+<p>Este modelo introduz o parâmetro <span class="math inline">\(k\)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definição da estrutura Produto-Soma</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>model_ps <span class="ot">&lt;-</span> <span class="fu">vgmST</span>(<span class="st">"productSum"</span>, </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">space =</span> v_space, </span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">time =</span> v_time, </span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">k =</span> <span class="dv">5</span>) <span class="co"># k inicial arbitrário</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>fit_ps <span class="ot">&lt;-</span> <span class="fu">fit.StVariogram</span>(v_st, model_ps, <span class="at">method =</span> <span class="st">"L-BFGS-B"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fit_ps, <span class="st">"MSE"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Modelo Métrico</li>
+</ul>
+<p><span class="math inline">\(C_{met}(\mathbf{h}, u) = C_{joint}\left( \sqrt{\|\mathbf{h}\|^2 + (\kappa \cdot u)^2} \right)\)</span></p>
+<p>Aqui precisamos definir o parâmetro de anisotropia espaço-temporal <code>stAni</code> (<span class="math inline">\(\kappa\)</span>). Este parâmetro converte dias em km. Um valor de stAni = 50 significa que 1 dia de decorrência temporal equivale a afastar-se 50 km no espaço em termos de perda de correlação.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos apenas um variograma conjunto (joint)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>v_joint <span class="ot">&lt;-</span> <span class="fu">vgm</span>(<span class="at">psill =</span> <span class="dv">20</span>, <span class="at">model =</span> <span class="st">"Exp"</span>, <span class="at">range =</span> <span class="dv">100</span>, <span class="at">nugget =</span> <span class="dv">2</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>model_met <span class="ot">&lt;-</span> <span class="fu">vgmST</span>(<span class="st">"metric"</span>, </span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">joint =</span> v_joint, </span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">stAni =</span> <span class="dv">50</span>) <span class="co"># Palpite inicial: 1 dia ~ 50 km</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>fit_met <span class="ot">&lt;-</span> <span class="fu">fit.StVariogram</span>(v_st, model_met)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fit_met, <span class="st">"MSE"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Modelo Soma-Métrico</li>
+</ul>
+<p><span class="math inline">\(C_{sm}(\mathbf{h}, u) = C_s(\mathbf{h}) + C_t(u) + C_{joint}(d_{ST})\)</span></p>
+<p>O modelo mais robusto, somando as componentes.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>model_sm <span class="ot">&lt;-</span> <span class="fu">vgmST</span>(<span class="st">"sumMetric"</span>, </span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">space =</span> v_space, </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">time =</span> v_time, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">joint =</span> v_joint, </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">stAni =</span> <span class="dv">50</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>fit_sm <span class="ot">&lt;-</span> <span class="fu">fit.StVariogram</span>(v_st, model_sm, </span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                          <span class="at">method =</span> <span class="st">"L-BFGS-B"</span>, <span class="co"># Otimização com restrições ajuda na convergência</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>                          <span class="at">lower =</span> <span class="fu">c</span>(<span class="at">sill.s =</span> <span class="dv">0</span>, <span class="at">range.s =</span> <span class="dv">10</span>, <span class="at">nugget.s =</span> <span class="dv">0</span>, <span class="co"># Limites inferiores</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">sill.t =</span> <span class="dv">0</span>, <span class="at">range.t =</span> <span class="fl">0.1</span>, <span class="at">nugget.t =</span> <span class="dv">0</span>,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">sill.st=</span> <span class="dv">0</span>, <span class="at">range.st=</span> <span class="dv">10</span>, <span class="at">nugget.st=</span> <span class="dv">0</span>, <span class="at">anis =</span> <span class="dv">10</span>))</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fit_sm, <span class="st">"MSE"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><strong>Comparação Visual dos Modelos</strong></p>
+<p>Podemos visualizar como cada modelo teórico se ajusta aos pontos experimentais.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(v_st, fit_sm, <span class="at">wireframe =</span> <span class="cn">TRUE</span>, <span class="at">all =</span> <span class="cn">TRUE</span>, <span class="at">scales =</span> <span class="fu">list</span>(<span class="at">arrows =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">zlab =</span> <span class="st">"Gama"</span>, <span class="at">xlab =</span> <span class="st">"Distância (km)"</span>, <span class="at">ylab =</span> <span class="st">"Tempo (dias)"</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Ajuste do Modelo Soma-Métrico"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-krigagem-st" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-krigagem-st"><span class="header-section-number">7.5</span> Krigagem Espaço-Temporal</h2>
+<p>A Krigagem Espaço-Temporal generaliza o sistema de predição linear ótimo para o domínio contínuo <span class="math inline">\(\mathbb{R}^d \times \mathbb{R}\)</span>. O objetivo é estimar o valor da variável regionalizada <span class="math inline">\(Y(\mathbf{s}_0, t_0)\)</span> numa localização espacial <span class="math inline">\(\mathbf{s}_0\)</span> e num instante temporal <span class="math inline">\(t_0\)</span> não observados, utilizando a informação disponível de um conjunto de <span class="math inline">\(N\)</span> observações distribuídas no espaço e no tempo, <span class="math inline">\(\mathbf{y} = \{y(\mathbf{s}_i, t_i) : i=1, \dots, N\}\)</span>.</p>
+<p>A formulação é idêntica à da krigagem espacial clássica (ver <a href="geostat.html#sec-metodos_predicao" class="quarto-xref"><span>Seção 3.13</span></a>), com a diferença fundamental de que o vetor de covariâncias e a matriz de redundância agora incorporam a dependência temporal através dos modelos de covariância espaço-temporal <span class="math inline">\(C_{ST}(\mathbf{h}, u)\)</span> ou variogramas <span class="math inline">\(\gamma_{ST}(\mathbf{h}, u)\)</span> definidos na <a href="#sec-variograma-st" class="quarto-xref"><span>Seção 7.4</span></a>.</p>
+<p><strong>Sistema de Krigagem ST</strong></p>
+<p>O preditor de Krigagem Espaço-Temporal Ordinária <span class="math inline">\(\hat{Y}(\mathbf{s}_0, t_0)\)</span> é dado por uma combinação linear ponderada:</p>
+<p><span class="math display">\[\hat{Y}(\mathbf{s}_0, t_0) = \sum_{i=1}^{N} \lambda_i y(\mathbf{s}_i, t_i)\]</span></p>
+<p>Onde os pesos <span class="math inline">\(\lambda_i\)</span> são obtidos minimizando a variância do erro de predição <span class="math inline">\(\sigma_E^2(\mathbf{s}_0, t_0) = E[(\hat{Y}(\mathbf{s}_0, t_0) - Y(\mathbf{s}_0, t_0))^2]\)</span>, sujeitos à restrição de não enviesamento <span class="math inline">\(\sum \lambda_i = 1\)</span> (assumindo média local desconhecida mas constante no espaço-tempo).</p>
+<p>Isso resulta no sistema de equações lineares <span class="math inline">\(\mathbf{A}_{ST} \mathbf{x}_{ST} = \mathbf{b}_{ST}\)</span> <span class="citation" data-cites="kyriakidis1999geostatistical">(<a href="references.html#ref-kyriakidis1999geostatistical" role="doc-biblioref">Kyriakidis e Journel 1999</a>)</span>:</p>
+<p><span class="math display">\[
+\begin{bmatrix}
+\mathbf{\Sigma}_{ST} &amp; \mathbf{1} \\
+\mathbf{1}^\top &amp; 0
+\end{bmatrix}
+\begin{bmatrix}
+\boldsymbol{\lambda} \\
+\nu
+\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf{c}_{ST} \\
+1
+\end{bmatrix}
+\]</span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbf{\Sigma}_{ST}\)</span> é a matriz de covariância espaço-temporal (<span class="math inline">\(N \times N\)</span>) entre todos os pares de observações. O elemento <span class="math inline">\((i,j)\)</span> é <span class="math inline">\(C_{ST}(\mathbf{s}_i - \mathbf{s}_j, t_i - t_j)\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbf{c}_{ST}\)</span> é o vetor de covariâncias (<span class="math inline">\(N \times 1\)</span>) entre cada observação e o ponto alvo <span class="math inline">\((\mathbf{s}_0, t_0)\)</span>.</p></li>
+<li><p><span class="math inline">\(\nu\)</span> é o multiplicador de Lagrange.</p></li>
+</ul>
+<p>O vetor de dados <span class="math inline">\(\mathbf{y}\)</span> agora pode ser massivo. Se tivermos <span class="math inline">\(N_s\)</span> estações monitorando por <span class="math inline">\(N_t\)</span> instantes de tempo, o tamanho total do sistema é <span class="math inline">\(N = N_s \times N_t\)</span>. A inversão da matriz <span class="math inline">\(\mathbf{\Sigma}_{ST}\)</span> tem complexidade cúbica <span class="math inline">\(\mathcal{O}(N^3)\)</span>. Para grandes bases de dados, métodos como a krigagem com vizinhança local móvel ou aproximações de baixo posto (SPDE, Fixed Rank Kriging) tornam-se essenciais <span class="citation" data-cites="cressie2011statistics">(<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">Cressie e Wikle 2011</a>)</span>.</p>
+<p><strong>Tipos de Predição</strong></p>
+<p>No domínio espaço-temporal, a localização do ponto alvo <span class="math inline">\(t_0\)</span> em relação aos dados observados <span class="math inline">\(\{t_1, \dots, t_N\}\)</span> define diferentes problemas de inferência <span class="citation" data-cites="wikle2019spatio">(<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">Wikle, Zammit-Mangion, e Cressie 2019</a>)</span>:</p>
+<ul>
+<li><p>Interpolação: O instante <span class="math inline">\(t_0\)</span> está dentro do intervalo de tempo amostrado <span class="math inline">\([\min(t_i), \max(t_i)]\)</span>. Usado para preencher falhas em séries temporais (imputação de dados) ou para gerar mapas históricos contínuos (hindcasting).</p></li>
+<li><p>Previsão (<em>Forecasting</em>): O instante <span class="math inline">\(t_0\)</span> está no futuro (<span class="math inline">\(t_0 &gt; \max(t_i)\)</span>). A krigagem utiliza a estrutura de correlação temporal para projetar o estado do sistema. A incerteza (<span class="math inline">\(\sigma_E^2\)</span>) aumenta rapidamente à medida que <span class="math inline">\(t_0\)</span> se afasta da última observação.</p></li>
+</ul>
+<p>Para limitar o custo computacional e garantir a relevância local, a krigagem é frequentemente realizada utilizando apenas um subconjunto de dados vizinhos. No espaço-tempo, a definição de vizinho é complexa devido à anisotropia métrica.</p>
+<p>A vizinhança de busca é tipicamente definida por um cilindro ou elipsoide centrado em <span class="math inline">\((\mathbf{s}_0, t_0)\)</span>:</p>
+<ul>
+<li><p>Raio Espacial (<span class="math inline">\(R_s\)</span>): Distância máxima no espaço.</p></li>
+<li><p>Janela Temporal (<span class="math inline">\(R_t\)</span>): Intervalo de tempo para trás (e para a frente, na interpolação).</p></li>
+</ul>
+<p>A seleção de vizinhos deve respeitar a forte anisotropia: um ponto muito próximo no espaço mas distante no tempo pode ser menos informativo do que um ponto distante no espaço mas síncrono. O uso da distância espaço-temporal ajustada <span class="math inline">\(d_{ST}\)</span> (<a href="#eq-distancia_st" class="quarto-xref">Eq.&nbsp;<span>7.1</span></a>) permite definir vizinhanças elipsoidais coerentes com a dinâmica do processo.</p>
+<section id="prática-no-r-krigagem-espaço-temporal" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="prática-no-r-krigagem-espaço-temporal"><span class="header-section-number">7.5.1</span> Prática no R: Krigagem Espaço-Temporal</h3>
+<p>A função <code>krigeST</code> do pacote <code>gstat</code> implementa a krigagem espaço-temporal. A sintaxe é análoga à função krige espacial, mas exige objetos da classe <code>ST</code> (como <code>STFDF</code>) e um modelo de variograma espaço-temporal ajustado (como <code>fit_sm</code> da secção anterior).</p>
+<p>É possível incorporar covariáveis dinâmicas (que variam no espaço e no tempo), como dados de satélite diários ou saídas de modelos numéricos de tempo. A fórmula do modelo deve incluir essas covariáveis (ex: PM10 ~ temperatura + vento), e o objeto <code>newdata</code> deve conter os valores dessas covariáveis para todos os pontos de predição <span class="math inline">\((\mathbf{s}_0, t_0)\)</span> (ver <a href="geostat.html#sec-metodos_predicao" class="quarto-xref"><span>Seção 3.13</span></a>).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sp_grid <span class="ot">&lt;-</span> <span class="fu">spsample</span>(rural, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">type =</span> <span class="st">"regular"</span>) <span class="co"># Grelha espacial baixa resolução para exemplo</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">gridded</span>(sp_grid) <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir Pontos Temporais de Predição</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>time_pred <span class="ot">&lt;-</span> <span class="fu">as.POSIXct</span>(<span class="fu">c</span>(<span class="st">"2005-06-01"</span>, <span class="st">"2005-06-02"</span>), <span class="at">tz =</span> <span class="st">"UTC"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>data_pred <span class="ot">&lt;-</span> <span class="fu">STF</span>(<span class="at">sp =</span> sp_grid, <span class="at">time =</span> time_pred)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>krig_st <span class="ot">&lt;-</span> <span class="fu">krigeST</span>(PM10 <span class="sc">~</span> <span class="dv">1</span>, </span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> rural,      <span class="co"># Dados observados, obj. STFDF</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                   <span class="at">newdata =</span> data_pred, <span class="co"># Onde prever</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>                   <span class="at">modelList =</span> fit_sm,  <span class="co"># Modelo ajustado</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>                   <span class="at">nmax =</span> <span class="dv">50</span>)           <span class="co"># Vizinhança móvel (espaço-tempo)</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="fu">stplot</span>(krig_st, <span class="at">main =</span> <span class="st">"Predição PM10 (Krigagem ST)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Dica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para mais informações, os interessados podem consultar <span class="citation" data-cites="wikle2019spatio">Wikle, Zammit-Mangion, e Cressie (<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">2019</a>)</span> para a prática no R e <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="montero2015spatial">Montero, Fernández-Avilés, e Mateu (<a href="references.html#ref-montero2015spatial" role="doc-biblioref">2015</a>)</span> para a teoria.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-validacao-st" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-validacao-st"><span class="header-section-number">7.6</span> Validação e Diagnóstico</h2>
+<p>A validação cruzada Leave-One-Out (LOOCV) clássica (ver <a href="geostat.html#sec-dignostico" class="quarto-xref"><span>Seção 3.7</span></a>), onde se remove uma observação <span class="math inline">\(y(\mathbf{s}_i, t_j)\)</span> de cada vez, é frequentemente insuficiente para diagnosticar a robustez estrutural do modelo em contextos espaço-temporais. Em vez disso, <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> recomendam estratégias que simulam cenários práticos de falha de sensores ou necessidade de previsão futura.</p>
+<ul>
+<li>Leave-One-Location-Out (LOLO)</li>
+</ul>
+<p>Nesta estratégia, remove-se toda a série temporal de uma localização específica <span class="math inline">\(\mathbf{s}_i\)</span>. O conjunto de treino torna-se:</p>
+<p><span class="math display">\[D_{treino} = \{ (\mathbf{s}_k, t_l) : k \neq i, \forall l \in T \}\]</span></p>
+<p>Esta abordagem testa a capacidade do modelo de realizar interpolação espacial da dinâmica temporal completa num local não monitorado, baseando-se apenas na informação dos vizinhos espaciais. É a métrica crucial para redes de monitoramento onde se pretende estimar valores em áreas sem sensores instalados. Um bom desempenho nesta métrica indica que o modelo captura corretamente a estrutura de correlação espacial e a sua evolução temporal.</p>
+<ul>
+<li>Leave-One-Time-Out (LOTO)</li>
+</ul>
+<p>Aqui, removem-se todas as observações espaciais num instante de tempo específico <span class="math inline">\(t_j\)</span>. O conjunto de treino é:</p>
+<p><span class="math display">\[D_{treino} = \{ (\mathbf{s}_k, t_l) : \forall k \in S, l \neq j \}\]</span></p>
+<p>Esta abordagem foca-se na capacidade do modelo de realizar interpolação ou previsão temporal do campo espacial completo. Se <span class="math inline">\(t_j\)</span> for um instante interior à série temporal, avalia-se a consistência temporal (interpolação). Se <span class="math inline">\(t_j\)</span> for o último instante observado, torna-se um teste de forecasting puro (previsão de um passo à frente), essencial para aplicações de alerta precoce ou previsão meteorológica.</p>
+<section id="métricas-de-desempenho" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="métricas-de-desempenho"><span class="header-section-number">7.6.1</span> Métricas de Desempenho</h3>
+<p>Para uma avaliação completa, as métricas de erro devem ser decompostas para refletir as dimensões espacial e temporal separadamente. <span class="citation" data-cites="graler2016spatio">Gr"aler, Pebesma, e Heuvelink (<a href="references.html#ref-graler2016spatio" role="doc-biblioref">2016</a>)</span> sugerem analisar o RMSE espacial (médio ao longo do tempo) e o RMSE temporal (médio ao longo do espaço) para identificar se o modelo falha em capturar a variabilidade geográfica ou a dinâmica temporal.</p>
+<p>O RMSE Espacial para a localização <span class="math inline">\(\mathbf{s}_i\)</span> é dado por:</p>
+<p><span class="math display">\[RMSE_{espacial}(\mathbf{s}_i) = \sqrt{\frac{1}{N_t} \sum_{j=1}^{N_t} (\hat{Y}(\mathbf{s}_i, t_j) - Y(\mathbf{s}_i, t_j))^2}\]</span></p>
+<p>Esta métrica ajuda a identificar locais onde o modelo tem consistentemente um mau desempenho (ex: devido a efeitos locais não modelados ou outliers espaciais).</p>
+<p>O RMSE Temporal para o instante <span class="math inline">\(t_j\)</span> é definido como:</p>
+<p><span class="math display">\[RMSE_{temporal}(t_j) = \sqrt{\frac{1}{N_s} \sum_{i=1}^{N_s} (\hat{Y}(\mathbf{s}_i, t_j) - Y(\mathbf{s}_i, t_j))^2}\]</span></p>
+<p>Esta métrica permite detetar instantes de tempo onde a predição espacial falha globalmente (ex: eventos extremos ou mudanças abruptas no padrão espacial).</p>
+<p>Além do RMSE, outras métricas como o Erro Médio Absoluto (MAE), o viés (Bias) e métricas probabilísticas como o <em>Continuous Ranked Probability Score (CRPS)</em> podem ser utilizadas para avaliar a precisão e a calibração das incertezas das previsões.</p>
+</section>
+</section>
+<section id="desafios-e-abordagens-modernas" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="desafios-e-abordagens-modernas"><span class="header-section-number">7.7</span> Desafios e Abordagens Modernas</h2>
+<p>A modelagem espaço-temporal enfrenta desafios computacionais expressivos, especialmente com o crescimento exponencial do volume de dados (“Big Data”). Isso impulsionou o desenvolvimento de novas metodologias para além da krigagem clássica baseada em variogramas.</p>
+<p>A matriz de covariância espaço-temporal <span class="math inline">\(\Sigma_{ST}\)</span> tem dimensão <span class="math inline">\(N \times N\)</span>, onde <span class="math inline">\(N = N_s \times N_t\)</span>. Para uma rede modesta de 100 sensores (<span class="math inline">\(N_s=100\)</span>) medindo diariamente durante um ano (<span class="math inline">\(N_t=365\)</span>), temos <span class="math inline">\(N = 36.500\)</span>. A inversão desta matriz, necessária para a krigagem, tem complexidade cúbica <span class="math inline">\(\mathcal{O}(N^3)\)</span>, o que rapidamente se torna computacionalmente proibitivo e inviável em termos de memória RAM <span class="citation" data-cites="porcu202030">(<a href="references.html#ref-porcu202030" role="doc-biblioref">Porcu, Furrer, e Nychka 2020</a>)</span>.</p>
+<p>Para contornar este problema, diversas abordagens foram propostas:</p>
+<ul>
+<li><p>Aproximações de Baixo Posto (Low Rank Approximations): Métodos como <em>Fixed Rank Kriging (FRK)</em> <span class="citation" data-cites="cressie2008fixed">(<a href="references.html#ref-cressie2008fixed" role="doc-biblioref">Cressie e Johannesson 2008</a>)</span> projetam o processo num subespaço de menor dimensão gerado por funções de base, reduzindo drasticamente o tamanho das matrizes a inverter.</p></li>
+<li><p>Covariância Tapering: Introduz zeros na matriz de covariância para distâncias grandes, tornando-a esparsa e permitindo o uso de algoritmos eficientes para matrizes esparsas <span class="citation" data-cites="furrer2006covariance">(<a href="references.html#ref-furrer2006covariance" role="doc-biblioref">Furrer, Genton, e Nychka 2006</a>)</span>.</p></li>
+<li><p>Métodos de Verossimilhança Composta (Composite Likelihood): Aproximam a verossimilhança total por produtos de verossimilhanças de subconjuntos de dados menores, evitando a inversão da matriz completa <span class="citation" data-cites="bevilacqua2012estimating">(<a href="references.html#ref-bevilacqua2012estimating" role="doc-biblioref">Bevilacqua et al. 2012</a>)</span>.</p></li>
+</ul>
+<section id="spde-no-espaço-tempo" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="spde-no-espaço-tempo"><span class="header-section-number">7.7.1</span> SPDE no Espaço-Tempo</h3>
+<p>A abordagem de Equações Diferenciais Parciais Estocásticas (SPDE), introduzida por <span class="citation" data-cites="lindgren2011explicit">Lindgren, Rue, e Lindstr"om (<a href="references.html#ref-lindgren2011explicit" role="doc-biblioref">2011</a>)</span>, oferece uma solução elegante e computacionalmente eficiente. A ideia central é representar um Campo Aleatório Gaussiano (GRF) com função de covariância Matérn como a solução de uma SPDE linear fracionária.</p>
+<p>No domínio espaço-temporal, a SPDE pode ser estendida para incluir termos de advecção e difusão:</p>
+<p><span class="math display">\[\frac{\partial}{\partial t} x(\mathbf{s}, t) + \nabla \cdot (\mathbf{v}(\mathbf{s}) x(\mathbf{s}, t)) - \nabla \cdot \Sigma \nabla x(\mathbf{s}, t) = \mathcal{W}(\mathbf{s}, t)\]</span></p>
+<p>Onde:</p>
+<ul>
+<li><p><span class="math inline">\(\mathbf{v}(\mathbf{s})\)</span> é o campo de velocidades de advecção (ex: vento).</p></li>
+<li><p><span class="math inline">\(\Sigma\)</span> é o tensor de difusão.</p></li>
+<li><p><span class="math inline">\(\mathcal{W}(\mathbf{s}, t)\)</span> é um ruído branco espaço-temporal.</p></li>
+</ul>
+<p>Esta formulação permite modelar fenômenos dinâmicos complexos, como transporte de poluentes, mantendo a esparsidade das matrizes de precisão (inversa da covariância) através de aproximações por Campos Aleatórios de Markov Gaussianos (GMRF). Esta abordagem é implementada no pacote R-INLA (Integrated Nested Laplace Approximation), permitindo inferência Bayesiana rápida para grandes conjuntos de dados espaço-temporais <span class="citation" data-cites="blangiardo2015spatial">(<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">Blangiardo e Cameletti 2015</a>)</span>.</p>
+</section>
+<section id="modelos-dinâmicos-lineares-dlm" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="modelos-dinâmicos-lineares-dlm"><span class="header-section-number">7.7.2</span> Modelos Dinâmicos Lineares (DLM)</h3>
+<p>A modelagem de processos que evoluem no tempo e no espaço frequentemente beneficia de uma abordagem dinâmica, onde o estado presente é condicionado ao estado passado. Esta estrutura, formalizada como Modelos de Espaço de Estados (<em>State-Space Models</em>), é particularmente poderosa para lidar com a não-estacionaridade, assimilar dados de diferentes fontes e realizar previsões em tempo real. Ao contrário da krigagem espaço-temporal clássica, que modela a covariância marginal conjunta, os DSTMs focam-se na modelagem da evolução condicional do processo <span class="citation" data-cites="wikle2019spatio">(<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">Wikle, Zammit-Mangion, e Cressie 2019</a>)</span>.</p>
+<p>A estrutura geral de um DSTM linear Gaussiano compreende duas equações fundamentais:</p>
+<ul>
+<li>Modelo de Dados (Observação): Relaciona as observações ruidosas <span class="math inline">\(\mathbf{Z}_t\)</span> (vetor de dados no tempo <span class="math inline">\(t\)</span>) com o processo latente verdadeiro <span class="math inline">\(\mathbf{Y}_t\)</span> e os parâmetros de medição.</li>
+</ul>
+<p><span class="math display">\[\mathbf{Y}_t = \mathbf{K}_t \mathbf{X}_t + \boldsymbol{\epsilon}_t, \quad \boldsymbol{\epsilon}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{\Sigma}_\epsilon)\]</span></p>
+<p>Onde <span class="math inline">\(\mathbf{K}_t\)</span> é a matriz de observação (que pode lidar com dados faltantes ou desalinhados) e <span class="math inline">\(\boldsymbol{\epsilon}_t\)</span> é o erro de medição.</p>
+<ul>
+<li>Modelo de Processo (Evolução): Descreve a dinâmica temporal do processo latente <span class="math inline">\(\mathbf{Y}_t\)</span>, frequentemente como uma auto-regressão vetorial de primeira ordem (VAR(1)).</li>
+</ul>
+<p><span class="math display">\[\mathbf{X}_t = \mathbf{M} \mathbf{X}_{t-1} + \boldsymbol{\eta}_t, \quad \boldsymbol{\eta}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{\Sigma}_\eta)\]</span></p>
+<p>Onde <span class="math inline">\(\mathbf{M}\)</span> é a matriz de transição (ou propagação) e <span class="math inline">\(\boldsymbol{\eta}_t\)</span> é o erro do processo (inovação), que captura a incerteza do modelo dinâmico e possui estrutura de covariância espacial.</p>
+<p>O principal desafio na aplicação de DSTMs a dados espaciais densos é a Dimensionalidade. Se <span class="math inline">\(\mathbf{Y}_t\)</span> representa o processo em <span class="math inline">\(n\)</span> locais espaciais, a matriz de transição <span class="math inline">\(\mathbf{M}\)</span> tem dimensão <span class="math inline">\(n \times n\)</span> (contendo <span class="math inline">\(n^2\)</span> parâmetros) e a matriz de covariância <span class="math inline">\(\mathbf{\Sigma}_\eta\)</span> tem <span class="math inline">\(n(n+1)/2\)</span> parâmetros. Para <span class="math inline">\(n\)</span> grande, a estimação torna-se inviável.</p>
+<ol type="1">
+<li>Redução de Dimensionalidade (Basis Functions):</li>
+</ol>
+<p>Em vez de modelar a dinâmica no espaço físico completo, projeta-se o processo num subespaço de menor dimensão gerado por funções de base <span class="math inline">\(\boldsymbol{\Phi}\)</span>. <span class="citation" data-cites="cressie2008fixed">Cressie e Johannesson (<a href="references.html#ref-cressie2008fixed" role="doc-biblioref">2008</a>)</span> introduziram o Fixed Rank Kriging (FRK), onde o processo é decomposto em:</p>
+<p><span class="math display">\[Y(\mathbf{s}) = \mathbf{S}(\mathbf{s})^\top \boldsymbol{\eta} + \xi(\mathbf{s})\]</span></p>
+<p>A dinâmica temporal é então modelada sobre o vetor de coeficientes <span class="math inline">\(\boldsymbol{\eta}\)</span> (de dimensão <span class="math inline">\(r \ll n\)</span>), tornando a inferência computacionalmente tratável. <span class="citation" data-cites="lopes2008spatial">Gamerman, Lopes, e Salazar (<a href="references.html#ref-lopes2008spatial" role="doc-biblioref">2008a</a>)</span> estenderam esta ideia com a Análise Fatorial Espacial Dinâmica, onde fatores latentes evoluem no tempo e cargas fatoriais espacialmente estruturadas conectam os fatores aos dados.</p>
+<ol start="2" type="1">
+<li>Incorporação de Dinâmica Física:</li>
+</ol>
+<p>Para evitar a “confusão espacial” (colinearidade entre efeitos aleatórios espaciais e covariáveis ambientais) e melhorar a interpretabilidade, <span class="citation" data-cites="hefley2017dynamic">Hefley et al. (<a href="references.html#ref-hefley2017dynamic" role="doc-biblioref">2017</a>)</span> propõem parametrizar a matriz de transição <span class="math inline">\(\mathbf{M}\)</span> baseando-se em Equações Diferenciais Parciais (EDPs) de difusão. O processo latente <span class="math inline">\(u(\mathbf{s}, t)\)</span> evolui segundo:</p>
+<p><span class="math display">\[\frac{\partial u(\mathbf{s}, t)}{\partial t} = \nabla \cdot (\mu(\mathbf{s}) \nabla u(\mathbf{s}, t))\]</span></p>
+<p>Esta abordagem permite estimar parâmetros com significado biológico ou físico (como taxas de dispersão) diretamente dos dados observacionais.</p>
+<ol start="3" type="1">
+<li>Misturas Ponderadas Localmente:</li>
+</ol>
+<p>Para lidar com a não-estacionaridade espacial, <span class="citation" data-cites="stroud2001dynamic">Stroud, Müller, e Sansó (<a href="references.html#ref-stroud2001dynamic" role="doc-biblioref">2001</a>)</span> propuseram modelar a média do processo como uma mistura de regressões lineares locais, onde os coeficientes evoluem dinamicamente no tempo.</p>
+<p><span class="math display">\[Y_t(\mathbf{s}) = \sum_{j=1}^J w_j(\mathbf{s}) \beta_{t,j} + \epsilon_t(\mathbf{s})\]</span></p>
+<p>Esta formulação flexível permite que a relação entre as variáveis e a dinâmica temporal varie suavemente através do espaço geográfico, capturando comportamentos distintos em diferentes regiões (ex: zonas costeiras vs.&nbsp;interior).</p>
+<p>No ecossistema R, pacotes como <code>spTimer</code> <span class="citation" data-cites="bakar2015sptimer">(<a href="references.html#ref-bakar2015sptimer" role="doc-biblioref">Bakar e Sahu 2015</a>)</span> implementam modelos hierárquicos Bayesianos que utilizam Processos Preditivos Gaussianos (GPP) para lidar com grandes conjuntos de dados (“Big N”), permitindo ajustes de modelos dinâmicos complexos sem estourar a memória RAM. Para abordagens baseadas em SPDE e INLA (discutidas anteriormente), o pacote R-INLA oferece ferramentas para especificar modelos dinâmicos onde a precisão evolui no tempo.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Dica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para mais informações, os interessados podem consultar <span class="citation" data-cites="gamerman2008spatial">Gamerman, Lopes, e Salazar (<a href="references.html#ref-gamerman2008spatial" role="doc-biblioref">2008b</a>)</span>, <span class="citation" data-cites="cressie2008fixed">Cressie e Johannesson (<a href="references.html#ref-cressie2008fixed" role="doc-biblioref">2008</a>)</span>, <span class="citation" data-cites="hefley2017dynamic">Hefley et al. (<a href="references.html#ref-hefley2017dynamic" role="doc-biblioref">2017</a>)</span>, <span class="citation" data-cites="hannon2001dynamic">Hannon e Ruth (<a href="references.html#ref-hannon2001dynamic" role="doc-biblioref">2001</a>)</span>, sendo este último útil para teoria de modelos dinâmicos na vertente não espacial.</p>
+<blockquote class="blockquote">
+<p><a href="https://sdmtmb.github.io/sdmTMB/index.html">sdmTMB</a></p>
+</blockquote>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Alguns pacotes tem apresentado alguns erros, sugiro ver sempre se houve atualização do pacote.</p></li>
+<li><p>Os livros de <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="wikle2019spatio">Wikle, Zammit-Mangion, e Cressie (<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">2019</a>)</span> tem a teoria e a prática respectivamente.</p></li>
+<li><p>O artigo <span class="citation" data-cites="graler2016spatio">Gr"aler, Pebesma, e Heuvelink (<a href="references.html#ref-graler2016spatio" role="doc-biblioref">2016</a>)</span> tem a teoria, prática, sugiro ver os livros do professor Edzer Pebesma (autor de vários pacotes incluindo gstat)</p></li>
+</ol>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-bakar2015sptimer" class="csl-entry" role="listitem">
+Bakar, Khandoker Shuvo, e Sujit K Sahu. 2015. <span>“spTimer: Spatio-temporal Bayesian modeling using R”</span>. <em>Journal of Statistical Software</em> 63 (15): 1–32.
+</div>
+<div id="ref-bevilacqua2012estimating" class="csl-entry" role="listitem">
+Bevilacqua, Moreno, Carlo Gaetan, Jorge Mateu, e Emilio Porcu. 2012. <span>“Estimating space and space-time covariance functions for large data sets: A weighted composite likelihood approach”</span>. <em>Journal of the American Statistical Association</em> 107 (497): 268–80.
+</div>
+<div id="ref-blangiardo2015spatial" class="csl-entry" role="listitem">
+Blangiardo, Marta, e Michela Cameletti. 2015. <em>Spatial and spatio-temporal Bayesian models with R-INLA</em>. John Wiley &amp; Sons.
+</div>
+<div id="ref-cressie2008fixed" class="csl-entry" role="listitem">
+Cressie, Noel, e Gardar Johannesson. 2008. <span>“Fixed rank kriging for very large spatial data sets”</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 70 (1): 209–26.
+</div>
+<div id="ref-cressie2011statistics" class="csl-entry" role="listitem">
+Cressie, Noel, e Christopher K Wikle. 2011. <em>Statistics for Spatio-Temporal Data</em>. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-de2001estimating" class="csl-entry" role="listitem">
+De Cesare, L, DE Myers, e D Posa. 2001. <span>“Estimating and modeling space-time correlation structures”</span>. <em>Statistics &amp; Probability Letters</em> 51 (1): 9–14.
+</div>
+<div id="ref-furrer2006covariance" class="csl-entry" role="listitem">
+Furrer, Reinhard, Marc G Genton, e Douglas Nychka. 2006. <span>“Covariance tapering for interpolation of large spatial datasets”</span>. <em>Journal of Computational and Graphical Statistics</em> 15 (3): 502–23.
+</div>
+<div id="ref-gamerman2008spatial" class="csl-entry" role="listitem">
+Gamerman, Dani, Hedibert Freitas Lopes, e Esther Salazar. 2008b. <span>“Spatial dynamic factor analysis”</span>.
+</div>
+<div id="ref-lopes2008spatial" class="csl-entry" role="listitem">
+———. 2008a. <span>“Spatial dynamic factor analysis”</span>.
+</div>
+<div id="ref-gneiting2002nonseparable" class="csl-entry" role="listitem">
+Gneiting, Tilmann. 2002. <span>“Nonseparable, Stationary Covariance Functions for Space-Time Data”</span>. <em>Journal of the American Statistical Association</em> 97 (458): 590–600.
+</div>
+<div id="ref-graler2016spatio" class="csl-entry" role="listitem">
+Gr"aler, Benedikt, Edzer Pebesma, e Gerard Heuvelink. 2016. <span>“Spatio-Temporal Interpolation using gstat”</span>. <em>The R Journal</em> 8 (1): 204–18.
+</div>
+<div id="ref-hannon2001dynamic" class="csl-entry" role="listitem">
+Hannon, Bruce, e Matthias Ruth. 2001. <em>Dynamic modeling</em>. Springer Science &amp; Business Media.
+</div>
+<div id="ref-hefley2017dynamic" class="csl-entry" role="listitem">
+Hefley, Trevor J, Mevin B Hooten, Ephraim M Hanks, Robin E Russell, e Daniel P Walsh. 2017. <span>“Dynamic spatio-temporal models for spatial data”</span>. <em>Spatial statistics</em> 20: 206–20.
+</div>
+<div id="ref-kyriakidis1999geostatistical" class="csl-entry" role="listitem">
+Kyriakidis, Phaedon C, e André G Journel. 1999. <span>“Geostatistical Space-Time Models: A Review”</span>. <em>Mathematical Geology</em> 31 (6): 651–84.
+</div>
+<div id="ref-lindgren2011explicit" class="csl-entry" role="listitem">
+Lindgren, Finn, Håvard Rue, e Johan Lindstr"om. 2011. <span>“An explicit link between Gaussian fields and Gaussian Markov random fields: the stochastic partial differential equation approach”</span>. <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 73 (4): 423–98.
+</div>
+<div id="ref-montero2015spatial" class="csl-entry" role="listitem">
+Montero, José-Marı́a, Gema Fernández-Avilés, e Jorge Mateu. 2015. <em>Spatial and spatio-temporal geostatistical modeling and kriging</em>. John Wiley &amp; Sons.
+</div>
+<div id="ref-pebesma2012spacetime" class="csl-entry" role="listitem">
+Pebesma, Edzer. 2012. <span>“spacetime: Spatio-Temporal Data in R”</span>. <em>Journal of Statistical Software</em> 51 (7): 1–30.
+</div>
+<div id="ref-porcu202030" class="csl-entry" role="listitem">
+Porcu, Emilio, Reinhard Furrer, e Douglas Nychka. 2020. <span>“30 Years of space–time covariance functions”</span>. <em>Wiley Interdisciplinary Reviews: Computational Statistics</em> 13 (2): e1512.
+</div>
+<div id="ref-stroud2001dynamic" class="csl-entry" role="listitem">
+Stroud, Jonathan R, Peter Müller, e Bruno Sansó. 2001. <span>“Dynamic models for spatiotemporal data”</span>. <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 63 (4): 673–89.
+</div>
+<div id="ref-wikle2019spatio" class="csl-entry" role="listitem">
+Wikle, Christopher K, Andrew Zammit-Mangion, e Noel Cressie. 2019. <em>Spatio-temporal statistics with R</em>. Chapman; Hall/CRC.
+</div>
+</div>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./point_process.html" class="pagination-link" aria-label="Processos Pontuais">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Processos Pontuais</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./PointSptemporal.html" class="pagination-link" aria-label="Processos Pontuais Espaço-Temporais">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Processos Pontuais Espaço-Temporais</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Nhancololo/Introducao-a-Estatistica-Espacial">
+      <i class="bi bi-github" role="img" aria-label="Código Fonte">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://linkedin.com/in/almonha">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://nhancololo.github.io/">
+      <i class="bi bi-globe" role="img" aria-label="Website Pessoal">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
