@@ -49,7 +49,8 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Rcomplementares.html" rel="prev">
+<link href="./Rcomplementares.html" rel="next">
+<link href="./inla.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -60,7 +61,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-adfb7aa5927b0a6bc2496039ed2dac31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -89,6 +90,69 @@ div.csl-indent {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<!-- visit counter; the host name keeps the book apart from the website -->
+<script>
+  window.goatcounter = { path: function (p) { return location.host + p } }
+</script>
+<script data-goatcounter="https://alex-monito-nhancololo.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const name = "book";
+  const source = "https://raw.githubusercontent.com/Nhancololo/" +
+    "nhancololo.github.io/stats/visits.json";
+  const pt = document.documentElement.lang.startsWith("pt");
+
+  const send = () =>
+    window.goatcounter.count({ path: "visit-" + name, event: true });
+  const counter = document.querySelector("script[data-goatcounter]");
+  if (window.goatcounter && window.goatcounter.count) send();
+  else if (counter) counter.addEventListener("load", send);
+
+  const add = (parent, tag, text) => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.textContent = text;
+    return el;
+  };
+
+  const box = document.createElement("details");
+  box.className = "visits";
+  const show = (data) => {
+    const site = data[name];
+    if (!site || !site.total) return;
+    const lang = pt ? "pt" : "en";
+    const number = new Intl.NumberFormat(lang);
+    const region = new Intl.DisplayNames([lang], { type: "region" });
+    const known = site.countries.filter((c) => /^[A-Z]{2}$/.test(c.id));
+    const open = box.open;
+    box.replaceChildren();
+    const places = known.length === 1 ? (pt ? "país" : "country")
+      : (pt ? "países" : "countries");
+    add(box, "summary", number.format(site.total) +
+      (pt ? " visitas de " : " visits from ") +
+      number.format(known.length) + " " + places);
+    const list = add(box, "ul", "");
+    known.forEach((c) => add(list, "li",
+      region.of(c.id) + ": " + number.format(c.count)));
+    const when = new Date(data.updated).toLocaleString(lang);
+    add(box, "p", (pt ? "Actualizado em " : "Updated ") + when);
+    const parent = document.querySelector("footer .wrap") ||
+      document.querySelector("main") || document.body;
+    parent.appendChild(box);
+  };
+
+  const load = () =>
+    fetch(source, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && show(data))
+      .catch(() => {});
+  load();
+  setInterval(load, 60000);
+});
+</script>
+<style>
+  .visits { margin: 2rem 0 1rem; font-size: 0.9rem; }
+  .visits ul { columns: 12rem; }
+</style>
 
 
 </head>
@@ -118,6 +182,9 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introdução à Estatística Espacial</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Introdução-à-Estatística-Espacial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -136,7 +203,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Introdução ao R/Rstudio</span></a>
+ <span class="menu-text">Ferramentas e fundamentos</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -145,20 +212,9 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
@@ -169,47 +225,25 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Geostatística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Os três tipos de dados espaciais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./geostat.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Dados de Área (Lattice)</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Processos Pontuais</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./point_process.html" class="sidebar-item-text sidebar-link">
@@ -220,13 +254,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Espaço-Temporal</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Espaço-tempo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
@@ -249,17 +283,17 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Recursos Computacionais Complementares</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Inferência Bayesiana aproximada</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  <a href="./inla.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span></a>
   </div>
 </li>
       </ul>
@@ -270,6 +304,23 @@ div.csl-indent {
  <span class="menu-text">Referências Bibliográficas</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -301,10 +352,6 @@ div.csl-indent {
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-moragagonz2023non" class="csl-entry" role="listitem">
-A González, Jonatan, and Paula Moraga. 2023. <span>“Non-Parametric
-Analysis of Spatial and Spatio-Temporal Point Patterns.”</span>
-</div>
 <div id="ref-abdulah2023large" class="csl-entry" role="listitem">
 Abdulah, Sameh, Yuxiao Li, Jian Cao, Hatem Ltaief, David E Keyes, Marc G
 Genton, and Ying Sun. 2023. <span>“Large-Scale Environmental Data
@@ -321,7 +368,7 @@ Anderson, Sean C, Eric J Ward, Philina A English, Lewis AK Barnett, and
 James T Thorson. 2025. <span>“sdmTMB: An r Package for Fast, Flexible,
 and User-Friendly Generalized Linear Mixed Effects Models with Spatial
 and Spatiotemporal Random Fields.”</span> <em>Journal of Statistical
-Software</em> 115: 1–46.
+Software</em> 115 (2): 1–46. <a href="https://doi.org/10.18637/jss.v115.i02">https://doi.org/10.18637/jss.v115.i02</a>.
 </div>
 <div id="ref-anselin1988spatial" class="csl-entry" role="listitem">
 Anselin, Luc. 1988. <span>“Spatial Econometrics: Methods and
@@ -345,6 +392,12 @@ Economics</em> 27 (3): 247–67.
 <div id="ref-anselin2010thirty" class="csl-entry" role="listitem">
 ———. 2010. <span>“Thirty Years of Spatial Econometrics.”</span>
 <em>Papers in Regional Science</em> 89 (1): 3–26.
+</div>
+<div id="ref-bachl2019inlabru" class="csl-entry" role="listitem">
+Bachl, Fabian E., Finn Lindgren, David L. Borchers, and Janine B.
+Illian. 2019. <span>“Inlabru: An <span>R</span> Package for
+<span>B</span>ayesian Spatial Modelling from Ecological Survey
+Data.”</span> <em>Methods in Ecology and Evolution</em> 10 (6): 760–66.
 </div>
 <div id="ref-baddeley2007validation" class="csl-entry" role="listitem">
 Baddeley, Adrian. 2007. <span>“Validation of Statistical Models for
@@ -370,11 +423,6 @@ Inhomogeneous Point Patterns.”</span> <em>Statistica Neerlandica</em> 54
 Baddeley, Adrian J, and MNM Van Lieshout. 1995. <span>“Area-Interaction
 Point Processes.”</span> <em>Annals of the Institute of Statistical
 Mathematics</em> 47: 601–19.
-</div>
-<div id="ref-baddeley1996markov" class="csl-entry" role="listitem">
-Baddeley, Adrian J, MNM Van Lieshout, and Jesper Møller. 1996.
-<span>“Markov Properties of Cluster Processes.”</span> <em>Advances in
-Applied Probability</em> 28 (2): 346–55.
 </div>
 <div id="ref-baddeley2013residual" class="csl-entry" role="listitem">
 Baddeley, Adrian, Ya-Mei Chang, Yong Song, and Rolf Turner. 2013.
@@ -453,10 +501,6 @@ Bates, Douglas, Martin Mächler, Ben Bolker, and Steve Walker. 2015.
 <span>“Fitting Linear Mixed-Effects Models Using Lme4.”</span>
 <em>Journal of Statistical Software</em> 67: 1–48.
 </div>
-<div id="ref-bell2004special" class="csl-entry" role="listitem">
-Bell, William Wallace. 2004. <em>Special Functions for Scientists and
-Engineers</em>. Courier Corporation.
-</div>
 <div id="ref-bernabeu2024spatio" class="csl-entry" role="listitem">
 Bernabeu, Alba, Jiancang Zhuang, and Jorge Mateu. 2024.
 <span>“Spatio-<span>T</span>emporal <span>H</span>awkes
@@ -528,6 +572,11 @@ Autoregressive Disturbances.”</span> <em>Econometric Reviews</em> 39
 Blangiardo, Marta, and Michela Cameletti. 2015. <em>Spatial and
 Spatio-Temporal Bayesian Models with r-INLA</em>. John Wiley &amp; Sons.
 </div>
+<div id="ref-bolin2024gaussian" class="csl-entry" role="listitem">
+Bolin, David, Alexandre B. Simas, and Jonas Wallin. 2024.
+<span>“Gaussian <span class="nocase">Whittle–Mat<span class="nocase">é</span>rn</span> Fields on Metric Graphs.”</span>
+<em>Bernoulli</em> 30 (2): 1611–39. <a href="https://doi.org/10.3150/23-BEJ1647">https://doi.org/10.3150/23-BEJ1647</a>.
+</div>
 <div id="ref-boschma2005proximity" class="csl-entry" role="listitem">
 Boschma, Ron. 2005. <span>“Proximity and Innovation: A Critical
 Assessment.”</span> <em>Regional Studies</em> 39 (1): 61–74.
@@ -557,6 +606,10 @@ Autoregression Model.”</span> <em>Environment and Planning A</em> 13
 Calabrese, Raffaella, and Johan A Elkink. 2014. <span>“Estimators of
 Binary Spatial Autoregressive Models: A Monte Carlo Study.”</span>
 <em>Journal of Regional Science</em> 54 (4): 664–87.
+</div>
+<div id="ref-cameron2013regression" class="csl-entry" role="listitem">
+Cameron, A. Colin, and Pravin K. Trivedi. 2013. <em>Regression Analysis
+of Count Data</em>. 2nd ed. Cambridge: Cambridge University Press.
 </div>
 <div id="ref-carvalho2017overview" class="csl-entry" role="listitem">
 Carvalho, Dhaniel, and CV Deutsch. 2017. <span>“An Overview of Multiple
@@ -646,7 +699,7 @@ for Mathematical Geology</em> 12 (2): 115–25.
 <div id="ref-cressie2008fixed" class="csl-entry" role="listitem">
 Cressie, Noel, and Gardar Johannesson. 2008. <span>“Fixed Rank Kriging
 for Very Large Spatial Data Sets.”</span> <em>Journal of the Royal
-Statistical Society Series B: Statistical Methodology</em> 70 (1):
+Statistical Society: Series B (Statistical Methodology)</em> 70 (1):
 209–26.
 </div>
 <div id="ref-cressie2022spatial" class="csl-entry" role="listitem">
@@ -672,6 +725,11 @@ Spatial Covariance Models: A Conditional Approach.”</span>
 Cronie, O, and MNM Van Lieshout. 2016. <span>“Bandwidth Selection for
 Kernel Estimators of the Spatial Intensity Function.”</span> <em>arXiv
 Preprint arXiv:1611.10221</em>.
+</div>
+<div id="ref-dangelo2025stopp" class="csl-entry" role="listitem">
+D’Angelo, Nicoletta, and Giada Adelfio. 2025. <span>“<span class="nocase">stopp</span>: An <span>R</span> Package for
+Spatio-Temporal Point Pattern Analysis.”</span> <em>Journal of
+Statistical Software</em> 113 (10). <a href="https://doi.org/10.18637/jss.v113.i10">https://doi.org/10.18637/jss.v113.i10</a>.
 </div>
 <div id="ref-dasilva2016multiple" class="csl-entry" role="listitem">
 da Silva, Anderson R., and A. Stewart Fotheringham. 2016. <span>“The
@@ -704,19 +762,18 @@ Deutsch, Clayton V., and André G. Journel. 1997. <em>GSLIB:
 Geostatistical Software Library and User’s Guide</em>. 2nd ed. New York:
 Oxford University Press.
 </div>
-<div id="ref-diggle2005spatio" class="csl-entry" role="listitem">
-Diggle, Peter J. 2005. <span>“Spatio-Temporal <span>P</span>oint
-<span>P</span>rocesses: <span>M</span>ethods and
-<span>A</span>pplications.”</span> <em>Johns Hopkins University, Dept.
-Of Biostatistics Working Papers</em>, no. 78.
-</div>
 <div id="ref-diggle2010nonparametric" class="csl-entry" role="listitem">
-———. 2010. <em>Nonparametric Methods</em>. Chapman &amp; Hall/CRC Handb.
-Mod. Stat. Methods.
+Diggle, Peter J. 2010. <em>Nonparametric Methods</em>. Chapman &amp;
+Hall/CRC Handb. Mod. Stat. Methods.
 </div>
 <div id="ref-diggle2013statistical" class="csl-entry" role="listitem">
-———. 2013. <em>Statistical Analysis of Spatial and Spatio-Temporal Point
-Patterns</em>. 3rd ed. CRC Press.
+———. 2013. <span>“Statistical Analysis of Spatial and Spatio-Temporal
+Point Patterns.”</span>
+</div>
+<div id="ref-diggle2005spatio" class="csl-entry" role="listitem">
+Diggle, Peter J. 2005. <span>“Spatio-Temporal Point Processes: Methods
+and Applications.”</span> <em>Johns Hopkins University, Dept. Of
+Biostatistics Working Papers</em>, no. 78.
 </div>
 <div id="ref-diggle1987nonparametric" class="csl-entry" role="listitem">
 Diggle, Peter J, David J Gates, and Alyson Stibbard. 1987. <span>“A
@@ -748,19 +805,29 @@ Series D (The Statistician)</em> 50 (1): 1–15.
 Dunnington, Dewey. 2025. <em>Ggspatial: Spatial Data Framework for
 Ggplot2</em>. <a href="https://doi.org/10.32614/CRAN.package.ggspatial">https://doi.org/10.32614/CRAN.package.ggspatial</a>.
 </div>
+<div id="ref-dupuy2025generalized" class="csl-entry" role="listitem">
+Dupuy, Jean-François. 2025. <em>Generalized Linear Models: Problems with
+Censored, Missing, and Zero-Inflated Data</em>. London: ISTE/Wiley.
+</div>
 <div id="ref-ecker2003geostatistics" class="csl-entry" role="listitem">
 Ecker, Mark D. 2003. <span>“Geostatistics: Past, Present and
 Future.”</span> <em>Encyclopedia of Life Support Systems (EOLSS)</em>,
 50614–506.
 </div>
 <div id="ref-elhorst2014spatial" class="csl-entry" role="listitem">
-Elhorst, J Paul. 2014. <span>“Spatial Econometrics: From Cross-Sectional
-Data to Spatial Panels.”</span> <em>Springer</em>.
+Elhorst, J Paul et al. 2014. <em>Spatial Econometrics: From
+Cross-Sectional Data to Spatial Panels</em>. Vol. 479. Springer.
 </div>
 <div id="ref-elhorst2022dynamic" class="csl-entry" role="listitem">
-———. 2022. <span>“The Dynamic General Nesting Spatial Econometric Model
-for Spatial Panels with Common Factors: Further Raising the Bar.”</span>
-<em>Review of Regional Research</em> 42 (3): 249–67.
+Elhorst, J Paul. 2022. <span>“The Dynamic General Nesting Spatial
+Econometric Model for Spatial Panels with Common Factors: Further
+Raising the Bar.”</span> <em>Review of Regional Research</em> 42 (3):
+249–67.
+</div>
+<div id="ref-esteves2024inferencia" class="csl-entry" role="listitem">
+Esteves, Luı́s Gustavo, Rafael Izbicki, and Rafael Bassi Stern. 2024.
+<em><span class="nocase">Infer<span class="nocase">ê</span>ncia</span>
+<span>Bayesiana</span>. Notas de Aula</em>. <a href="https://raw.githubusercontent.com/rbstern/bayesian_inference_book/master/book.pdf">https://raw.githubusercontent.com/rbstern/bayesian_inference_book/master/book.pdf</a>.
 </div>
 <div id="ref-favero2003modelos" class="csl-entry" role="listitem">
 Fávero, Luiz Paulo Lopes. 2003. <span>“Modelos de Pre<span>ç</span>os
@@ -787,6 +854,11 @@ Dependent Discrete Choice Models.”</span> In <em>Advances in Spatial
 Econometrics: Methodology, Tools and Applications</em>, 145–68.
 Springer.
 </div>
+<div id="ref-fossaluza2021fundamentos" class="csl-entry" role="listitem">
+Fossaluza, Victor, and Luı́s Gustavo Esteves. 2021. <em>Fundamentos de
+<span class="nocase">Infer<span class="nocase">ê</span>ncia</span>
+<span>Bayesiana</span></em>. <a href="https://vfossaluza.github.io/InfBayes/">https://vfossaluza.github.io/InfBayes/</a>.
+</div>
 <div id="ref-fotheringham2015geographical" class="csl-entry" role="listitem">
 Fotheringham, A Stewart, Ricardo Crespo, and Jing Yao. 2015.
 <span>“Geographical and Temporal Weighted Regression (GTWR).”</span>
@@ -805,6 +877,12 @@ Geographically Weighted Regression Models of Spatially Varying
 Processes.”</span> <em>International Journal of Geographical Information
 Science</em> 36 (8): 1485–1502. <a href="https://doi.org/10.1080/13658816.2022.2034829">https://doi.org/10.1080/13658816.2022.2034829</a>.
 </div>
+<div id="ref-fuglstad2019constructing" class="csl-entry" role="listitem">
+Fuglstad, Geir-Arne, Daniel Simpson, Finn Lindgren, and Håvard Rue.
+2019. <span>“Constructing Priors That Penalize the Complexity of
+<span>G</span>aussian Random Fields.”</span> <em>Journal of the American
+Statistical Association</em> 114 (525): 445–52.
+</div>
 <div id="ref-furrer2006covariance" class="csl-entry" role="listitem">
 Furrer, Reinhard, Marc G Genton, and Douglas Nychka. 2006.
 <span>“Covariance Tapering for Interpolation of Large Spatial
@@ -813,9 +891,14 @@ Statistics</em> 15 (3): 502–23.
 </div>
 <div id="ref-gabriel2013stpp" class="csl-entry" role="listitem">
 Gabriel, Edith, Barry S Rowlingson, and Peter J Diggle. 2013.
-<span>“Stpp: <span>A</span>n <span>R</span> Package for Plotting,
-Simulating and Analyzing Spatio-Temporal Point Patterns.”</span>
-<em>Journal of Statistical Software</em> 53 (2): 1–29.
+<span>“Stpp: An r Package for Plotting, Simulating and Analyzing
+Spatio-Temporal Point Patterns.”</span> <em>Journal of Statistical
+Software</em> 53 (2): 1–29.
+</div>
+<div id="ref-gamerman2026mcmc" class="csl-entry" role="listitem">
+Gamerman, Dani, Hedibert F. Lopes, and Flávio B. Gonçalves. 2026.
+<em>Markov Chain Monte Carlo: Stochastic Simulation for Bayesian
+Inference</em>. 3rd ed. Boca Raton: Chapman &amp; Hall/CRC.
 </div>
 <div id="ref-gamerman2008spatial" class="csl-entry" role="listitem">
 Gamerman, Dani, Hedibert Freitas Lopes, and Esther Salazar. 2008a.
@@ -842,6 +925,11 @@ Gelfand, Alan E, Peter Diggle, Peter Guttorp, and Montserrat Fuentes.
 Gelman, Andrew. 2006. <span>“Prior Distributions for Variance Parameters
 in Hierarchical Models.”</span> <em>Bayesian Analysis</em> 1 (3):
 515–34.
+</div>
+<div id="ref-gelman2013bayesian" class="csl-entry" role="listitem">
+Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, Aki
+Vehtari, and Donald B. Rubin. 2013. <em>Bayesian Data Analysis</em>. 3rd
+ed. Boca Raton: Chapman &amp; Hall/CRC.
 </div>
 <div id="ref-genton1998variogram" class="csl-entry" role="listitem">
 Genton, Marc G. 1998. <span>“Variogram Fitting by Generalized Least
@@ -888,6 +976,10 @@ Paul Harris. 2015. <span>“GWmodel: An r Package for Exploring Spatial
 Heterogeneity Using Geographically Weighted Models.”</span> <em>Journal
 of Statistical Software</em> 63: 1–50.
 </div>
+<div id="ref-gomezrubio2020bayesian" class="csl-entry" role="listitem">
+Gómez-Rubio, Virgilio. 2020. <em>Bayesian Inference with
+<span>INLA</span></em>. Boca Raton: Chapman &amp; Hall/CRC.
+</div>
 <div id="ref-gonzalez2024doubly" class="csl-entry" role="listitem">
 González, Jonatan A., Jorge Mateu, Nubia E. Céspedes, Erika A. Camacho,
 and Luis C. Cervantes. 2024. <span>“A Doubly Stochastic Point Process
@@ -914,7 +1006,7 @@ Selection via Nonparametric Derivative Estimation.”</span>
 <em>Mathematical Geology</em> 32 (3): 249–70.
 </div>
 <div id="ref-graler2016spatio" class="csl-entry" role="listitem">
-Gr"aler, Benedikt, Edzer Pebesma, and Gerard Heuvelink. 2016.
+Gräler, Benedikt, Edzer Pebesma, and Gerard Heuvelink. 2016.
 <span>“Spatio-Temporal Interpolation Using Gstat.”</span> <em>The R
 Journal</em> 8 (1): 204–18.
 </div>
@@ -1004,6 +1096,10 @@ Network.”</span> <em>Computers &amp; Geosciences</em>.
 <div id="ref-geodata" class="csl-entry" role="listitem">
 Hijmans, Robert J. 2025. <em>Geodata: Access Geographic Data</em>. <a href="https://doi.org/10.32614/CRAN.package.geodata">https://doi.org/10.32614/CRAN.package.geodata</a>.
 </div>
+<div id="ref-hilbe2011negative" class="csl-entry" role="listitem">
+Hilbe, Joseph M. 2011. <em>Negative Binomial Regression</em>. 2nd ed.
+Cambridge: Cambridge University Press.
+</div>
 <div id="ref-hill1998comparison" class="csl-entry" role="listitem">
 Hill, Donna. 1998. <span>“Comparison of Median Indicator Kriging with
 Full Indicator Kriging in the Analysis of Spatial Data.”</span>
@@ -1012,6 +1108,10 @@ Full Indicator Kriging in the Analysis of Spatial Data.”</span>
 Hodges, James S, and Brian J Reich. 2010. <span>“Adding
 Spatially-Correlated Errors Can Mess up the Fixed Effect You
 Love.”</span> <em>The American Statistician</em> 64 (4): 325–34.
+</div>
+<div id="ref-hoff2009first" class="csl-entry" role="listitem">
+Hoff, Peter D. 2009. <em>A First Course in Bayesian Statistical
+Methods</em>. New York: Springer.
 </div>
 <div id="ref-hopkins1954new" class="csl-entry" role="listitem">
 Hopkins, Brian, and John Gordon Skellam. 1954. <span>“A New Method for
@@ -1024,6 +1124,13 @@ Spatial and Temporal Driving Mechanisms of Landscape Patterns on Habitat
 Quality in a City Undergoing Rapid Urbanization Based on GTWR and MGWR:
 The Case of Nanjing, China.”</span> <em>Ecological Indicators</em> 143:
 109333.
+</div>
+<div id="ref-hu2022uncovering" class="csl-entry" role="listitem">
+Hu, Yigong, Binbin Lu, Yong Ge, and Guanpeng Dong. 2022.
+<span>“Uncovering Spatial Heterogeneity in Real Estate Prices via
+Combined Hierarchical Linear Model and Geographically Weighted
+Regression.”</span> <em>Environment and Planning B: Urban Analytics and
+City Science</em> 49 (6): 1715–40. <a href="https://doi.org/10.1177/23998083211063885">https://doi.org/10.1177/23998083211063885</a>.
 </div>
 <div id="ref-huang2010geographically" class="csl-entry" role="listitem">
 Huang, Bo, Bo Wu, and Michael Barry. 2010. <span>“Geographically and
@@ -1240,7 +1347,7 @@ Spatial Autoregressive Models.”</span> <em>Geographical Analysis</em> 32
 </div>
 <div id="ref-lesage2009introduction" class="csl-entry" role="listitem">
 LeSage, James, and Robert Kelley Pace. 2009. <em>Introduction to Spatial
-Econometrics</em>. Chapman; Hall/CRC.
+Econometrics</em>. CRC press.
 </div>
 <div id="ref-li1994simulation" class="csl-entry" role="listitem">
 Li, Habin, and James F Reynolds. 1994. <span>“A Simulation Experiment to
@@ -1251,6 +1358,11 @@ Quantify Spatial Heterogeneity in Categorical Maps.”</span>
 Liesenfeld, Roman, Jean-François Richard, and Jan Vogler. 2013.
 <span>“Analysis of Discrete Dependent Variable Models with Spatial
 Correlation.”</span> Economics Working Paper.
+</div>
+<div id="ref-vanlieshout2011" class="csl-entry" role="listitem">
+Lieshout, M. N. M. van. 2011. <span>“A <span>J</span>-Function for
+Inhomogeneous Point Processes.”</span> <em>Statistica Neerlandica</em>
+65 (2): 183–201. <a href="https://doi.org/10.1111/j.1467-9574.2011.00482.x">https://doi.org/10.1111/j.1467-9574.2011.00482.x</a>.
 </div>
 <div id="ref-de2005modelagem" class="csl-entry" role="listitem">
 Lima, Renato Ribeiro de. 2005. <span>“Modelagem Espa<span>ç</span>o
@@ -1267,11 +1379,11 @@ Lindgren, Finn, and Håvard Rue. 2015. <span>“Bayesian Spatial Modelling
 with r-INLA.”</span> <em>Journal of Statistical Software</em> 63: 1–25.
 </div>
 <div id="ref-lindgren2011explicit" class="csl-entry" role="listitem">
-Lindgren, Finn, Håvard Rue, and Johan Lindstr"om. 2011. <span>“An
+Lindgren, Finn, Håvard Rue, and Johan Lindström. 2011. <span>“An
 Explicit Link Between Gaussian Fields and Gaussian Markov Random Fields:
 The Stochastic Partial Differential Equation Approach.”</span>
-<em>Journal of the Royal Statistical Society: Series B (Statistical
-Methodology)</em> 73 (4): 423–98.
+<em>Journal of the Royal Statistical Society Series B: Statistical
+Methodology</em> 73 (4): 423–98.
 </div>
 <div id="ref-liu2023multiscale" class="csl-entry" role="listitem">
 Liu, Jun, K. W. Chau, and Zhen Bao. 2023. <span>“Multiscale Spatial
@@ -1315,6 +1427,11 @@ Martinetti, Davide, and Ghislain Geniaux. 2017. <span>“Approximate
 Likelihood Estimation of Spatial Probit Models.”</span> <em>Regional
 Science and Urban Economics</em> 64: 30–45.
 </div>
+<div id="ref-martins2013bayesian" class="csl-entry" role="listitem">
+Martins, Thiago G., Daniel Simpson, Finn Lindgren, and Håvard Rue. 2013.
+<span>“Bayesian Computing with <span>INLA</span>: New Features.”</span>
+<em>Computational Statistics &amp; Data Analysis</em> 67: 68–83.
+</div>
 <div id="ref-mateu2022introduction" class="csl-entry" role="listitem">
 Mateu, Jorge, and Ramón Giraldo. 2022. <span>“Introduction to
 Geostatistical Functional Data Analysis.”</span> <em>Geostatistical
@@ -1340,6 +1457,10 @@ McBratney, AB, and R Webster. 1986. <span>“Choosing Functions for
 Semi-Variograms of Soil Properties and Fitting Them to Sampling
 Estimates.”</span> <em>Journal of Soil Science</em> 37 (4): 617–39.
 </div>
+<div id="ref-mccullagh1989generalized" class="csl-entry" role="listitem">
+McCullagh, Peter, and John A. Nelder. 1989. <em>Generalized Linear
+Models</em>. 2nd ed. London: Chapman &amp; Hall.
+</div>
 <div id="ref-mcmillen1992probit" class="csl-entry" role="listitem">
 McMillen, Daniel P. 1992. <span>“Probit with Spatial
 Autocorrelation.”</span> <em>Journal of Regional Science</em> 32 (3):
@@ -1348,7 +1469,7 @@ Autocorrelation.”</span> <em>Journal of Regional Science</em> 32 (3):
 <div id="ref-medialdea2025analysis" class="csl-entry" role="listitem">
 Medialdea Villanueva, Adriana. 2025. <span>“Analysis and Modeling of
 Spatio-Temporal Point Processes. Information Theory-Based Approaches and
-Risk Assessment.”</span> PhD Thesis, University of Granada.
+Risk Assessment.”</span> PhD Thesis.
 </div>
 <div id="ref-miao2025spatial" class="csl-entry" role="listitem">
 Miao, Xin, Fang Fang, Xuening Zhu, and Hansheng Wang. 2025.
@@ -1384,9 +1505,8 @@ Inference and Simulation for Spatial Point Processes</em>. CRC press.
 </div>
 <div id="ref-moller1998log" class="csl-entry" role="listitem">
 Møller, Jesper, Anne Randi Syversveen, and Rasmus Plenge Waagepetersen.
-1998. <span>“Log <span>G</span>aussian <span>C</span>ox
-Processes.”</span> <em>Scandinavian Journal of Statistics</em> 25 (3):
-451–82.
+1998. <span>“Log Gaussian Cox Processes.”</span> <em>Scandinavian
+Journal of Statistics</em> 25 (3): 451–82.
 </div>
 <div id="ref-moller2007modern" class="csl-entry" role="listitem">
 Møller, Jesper, and Rasmus P Waagepetersen. 2007. <span>“Modern
@@ -1447,6 +1567,12 @@ Between the Laboratory Method and the Stolf Penetrometer in Soil Density
 Analysis: A Study Using Geostatistical Approaches.”</span>
 <em>Sigmae</em> 13 (1): 63–78. <a href="https://doi.org/10.29327/2520355.13.1-7">https://doi.org/10.29327/2520355.13.1-7</a>.
 </div>
+<div id="ref-vanniekerk2023new" class="csl-entry" role="listitem">
+Niekerk, Janet van, Elias Krainski, Denis Rustand, and Håvard Rue. 2023.
+<span>“A New Avenue for <span>B</span>ayesian Inference with
+<span>INLA</span>.”</span> <em>Computational Statistics &amp; Data
+Analysis</em> 181: 107692.
+</div>
 <div id="ref-nightingale2019area" class="csl-entry" role="listitem">
 Nightingale, Glenna F, Janine B Illian, Ruth King, and Peter
 Nightingale. 2019. <span>“Area Interaction Point Processes for Bivariate
@@ -1506,7 +1632,7 @@ Linear Models.”</span> <em>Computational Statistics &amp; Data
 Analysis</em> 68: 44–51. <a href="https://doi.org/10.1016/j.csda.2013.07.003">https://doi.org/10.1016/j.csda.2013.07.003</a>.
 </div>
 <div id="ref-Paula2025ModelosRegressao" class="csl-entry" role="listitem">
-———. 2025. <em>Modelos de Regress<span>ã</span>o e
+———. 2026. <em>Modelos de Regress<span>ã</span>o e
 Aplica<span>ç</span><span>õ</span>es</em>. S<span>ã</span>o Paulo:
 Instituto de Matem<span>á</span>tica e Estat<span>ı́</span>stica,
 Universidade de S<span>ã</span>o Paulo.
@@ -1600,6 +1726,15 @@ De Bastiani. 2019. <em>Distributions for Modeling Location, Scale, and
 Shape: Using <span>GAMLSS</span> in <span>R</span></em>. Boca Raton:
 Chapman; Hall/CRC.
 </div>
+<div id="ref-robert2007bayesian" class="csl-entry" role="listitem">
+Robert, Christian P. 2007. <em>The Bayesian Choice: From
+Decision-Theoretic Foundations to Computational Implementation</em>. 2nd
+ed. New York: Springer.
+</div>
+<div id="ref-robert2004monte" class="csl-entry" role="listitem">
+Robert, Christian P., and George Casella. 2004. <em>Monte Carlo
+Statistical Methods</em>. 2nd ed. New York: Springer.
+</div>
 <div id="ref-rue2005gaussian" class="csl-entry" role="listitem">
 Rue, Havard, and Leonhard Held. 2005. <em>Gaussian Markov Random Fields:
 Theory and Applications</em>. Chapman; Hall/CRC.
@@ -1613,7 +1748,7 @@ Statistics &amp; Applied Probability. Boca Raton: Chapman; Hall/CRC.
 Rue, Håvard, Sara Martino, and Nicolas Chopin. 2009. <span>“Approximate
 Bayesian Inference for Latent Gaussian Models by Using Integrated Nested
 Laplace Approximations.”</span> <em>Journal of the Royal Statistical
-Society: Series b (Statistical Methodology)</em> 71 (2): 319–92.
+Society Series B: Statistical Methodology</em> 71 (2): 319–92.
 </div>
 <div id="ref-rue2017bayesian" class="csl-entry" role="listitem">
 Rue, Håvard, Andrea Riebler, Sigrunn H Sørbye, Janine B Illian, Daniel P
@@ -1635,14 +1770,6 @@ r</em>. Chapman; Hall/CRC.
 Scalon, João Domingos. 2024. <em>Análise de Dados Espaciais Com
 Aplicações Em r</em>. Lavras: Ed. UFLA.
 </div>
-<div id="ref-scalon2022statistical" class="csl-entry" role="listitem">
-Scalon, João Domingos, Victor Ferreira da Silva, Wélson Antônio de
-Oliveira, and Mateus Santos Peixoto. 2022. <span>“Statistical
-Characterization of Spatial and Size Distributions of Particles in
-Composite Materials Used in the Manufacturing of Biomedical
-Instruments.”</span> <em>Brazilian Journal of Biometrics</em> 40 (4):
-428–41.
-</div>
 <div id="ref-schmidt2003bayesian" class="csl-entry" role="listitem">
 Schmidt, Alexandra M, and Anthony O’Hagan. 2003. <span>“Bayesian
 Inference for Non-Stationary Spatial Covariance Structure via Spatial
@@ -1650,7 +1777,7 @@ Deformations.”</span> <em>Journal of the Royal Statistical Society
 Series B: Statistical Methodology</em> 65 (3): 743–58.
 </div>
 <div id="ref-schoenberg2002point" class="csl-entry" role="listitem">
-Schoenberg, Frederic Paik, David R Brillinger, and Peter Guttorp. 2002.
+Schoenberg, Frederic Paik, David R. Brillinger, and Peter Guttorp. 2002.
 <span>“Point Processes, Spatial–Temporal.”</span> In <em>Encyclopedia of
 Environmetrics</em>, edited by Abdel H. El-Shaarawi and Walter W.
 Piegorsch, 3:1573–77. Wiley.
@@ -1679,9 +1806,9 @@ Log-<span>G</span>aussian <span>C</span>ox Processes.”</span>
 </div>
 <div id="ref-simpson2015going" class="csl-entry" role="listitem">
 Simpson, Daniel, Janine B Illian, Finn Lindgren, Sigrunn H Sørbye, and
-Håvard Rue. 2015. <span>“Going Off Grid: <span>C</span>omputationally
-Efficient Inference for Log-<span>G</span>aussian <span>C</span>ox
-Processes.”</span> <em>Biometrika</em> 103 (1): 49–70.
+Håvard Rue. 2015. <span>“Going Off Grid: Computationally Efficient
+Inference for Log-Gaussian Cox Processes.”</span> <em>Biometrika</em>
+103 (1): 49–70.
 </div>
 <div id="ref-simpson2017penalising" class="csl-entry" role="listitem">
 Simpson, Daniel, Håvard Rue, Andrea Riebler, Thiago G Martins, and
@@ -1725,9 +1852,8 @@ Statistical Society: Series B (Statistical Methodology)</em> 63 (4):
 673–89.
 </div>
 <div id="ref-sun2014lecture" class="csl-entry" role="listitem">
-Sun, Dennis. 2014. <span>“Lecture 10:
-<span>S</span>patio-<span>T</span>emporal <span>P</span>oint
-<span>P</span>rocesses.”</span> Course Stats 253, Stanford University.
+Sun, Dennis. 2014. <span>“Lecture 10: Spatio-Temporal Point
+Processes.”</span> Course: Stats 253, Stanford University.
 </div>
 <div id="ref-ggmapinset" class="csl-entry" role="listitem">
 Suster, Carl. 2024. <em>Ggmapinset: Add Inset Panels to Maps</em>. <a href="https://doi.org/10.32614/CRAN.package.ggmapinset">https://doi.org/10.32614/CRAN.package.ggmapinset</a>.
@@ -1745,6 +1871,12 @@ Diggle. 2013. <span>“Lgcp: <span>A</span>n <span>R</span>
 Tiefelsdorf, Michael. 2000. <em>Modelling Spatial Processes: The
 Identification and Analysis of Spatial Relationships in Regression
 Residuals by Means of Moran’s i</em>. Springer.
+</div>
+<div id="ref-tierney1986accurate" class="csl-entry" role="listitem">
+Tierney, Luke, and Joseph B. Kadane. 1986. <span>“Accurate
+Approximations for Posterior Moments and Marginal Densities.”</span>
+<em>Journal of the American Statistical Association</em> 81 (393):
+82–86.
 </div>
 <div id="ref-tobias2024note" class="csl-entry" role="listitem">
 Tobias, Justin L. 2024. <span>“A Note on the Cowles-EM Algorithm for
@@ -1875,11 +2007,15 @@ Wood, Simon N. 2025. <span>“Generalized Additive Models.”</span>
 <em>Annual Review of Statistics and Its Application</em> 12 (1):
 497–526.
 </div>
+<div id="ref-wood2015core" class="csl-entry" role="listitem">
+Wood, Simon N. 2015. <em>Core Statistics</em>. Cambridge: Cambridge
+University Press.
+</div>
 <div id="ref-wu2018multiscale" class="csl-entry" role="listitem">
-Wu, Chao, Fu Ren, Wei Hu, and Qingyun Du. 2019. <span>“Multiscale
+Wu, Chengdong, Feng Ren, Wei Hu, and Qingyun Du. 2019. <span>“Multiscale
 Geographically and Temporally Weighted Regression: Exploring the
 Spatiotemporal Determinants of Housing Prices.”</span> <em>International
-Journal of Geographical Information Science</em> 33 (3): 489–511.
+Journal of Geographical Information Science</em> 33 (3): 489–511. <a href="https://doi.org/10.1080/13658816.2018.1528246">https://doi.org/10.1080/13658816.2018.1528246</a>.
 </div>
 <div id="ref-yamamoto2013geoestatistica" class="csl-entry" role="listitem">
 Yamamoto, Jorge Kazuo, and Paulo M. Barbosa Landim. 2013.
@@ -2327,18 +2463,21 @@ Selection and Model Averaging for Spatial Autoregressive Models.”</span>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./Rcomplementares.html" class="pagination-link" aria-label="Recursos Computacionais Complementares">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span>
+      <a href="./inla.html" class="pagination-link" aria-label="Modelagem Bayesiana com INLA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./Rcomplementares.html" class="pagination-link" aria-label="Recursos Computacionais Complementares">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+<p>© 2026 Nhancololo, Scalon e Alencar. Livro resultante do Curso de Verão do IME-USP.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

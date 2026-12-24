@@ -9,6 +9,7 @@
 <meta name="author" content="Alex Monito Nhancololo">
 <meta name="author" content="João Domingos Scalon">
 <meta name="author" content="Airlane Pereira Alencar">
+<meta name="dcterms.date" content="2026-01-01">
 
 <title>Introdução à Estatística Espacial</title>
 <style>
@@ -64,7 +65,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-adfb7aa5927b0a6bc2496039ed2dac31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,7 +94,99 @@ div.csl-indent {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<!-- visit counter; the host name keeps the book apart from the website -->
+<script>
+  window.goatcounter = { path: function (p) { return location.host + p } }
+</script>
+<script data-goatcounter="https://alex-monito-nhancololo.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const name = "book";
+  const source = "https://raw.githubusercontent.com/Nhancololo/" +
+    "nhancololo.github.io/stats/visits.json";
+  const pt = document.documentElement.lang.startsWith("pt");
 
+  const send = () =>
+    window.goatcounter.count({ path: "visit-" + name, event: true });
+  const counter = document.querySelector("script[data-goatcounter]");
+  if (window.goatcounter && window.goatcounter.count) send();
+  else if (counter) counter.addEventListener("load", send);
+
+  const add = (parent, tag, text) => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.textContent = text;
+    return el;
+  };
+
+  const box = document.createElement("details");
+  box.className = "visits";
+  const show = (data) => {
+    const site = data[name];
+    if (!site || !site.total) return;
+    const lang = pt ? "pt" : "en";
+    const number = new Intl.NumberFormat(lang);
+    const region = new Intl.DisplayNames([lang], { type: "region" });
+    const known = site.countries.filter((c) => /^[A-Z]{2}$/.test(c.id));
+    const open = box.open;
+    box.replaceChildren();
+    const places = known.length === 1 ? (pt ? "país" : "country")
+      : (pt ? "países" : "countries");
+    add(box, "summary", number.format(site.total) +
+      (pt ? " visitas de " : " visits from ") +
+      number.format(known.length) + " " + places);
+    const list = add(box, "ul", "");
+    known.forEach((c) => add(list, "li",
+      region.of(c.id) + ": " + number.format(c.count)));
+    const when = new Date(data.updated).toLocaleString(lang);
+    add(box, "p", (pt ? "Actualizado em " : "Updated ") + when);
+    const parent = document.querySelector("footer .wrap") ||
+      document.querySelector("main") || document.body;
+    parent.appendChild(box);
+  };
+
+  const load = () =>
+    fetch(source, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && show(data))
+      .catch(() => {});
+  load();
+  setInterval(load, 60000);
+});
+</script>
+<style>
+  .visits { margin: 2rem 0 1rem; font-size: 0.9rem; }
+  .visits ul { columns: 12rem; }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -122,6 +215,9 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introdução à Estatística Espacial</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Introdução-à-Estatística-Espacial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -140,7 +236,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Introdução ao R/Rstudio</span></a>
+ <span class="menu-text">Ferramentas e fundamentos</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -149,20 +245,9 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
@@ -173,47 +258,25 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Geostatística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Os três tipos de dados espaciais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./geostat.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Dados de Área (Lattice)</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Processos Pontuais</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./point_process.html" class="sidebar-item-text sidebar-link">
@@ -224,13 +287,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Espaço-Temporal</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Espaço-tempo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
@@ -253,17 +316,17 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Recursos Computacionais Complementares</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Inferência Bayesiana aproximada</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  <a href="./inla.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span></a>
   </div>
 </li>
       </ul>
@@ -274,6 +337,23 @@ div.csl-indent {
  <span class="menu-text">Referências Bibliográficas</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -284,7 +364,11 @@ div.csl-indent {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#prefácio" id="toc-prefácio" class="nav-link active" data-scroll-target="#prefácio">Prefácio</a></li>
+  <li><a href="#prefácio" id="toc-prefácio" class="nav-link active" data-scroll-target="#prefácio">Prefácio</a>
+  <ul class="collapse">
+  <li><a href="#como-está-organizado" id="toc-como-está-organizado" class="nav-link" data-scroll-target="#como-está-organizado">Como está organizado</a></li>
+  <li><a href="#sec-notacao" id="toc-sec-notacao" class="nav-link" data-scroll-target="#sec-notacao">Notação e convenções</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -313,7 +397,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Publicação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">1 de janeiro de 2026</p>
+      <p class="date">2026</p>
     </div>
   </div>
   
@@ -325,15 +409,142 @@ div.csl-indent {
 </header>
 
 
+
 <section id="prefácio" class="level1 unnumbered">
-<h1 class="unnumbered">Prefácio</h1>
-<p>O presente texto constitui as notas de aula do curso de verão sobre Introdução à Estatística Espacial, que ministrei no Instituto de Matemática e Ciência da Computação da Universidade de São Paulo (IME-USP). O conteúdo programático abrange os três pilares fundamentais da área: geoestatística, dados de área e processos pontuais, tratados aqui sob uma perspectiva introdutória e tenho atualizado.</p>
-<p>Dada a imprescindibilidade da computação para a aplicação prática dos conceitos, precede-se a apresentação da teoria espacial com uma introdução ao ambiente <code>R e RStudio</code>. Ressalta-se, contudo, que este material possui caráter de notas de aula e não pretende exaurir o tema.</p>
-<p>Para aqueles interessados em um aprofundamento teórico e prático, recomenda-se enfaticamente a obra <strong>ANÁLISE DE DADOS ESPACIAIS COM APLICAÇÃOES EM R</strong> (<a href="https://www.editoraufla.com.br/">ver Livraria UFLA</a>), de autoria do Professor <strong>João Domingos Scalon</strong> (Universidade Federal de Lavras - UFLA). Trata-se, até o momento (pelo que sei), da única obra em língua portuguesa que contempla as três grandes subáreas da estatística espacial supracitadas.</p>
-<!-- **Aos alunos inscritos no curso de verão de 2026, a [Livraria UFLA](https://www.editoraufla.com.br/)  oferecerá um DESCONTO de 20% na aquisição deste livro até 12/02/2026, cujo custo já é bastante acessível.** -->
-<p>Aos estudantes que buscam incorporar esta disciplina em seus programas de graduação ou pós-graduação, a <a href="https://sigaa.ufla.br/sigaa/public/programa/portal.jsf?lc=pt_BR&amp;id=1702">UFLA</a> oferta regularmente a disciplina de Geoestatística. Adicionalmente, para quem seja econometrista e queira a visão econométrica da estatística espacial o professor <a href="https://scholar.google.com/citations?user=BvpRIv4AAAAJ&amp;hl=en">André Luis Squarize Chagas</a> da Faculdade de Economia, Administração, Contabilidade e Atuária da Universidade de São Paulo, Butantã (FEA-USP), ministra as disciplinas de <a href="https://www.fea.usp.br/economia/pos-graduacao/estrutura-curricular-e-disciplinas/disciplinas-do-programa/disciplinas/disciplinas?area=12138&amp;disc=EAE6050">econometria espacial I</a> e <a href="https://www.fea.usp.br/economia/pos-graduacao/estrutura-curricular-e-disciplinas/disciplinas-do-programa/disciplinas/disciplinas?area=12138&amp;disc=EAE6051">econometria espacial II</a>. Tais cursos possuem enfoque em dados de área e apresentam rigoroso desenvolvimento matemático e computacional (R/Rstudio).</p>
-<p>No cenário da literatura internacional, recomenda-se a leitura de Model-based Geostatistics dos professores <a href="http://www.leg.ufpr.br/~paulojus/">Paulo Justiniano Ribeiro</a> (UFPR) e <a href="https://ysph.yale.edu/profile/peter-diggle/">Peter Diggle</a>; e Spatial Statistics for Data Science: Theory and Practice with R, da professora <a href="https://www.paulamoraga.com/book-spatial/">Paula Moraga</a>. Outras referências essenciais incluem obras de dos professores <a href="https://mdsr-book.github.io/mdsr2e/">Benjamin S. Baumer, Daniel T. Kaplan, and Nicholas J. Horton</a>, <a href="https://scholar.google.com/citations?user=xM69PQ0AAAAJ&amp;hl=en">Adrian Baddeley</a>, <a href="https://scholar.google.com/citations?user=BTVSL8cAAAAJ&amp;hl=en">Noel Cressie</a>, <a href="https://scholar.google.com/citations?user=s_-u8LgAAAAJ&amp;hl=pt-BR">Elias Teixeira Krainski</a> (KAUST). Para o estudo de Regressão Ponderada Geograficamente (<a href="https://en.wikipedia.org/wiki/GWR">GWR</a>), sugere-se o livro dos professores Brunsdon, Charlton e Fotheringham, complementada pelos artigos do professor <a href="https://scholar.google.com/citations?user=so7sG5kAAAAJ&amp;hl=pt-PT">Alan Ricardo da Silva</a> da UnB.</p>
-<p>Sob a ótica da inferência Bayesiana e não só, destacam-se as contribuições dos professores <a href="https://scholar.google.com/citations?user=zdJt7UYAAAAJ&amp;hl=en">Dani Gamerman</a>, <a href="https://scholar.google.com/citations?user=JxZ_d2cAAAAJ&amp;hl=es">Marina Silva Paez</a> (UFRJ), <a href="https://scholar.google.com/citations?user=fYTIHUYAAAAJ&amp;hl=en">Alexandra M. Schmidt</a> (McGill University), <a href="https://scholar.google.com.br/citations?user=Ujun714AAAAJ&amp;hl=pt-BR">Marcos Oliveira Prates</a>, <a href="https://scholar.google.com/citations?user=OagFt2cAAAAJ&amp;hl=en">Luiz Duczmal</a>, <a href="https://scholar.google.com/citations?user=Ks_R7QUAAAAJ&amp;hl=pt-BR">Thais Paiva Galletti</a>, <a href="https://scholar.google.com/citations?user=rjVMpKoAAAAJ&amp;hl=pt-PT">Renato Assunção</a> (UFMG), <a href="https://scholar.google.com/citations?user=lUecPc4AAAAJ&amp;hl=en">Guilherme Ludwig</a> e <a href="https://scholar.google.com/citations?user=7HjMq1QAAAAJ&amp;hl=en">Nancy Garcia</a> (UNICAMP), <a href="https://scholar.google.com/citations?user=WtKWcrQAAAAJ&amp;hl=en">Diogo Francisco Rossoni</a> (UEM), <a href="https://scholar.google.com/citations?user=lvZi2jAAAAAJ&amp;hl=pt-BR">Renato R. de Lima</a> (UFLA), incluindo os orientandos dos mesmos, bem como os livros e artigos do professor <a href="https://scholar.google.es/citations?user=Teoz1w0AAAAJ&amp;hl=es">Jorge Mateu</a> (Universitat Jaume I) e github do <a href="https://scholar.google.com/citations?user=GGxlMNwAAAAJ&amp;hl=es">Mario Figueira Pereira</a> (UV). Outro livro que merece menção é a obra dos professores <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do;jsessionid=9B72E3F1EB9B42B57E6C5F66E806115D.buscatextual_0">Jorge Kazuo Yamamoto</a> e <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do">Paulo M. Barbosa Landim</a>, intitulada <em>Geoestatística: conceitos e aplicações</em>.</p>
+<h1 class="unnumbered">Prefácio</h1><p><img src="Figures/capa.png" title="Introdução à Estatística Espacial" class="quarto-cover-image nolightbox img-fluid" alt="Capa: uma mesma região vista como geoestatística, dados de área e processos pontuais, repetida no tempo"></p>
+<p>Este livro resulta do curso de verão de Introdução à Estatística Espacial que ministro no Instituto de Matemática, Estatística e Ciência da Computação da Universidade de São Paulo (IME-USP)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. O material preparado para as aulas foi revisto, ampliado e organizado para poder ser lido também fora delas. A obra percorre os três pilares da área (geoestatística, dados de área e processos pontuais) e termina com uma introdução à análise espaço-temporal, sempre em nível introdutório.</p>
+<p>Como a aplicação dos conceitos depende do computador, a teoria espacial é precedida por uma introdução ao <code>R</code> e ao <code>RStudio</code>. O livro não pretende esgotar o tema. Procura dar ao leitor a base para analisar os seus próprios dados e para avançar na literatura especializada.</p>
+<section id="como-está-organizado" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="como-está-organizado">Como está organizado</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Capítulo</th>
+<th style="text-align: left;">Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="intro.html" class="quarto-xref"><span>1&nbsp; Introdução ao R/RStudio</span></a></td>
+<td style="text-align: left;">Ambiente <code>R</code>/<code>RStudio</code>, manipulação de dados e gráficos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="fundEstspatial.html" class="quarto-xref"><span>2&nbsp; Fundamentos da Estatística Espacial</span></a></td>
+<td style="text-align: left;">Dependência espacial, sistemas de coordenadas e mapas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="geostat.html" class="quarto-xref"><span>3&nbsp; Geoestatística</span></a></td>
+<td style="text-align: left;">Variograma, krigagem e a abordagem SPDE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="lattice_data.html" class="quarto-xref"><span>4&nbsp; Dados de Área</span></a></td>
+<td style="text-align: left;">Vizinhança, autocorrelação e modelos para áreas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="point_process.html" class="quarto-xref"><span>5&nbsp; Processos Pontuais</span></a></td>
+<td style="text-align: left;">Intensidade, funções de resumo e modelos para pontos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parte III</td>
+<td style="text-align: left;">Dados espaço-temporais contínuos, pontuais e de área</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="inla.html" class="quarto-xref"><span>9&nbsp; Modelagem Bayesiana com INLA</span></a></td>
+<td style="text-align: left;">Inferência Bayesiana aproximada com o INLA nos três tipos de dados</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-notacao" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sec-notacao">Notação e convenções</h2>
+<p>Os símbolos abaixo têm o mesmo significado em todo o livro. Vetores e matrizes aparecem em negrito, variáveis aleatórias em maiúsculas e os valores observados em minúsculas. Quando é necessário explicitar de que parâmetros depende uma quantidade, eles aparecem em índice ou como argumento, como em <span class="math inline">\(\mathbb{E}_{\boldsymbol\theta}\)</span>, <span class="math inline">\(C(\mathbf{h}; \boldsymbol\theta)\)</span> ou <span class="math inline">\(\boldsymbol\Sigma(\boldsymbol\theta)\)</span>. Um modelo estatístico é uma família de distribuições <span class="math inline">\(\{\mathbb{P}_{\boldsymbol\theta} : \boldsymbol\theta \in \Theta\}\)</span> para os dados, em que <span class="math inline">\(\Theta\)</span> é o espaço paramétrico; <span class="math inline">\(\mathbb{E}_{\boldsymbol\theta}\)</span>, <span class="math inline">\(\operatorname{Var}_{\boldsymbol\theta}\)</span> e <span class="math inline">\(\operatorname{Cov}_{\boldsymbol\theta}\)</span> são calculados sob <span class="math inline">\(\mathbb{P}_{\boldsymbol\theta}\)</span>. Quando a média e a dependência têm parâmetros próprios, cada momento leva apenas aqueles de que depende, como em <span class="math inline">\(\mathbb{E}_{\boldsymbol\beta}\)</span> e <span class="math inline">\(\operatorname{Cov}_{\boldsymbol\theta}\)</span>. Os índices são omitidos quando não há ambiguidade ou quando a propriedade vale para qualquer distribuição.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Símbolo</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{s}\)</span>, <span class="math inline">\(\mathbf{s}_0\)</span>, <span class="math inline">\(\mathbf{s}_i\)</span></td>
+<td style="text-align: left;">local genérico, local de predição e <span class="math inline">\(i\)</span>-ésimo local observado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{h}\)</span>, <span class="math inline">\(h = \lVert\mathbf{h}\rVert\)</span></td>
+<td style="text-align: left;">vetor de separação entre dois locais e sua norma</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(D^G\)</span>, <span class="math inline">\(D^L = \{A_1, \dots, A_n\}\)</span>, <span class="math inline">\(D^P\)</span></td>
+<td style="text-align: left;">domínios geoestatístico, de área e de processos pontuais</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Y(\mathbf{s})\)</span>, <span class="math inline">\(y(\mathbf{s})\)</span></td>
+<td style="text-align: left;">variável aleatória no local <span class="math inline">\(\mathbf{s}\)</span> e seu valor observado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbb{E}\)</span>, <span class="math inline">\(\operatorname{Var}\)</span>, <span class="math inline">\(\operatorname{Cov}\)</span>, <span class="math inline">\(\mathbb{P}\)</span>, <span class="math inline">\(\mathbf{1}(\cdot)\)</span></td>
+<td style="text-align: left;">esperança, variância, covariância, probabilidade e função indicadora</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Theta\)</span>, <span class="math inline">\(\hat{\boldsymbol\theta}\)</span></td>
+<td style="text-align: left;">espaço paramétrico e estimador de <span class="math inline">\(\boldsymbol\theta\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\boldsymbol\vartheta\)</span></td>
+<td style="text-align: left;">vetor com todos os parâmetros de um modelo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(\boldsymbol\beta\)</span>, <span class="math inline">\(\boldsymbol\theta\)</span></td>
+<td style="text-align: left;">matriz do delineamento, coeficientes da média e parâmetros de dependência</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C(\mathbf{h})\)</span>, <span class="math inline">\(\gamma(\mathbf{h})\)</span></td>
+<td style="text-align: left;">função de covariância e semivariograma</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_0\)</span>, <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_0 + c_1\)</span>, <span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">efeito pepita, contribuição, patamar e alcance</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda_i\)</span>, <span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">peso de krigagem e multiplicador de Lagrange</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(r_a\)</span>, <span class="math inline">\(\psi\)</span></td>
+<td style="text-align: left;">razão de anisotropia e ângulo de direção</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{W} = [w_{ij}]\)</span></td>
+<td style="text-align: left;">matriz de vizinhança</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(N(S)\)</span>, <span class="math inline">\(\lambda(\mathbf{s})\)</span>, <span class="math inline">\(\varphi\)</span></td>
+<td style="text-align: left;">número de eventos em <span class="math inline">\(S\)</span>, intensidade e padrão pontual observado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span>, <span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">região e período de observação de eventos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\ell(\boldsymbol\theta)\)</span>, <span class="math inline">\(\ell(\boldsymbol\theta; \mathbf{y})\)</span></td>
+<td style="text-align: left;">log-verossimilhança, função de <span class="math inline">\(\boldsymbol\theta\)</span> para os dados observados</td>
+</tr>
+</tbody>
+</table>
+<p>Alguns capítulos usam símbolos locais, como <span class="math inline">\(\rho\)</span>, <span class="math inline">\(\lambda\)</span> e <span class="math inline">\(\theta\)</span> nos modelos de econometria espacial, que seguem a notação consagrada nessa literatura e são definidos onde aparecem.</p>
+<p>Para aqueles interessados em um aprofundamento teórico e prático, recomenda-se enfaticamente a obra ANÁLISE DE DADOS ESPACIAIS COM APLICAÇÕES EM R (<a href="https://www.editoraufla.com.br/">ver Livraria UFLA</a>), de autoria do Professor João Domingos Scalon (Universidade Federal de Lavras - UFLA). Trata-se, até o momento (pelo que sei), da única obra em língua portuguesa que contempla as três grandes subáreas da estatística espacial supracitadas.</p>
+<p>Aos estudantes que buscam incorporar esta disciplina em seus programas de graduação ou pós-graduação, a <a href="https://sigaa.ufla.br/sigaa/public/programa/portal.jsf?lc=pt_BR&amp;id=1702">UFLA</a> oferta regularmente a disciplina de Geoestatística. Adicionalmente, quem for econometrista e queira a visão econométrica da estatística espacial o professor <a href="https://scholar.google.com/citations?user=BvpRIv4AAAAJ&amp;hl=en">André Luis Squarize Chagas</a> da Faculdade de Economia, Administração, Contabilidade e Atuária da Universidade de São Paulo, Butantã (FEA-USP), ministra as disciplinas de <a href="https://www.fea.usp.br/economia/pos-graduacao/estrutura-curricular-e-disciplinas/disciplinas-do-programa/disciplinas/disciplinas?area=12138&amp;disc=EAE6050">econometria espacial I</a> e <a href="https://www.fea.usp.br/economia/pos-graduacao/estrutura-curricular-e-disciplinas/disciplinas-do-programa/disciplinas/disciplinas?area=12138&amp;disc=EAE6051">econometria espacial II</a>. Tais cursos possuem enfoque em dados de área e apresentam rigoroso desenvolvimento matemático e computacional (R/Rstudio).</p>
+<p>No cenário da literatura internacional, recomenda-se a leitura de Model-based Geostatistics dos professores <a href="http://www.leg.ufpr.br/~paulojus/">Paulo Justiniano Ribeiro</a> (UFPR) e <a href="https://ysph.yale.edu/profile/peter-diggle/">Peter Diggle</a>; e Spatial Statistics for Data Science: Theory and Practice with R, da professora <a href="https://www.paulamoraga.com/book-spatial/">Paula Moraga</a>. Outras referências essenciais incluem obras dos professores <a href="https://mdsr-book.github.io/mdsr2e/">Benjamin S. Baumer, Daniel T. Kaplan, and Nicholas J. Horton</a>, <a href="https://scholar.google.com/citations?user=xM69PQ0AAAAJ&amp;hl=en">Adrian Baddeley</a>, <a href="https://scholar.google.com/citations?user=BTVSL8cAAAAJ&amp;hl=en">Noel Cressie</a>, <a href="https://scholar.google.com/citations?user=s_-u8LgAAAAJ&amp;hl=pt-BR">Elias Teixeira Krainski</a> (KAUST). Para o estudo de Regressão Ponderada Geograficamente (<a href="https://en.wikipedia.org/wiki/GWR">GWR</a>), sugere-se o livro dos professores Brunsdon, Charlton e Fotheringham, complementado pelos artigos do professor <a href="https://scholar.google.com/citations?user=so7sG5kAAAAJ&amp;hl=pt-PT">Alan Ricardo da Silva</a> (UnB).</p>
+<p>Sob a ótica da inferência bayesiana, entre outras, destacam-se as contribuições dos professores <a href="https://scholar.google.com/citations?user=zdJt7UYAAAAJ&amp;hl=en">Dani Gamerman</a>, <a href="https://scholar.google.com/citations?user=JxZ_d2cAAAAJ&amp;hl=es">Marina Silva Paez</a> (UFRJ), <a href="https://scholar.google.com/citations?user=fYTIHUYAAAAJ&amp;hl=en">Alexandra M. Schmidt</a> (McGill University), <a href="https://scholar.google.com.br/citations?user=Ujun714AAAAJ&amp;hl=pt-BR">Marcos Oliveira Prates</a>, <a href="https://scholar.google.com/citations?user=OagFt2cAAAAJ&amp;hl=en">Luiz Duczmal</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, <a href="https://scholar.google.com/citations?user=Ks_R7QUAAAAJ&amp;hl=pt-BR">Thais Paiva Galletti</a>, <a href="https://scholar.google.com/citations?user=rjVMpKoAAAAJ&amp;hl=pt-PT">Renato Assunção</a> (UFMG), <a href="https://scholar.google.com/citations?user=lUecPc4AAAAJ&amp;hl=en">Guilherme Ludwig</a> e <a href="https://scholar.google.com/citations?user=7HjMq1QAAAAJ&amp;hl=en">Nancy Garcia</a> (UNICAMP), <a href="https://scholar.google.com/citations?user=WtKWcrQAAAAJ&amp;hl=en">Diogo Francisco Rossoni</a> (UEM), <a href="https://scholar.google.com/citations?user=lvZi2jAAAAAJ&amp;hl=pt-BR">Renato R. de Lima</a>, <a href="https://scholar.google.com/citations?user=YazlhpkAAAAJ&amp;hl=pt-BR">João D. Scalon</a>, <a href="https://scholar.google.com.br/citations?user=ZfD9YVMAAAAJ&amp;hl=pt-PT&amp;oi=ao">Marcelo S. de Oliveira</a> (UFLA), incluindo os orientandos dos mesmos, bem como os livros e artigos do professor <a href="https://scholar.google.es/citations?user=Teoz1w0AAAAJ&amp;hl=es">Jorge Mateu</a> (Universitat Jaume I) e github do <a href="https://scholar.google.com/citations?user=GGxlMNwAAAAJ&amp;hl=es">Mario Figueira Pereira</a> (UV). Outro livro que merece menção é a obra dos professores <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do;jsessionid=9B72E3F1EB9B42B57E6C5F66E806115D.buscatextual_0">Jorge Kazuo Yamamoto</a> e <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do">Paulo M. Barbosa Landim</a>, intitulada <em>Geoestatística. Conceitos e aplicações</em>.</p>
 <p>A comunidade científica de estatística espacial é vasta; os nomes aqui citados representam apenas uma fração de excelentes pesquisadores, tanto no Brasil quanto no exterior, cujas obras merecem ser exploradas.</p>
 <div class="callout callout-style-default callout-important callout-titled" title="Nota sobre Direitos Autorais e Citação">
 <div class="callout-header d-flex align-content-center">
@@ -345,7 +556,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>O conteúdo do capítulo <a href="point_process.html" class="quarto-xref"><span>5&nbsp; Processos Pontuais</span></a> é baseado na dissertação de mestrado do Alex Monito Nhancololo, desenvolvida sob orientação do Prof.&nbsp;Dr.&nbsp;João Domingos Scalon na Universidade Federal de Lavras (UFLA). Caso utilize informações ou ilustrações deste capítulo, por favor, cite a fonte original: <span class="citation" data-cites="nhancololo2024processos">Nhancololo (<a href="references.html#ref-nhancololo2024processos" role="doc-biblioref">2024</a>)</span>.</p>
+<p>O conteúdo do capítulo <a href="point_process.html" class="quarto-xref"><span>5&nbsp; Processos Pontuais</span></a> é baseado na dissertação de mestrado do Alex Monito Nhancololo, desenvolvida sob orientação do Prof.&nbsp;Dr.&nbsp;João Domingos Scalon na Universidade Federal de Lavras (UFLA). Caso utilize informações ou ilustrações deste capítulo, por favor, cite a fonte original <span class="citation" data-cites="nhancololo2024processos">Nhancololo (<a href="references.html#ref-nhancololo2024processos" role="doc-biblioref">2024</a>)</span>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -384,7 +595,7 @@ Dica
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). Introdução à Estatística Espacial: Teoria e Aplicações com R. Instituto de Matemática, Estatística e Ciência da Computação, Universidade de São Paulo. Disponível em: https://introducao-a-estatistica-espacial.netlify.app/</p>
+<p>Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). Introdução à Estatística Espacial. Teoria e Aplicações com R. Instituto de Matemática, Estatística e Ciência da Computação, Universidade de São Paulo. Disponível em. Https://introducao-a-estatistica-espacial.netlify.app/</p>
 </div>
 </div>
 
@@ -394,6 +605,14 @@ Dica
 Nhancololo, A. M. 2024. <span>“Processos pontuais espaciais univariados aplicados à distribuição de espécies arbóreas em florestas naturais”</span>. Dissertação (Mestrado em Estatística e Experimentação Agropecuária), Lavras: Universidade Federal de Lavras.
 </div>
 </div>
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>O nome do Instituto foi atualizado em 2025 para incorporar explicitamente a Ciência da Computação.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Se tiver interesse em <em>Scan statistics</em> este é o pesquisador<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->
@@ -801,8 +1020,8 @@ Nhancololo, A. M. 2024. <span>“Processos pontuais espaciais univariados aplica
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./intro.html" class="pagination-link" aria-label="Introdução ao R/RStudio">
-        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./intro.html" class="pagination-link" aria-label="no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -810,7 +1029,7 @@ Nhancololo, A. M. 2024. <span>“Processos pontuais espaciais univariados aplica
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+<p>© 2026 Nhancololo, Scalon e Alencar. Livro resultante do Curso de Verão do IME-USP.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

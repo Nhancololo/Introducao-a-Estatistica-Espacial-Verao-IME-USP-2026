@@ -16,7 +16,7 @@ Este material serve como um guia teórico e prático, focado na implementação 
 
 As notas de aulas podem estão hospedadas online e podem ser acessadas gratuitamente pelo link abaixo:
 
-# [https://introducao-estatistica-espacial.netlify.app/](https://introducao-estatistica-espacial.netlify.app/)
+# [https://introducao-a-estatistica-espacial.netlify.app/](https://introducao-a-estatistica-espacial.netlify.app/)
 
 ---
 
@@ -36,7 +36,7 @@ Se este material for útil para sua pesquisa ou trabalho, por favor, utilize as 
 
 ### Citação Geral do Curso
 
-> Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). *Introdução à Estatística Espacial: Teoria e Aplicações com R*. Notas de aula do Curso de Verão IME-USP. DOI: [10.5281/zenodo.19256838](https://zenodo.org/records/19256839). Disponível em: https://introducao-estatistica-espacial.netlify.app/
+> Nhancololo, A. M. ; Scalon, J. D.; Alencar, A. P. (2026). *Introdução à Estatística Espacial: Teoria e Aplicações com R*. Notas de aula do Curso de Verão IME-USP. DOI: [10.5281/zenodo.19256838](https://zenodo.org/records/19256839). Disponível em: https://introducao-a-estatistica-espacial.netlify.app/
 
 ### Para a seção de Processos Pontuais
 > Nhancololo, A. M. (2024). *Processos pontuais espaciais univariados aplicados à distribuição de espécies arbóreas em florestas naturais*. Dissertação (Mestrado em Estatística e Experimentação Agropecuária) - Universidade Federal de Lavras, Lavras.

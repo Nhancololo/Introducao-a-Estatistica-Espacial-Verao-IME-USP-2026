@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>9&nbsp; Recursos Computacionais Complementares – Introdução à Estatística Espacial</title>
+<title>Apêndice A — Recursos Computacionais Complementares – Introdução à Estatística Espacial</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -85,8 +85,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./references.html" rel="next">
-<link href="./STdados_Area.html" rel="prev">
+<link href="./references.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -97,7 +96,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-adfb7aa5927b0a6bc2496039ed2dac31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -126,9 +125,101 @@ div.csl-indent {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<!-- visit counter; the host name keeps the book apart from the website -->
+<script>
+  window.goatcounter = { path: function (p) { return location.host + p } }
+</script>
+<script data-goatcounter="https://alex-monito-nhancololo.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const name = "book";
+  const source = "https://raw.githubusercontent.com/Nhancololo/" +
+    "nhancololo.github.io/stats/visits.json";
+  const pt = document.documentElement.lang.startsWith("pt");
+
+  const send = () =>
+    window.goatcounter.count({ path: "visit-" + name, event: true });
+  const counter = document.querySelector("script[data-goatcounter]");
+  if (window.goatcounter && window.goatcounter.count) send();
+  else if (counter) counter.addEventListener("load", send);
+
+  const add = (parent, tag, text) => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.textContent = text;
+    return el;
+  };
+
+  const box = document.createElement("details");
+  box.className = "visits";
+  const show = (data) => {
+    const site = data[name];
+    if (!site || !site.total) return;
+    const lang = pt ? "pt" : "en";
+    const number = new Intl.NumberFormat(lang);
+    const region = new Intl.DisplayNames([lang], { type: "region" });
+    const known = site.countries.filter((c) => /^[A-Z]{2}$/.test(c.id));
+    const open = box.open;
+    box.replaceChildren();
+    const places = known.length === 1 ? (pt ? "país" : "country")
+      : (pt ? "países" : "countries");
+    add(box, "summary", number.format(site.total) +
+      (pt ? " visitas de " : " visits from ") +
+      number.format(known.length) + " " + places);
+    const list = add(box, "ul", "");
+    known.forEach((c) => add(list, "li",
+      region.of(c.id) + ": " + number.format(c.count)));
+    const when = new Date(data.updated).toLocaleString(lang);
+    add(box, "p", (pt ? "Actualizado em " : "Updated ") + when);
+    const parent = document.querySelector("footer .wrap") ||
+      document.querySelector("main") || document.body;
+    parent.appendChild(box);
+  };
+
+  const load = () =>
+    fetch(source, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && show(data))
+      .catch(() => {});
+  load();
+  setInterval(load, 60000);
+});
+</script>
+<style>
+  .visits { margin: 2rem 0 1rem; font-size: 0.9rem; }
+  .visits ul { columns: 12rem; }
+</style>
 <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -141,7 +232,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Apêndices</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -157,6 +248,9 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introdução à Estatística Espacial</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Introdução-à-Estatística-Espacial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -175,7 +269,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Introdução ao R/Rstudio</span></a>
+ <span class="menu-text">Ferramentas e fundamentos</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -184,20 +278,9 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
@@ -208,47 +291,25 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Geostatística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Os três tipos de dados espaciais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./geostat.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Dados de Área (Lattice)</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Processos Pontuais</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./point_process.html" class="sidebar-item-text sidebar-link">
@@ -259,13 +320,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Espaço-Temporal</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Espaço-tempo</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
@@ -288,17 +349,17 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Recursos Computacionais Complementares</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Inferência Bayesiana aproximada</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  <a href="./inla.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span></a>
   </div>
 </li>
       </ul>
@@ -309,6 +370,23 @@ div.csl-indent {
  <span class="menu-text">Referências Bibliográficas</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -319,20 +397,22 @@ div.csl-indent {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#sdmtmb" id="toc-sdmtmb" class="nav-link active" data-scroll-target="#sdmtmb"><span class="header-section-number">9.1</span> sdmTMB</a></li>
-  <li><a href="#shinyappspatialmodelfeedback" id="toc-shinyappspatialmodelfeedback" class="nav-link" data-scroll-target="#shinyappspatialmodelfeedback"><span class="header-section-number">9.2</span> ShinyAppSpatialModelFeedback</a></li>
-  <li><a href="#spatialepiapp" id="toc-spatialepiapp" class="nav-link" data-scroll-target="#spatialepiapp"><span class="header-section-number">9.3</span> SpatialEpiApp</a></li>
-  <li><a href="#sstcdapp" id="toc-sstcdapp" class="nav-link" data-scroll-target="#sstcdapp"><span class="header-section-number">9.4</span> SSTCDapp</a></li>
-  <li><a href="#repositório-brverse" id="toc-repositório-brverse" class="nav-link" data-scroll-target="#repositório-brverse"><span class="header-section-number">9.5</span> Repositório brverse</a></li>
+  <li><a href="#sdmtmb" id="toc-sdmtmb" class="nav-link active" data-scroll-target="#sdmtmb"><span class="header-section-number">A.1</span> sdmTMB</a></li>
+  <li><a href="#metricgraph" id="toc-metricgraph" class="nav-link" data-scroll-target="#metricgraph"><span class="header-section-number">A.2</span> MetricGraph</a></li>
+  <li><a href="#hgwrr" id="toc-hgwrr" class="nav-link" data-scroll-target="#hgwrr"><span class="header-section-number">A.3</span> hgwrr</a></li>
+  <li><a href="#shinyappspatialmodelfeedback" id="toc-shinyappspatialmodelfeedback" class="nav-link" data-scroll-target="#shinyappspatialmodelfeedback"><span class="header-section-number">A.4</span> ShinyAppSpatialModelFeedback</a></li>
+  <li><a href="#spatialepiapp" id="toc-spatialepiapp" class="nav-link" data-scroll-target="#spatialepiapp"><span class="header-section-number">A.5</span> SpatialEpiApp</a></li>
+  <li><a href="#sstcdapp" id="toc-sstcdapp" class="nav-link" data-scroll-target="#sstcdapp"><span class="header-section-number">A.6</span> SSTCDapp</a></li>
+  <li><a href="#repositório-brverse" id="toc-repositório-brverse" class="nav-link" data-scroll-target="#repositório-brverse"><span class="header-section-number">A.7</span> Repositório brverse</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Recursos Computacionais Complementares</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rcomplementares.html">Apêndices</a></li><li class="breadcrumb-item"><a href="./Rcomplementares.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></h1>
+<h1 class="title"><span id="sec-recursos" class="quarto-section-identifier">Apêndice A — Recursos Computacionais Complementares</span></h1>
 </div>
 
 
@@ -349,19 +429,22 @@ div.csl-indent {
 </header>
 
 
-<p>Para estudantes e pesquisadores que compreendem a teoria da estatística espacial (abordagem frequentista ou Bayesiana), mas que não possuem proficiência na escrita de códigos em R, existem ferramentas facilitadoras.</p>
-<section id="sdmtmb" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="sdmtmb"><span class="header-section-number">9.1</span> sdmTMB</h2>
-<p>Desenvolvido por <span class="citation" data-cites="anderson2025sdmtmb">Anderson et al. (<a href="references.html#ref-anderson2025sdmtmb" role="doc-biblioref">2025</a>)</span>, o <a href="https://sdmtmb.github.io/sdmTMB/">sdmTMB</a> é uma alternativa voltada para o ajuste de modelos geoestatísticos hierárquicos (mistos) lineares generalizados com campos aleatórios espaciais e espaço-temporais. Ele implementa a metodologia SPDE (<em>Stochastic Partial Differential Equation</em>, ver <span class="citation" data-cites="krainski2018advanced">Krainski et al. (<a href="references.html#ref-krainski2018advanced" role="doc-biblioref">2018</a>)</span>) acoplando a velocidade computacional do <em>Template Model Builder</em> (<a href="https://kaskr.github.io/adcomp/Introduction.html">TMB</a>, ver <span class="citation" data-cites="osgood2023statistical">Osgood-Zimmerman e Wakefield (<a href="references.html#ref-osgood2023statistical" role="doc-biblioref">2023</a>)</span>) à flexibilidade das malhas estruturadas pelo <a href="https://inlabru-org.github.io/fmesher/">fmesher</a> ou <a href="https://www.r-inla.org/">R-INLA</a>. O principal diferencial do pacote é oferecer uma interface familiar para usuários de pacotes consolidados como <code>lme4</code> <span class="citation" data-cites="bates2015fitting">(<a href="references.html#ref-bates2015fitting" role="doc-biblioref">Bates et al. 2015</a>)</span>, <a href="https://glmmtmb.github.io/glmmTMB/">glmmTMB</a> (ver <a href="https://fhernanb.github.io/libro_modelos_mixtos/pac-glmmTMB.html">aqui</a> ) e <a href="https://webhomes.maths.ed.ac.uk/~swood34/mgcv/">mgcv</a>,(ver <span class="citation" data-cites="wood2025generalized">Wood (<a href="references.html#ref-wood2025generalized" role="doc-biblioref">2025</a>)</span>).</p>
-<p><strong>Funções principais</strong></p>
+<p>Para quem compreende a teoria da estatística espacial (frequentista ou bayesiana), mas ainda não domina a programação em R, há ferramentas que facilitam o trabalho. Este apêndice apresenta algumas delas.</p>
+<section id="sdmtmb" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sdmtmb"><span class="header-section-number">A.1</span> sdmTMB</h2>
+<p>Apresentado por <span class="citation" data-cites="anderson2025sdmtmb">Anderson et al. (<a href="references.html#ref-anderson2025sdmtmb" role="doc-biblioref">2025</a>)</span>, o <a href="https://sdmtmb.github.io/sdmTMB/">sdmTMB</a> é um pacote voltado para o ajuste de modelos geoestatísticos hierárquicos (mistos) lineares generalizados com campos aleatórios espaciais e espaço-temporais. Ele implementa a metodologia SPDE (<em>Stochastic Partial Differential Equation</em>, ver <span class="citation" data-cites="krainski2018advanced">Krainski et al. (<a href="references.html#ref-krainski2018advanced" role="doc-biblioref">2018</a>)</span>) acoplando a velocidade computacional do <em>Template Model Builder</em> (<a href="https://kaskr.github.io/adcomp/Introduction.html">TMB</a>, ver <span class="citation" data-cites="osgood2023statistical">Osgood-Zimmerman e Wakefield (<a href="references.html#ref-osgood2023statistical" role="doc-biblioref">2023</a>)</span>) à flexibilidade das malhas estruturadas pelo <a href="https://inlabru-org.github.io/fmesher/">fmesher</a> ou <a href="https://www.r-inla.org/">R-INLA</a>. O principal diferencial do pacote é oferecer uma interface familiar para usuários de pacotes consolidados como <code>lme4</code> <span class="citation" data-cites="bates2015fitting">(<a href="references.html#ref-bates2015fitting" role="doc-biblioref">Bates et al. 2015</a>)</span>, <a href="https://glmmtmb.github.io/glmmTMB/">glmmTMB</a> (ver <a href="https://fhernanb.github.io/libro_modelos_mixtos/pac-glmmTMB.html">aqui</a>) e <a href="https://webhomes.maths.ed.ac.uk/~swood34/mgcv/">mgcv</a> (ver <span class="citation" data-cites="wood2025generalized">Wood (<a href="references.html#ref-wood2025generalized" role="doc-biblioref">2025</a>)</span>).</p>
+<section id="funções-principais" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-principais">Funções principais</h4>
 <ul>
-<li><p><strong>Componentes não-estacionários:</strong> Suporte para coeficientes que variam ao longo do tempo (via <em>random walks</em> ou processos AR1) e coeficientes que variam no espaço (SVC).</p></li>
-<li><p><strong>Estrutura delta:</strong> Formulação nativa de modelos de duas partes (<em>hurdle</em>), incluindo a abordagem <em>Poisson-link</em> para o tratamento robusto de bases de dados inflacionadas de zeros.</p></li>
-<li><p><strong>Flexibilidade espacial:</strong> Capacidade de modelar anisotropia geométrica, permitindo que a dependência espacial apresente taxas de decaimento distintas dependendo da direção geográfica.</p></li>
-<li><p><strong>Suavizadores penalizados:</strong> Integração direta com a sintaxe de <em>splines</em> <code>s()</code> e <code>t2()</code> derivada do <code>mgcv</code>.</p></li>
-<li><p><strong>Amostragem Bayesiana:</strong> Transição direta para inferência Bayesiana por meio da integração com os pacotes <a href="https://github.com/kaskr/tmbstan">tmbstan</a> e <a href="https://github.com/stan-dev/rstan/wiki/Rstan-Getting-Started">rstan</a>.</p></li>
+<li><p><strong>Componentes não-estacionários.</strong> Suporte para coeficientes que variam ao longo do tempo (via <em>random walks</em> ou processos AR1) e coeficientes que variam no espaço (SVC).</p></li>
+<li><p><strong>Estrutura delta.</strong> Formulação nativa de modelos de duas partes (<em>hurdle</em>), incluindo a abordagem <em>Poisson-link</em> para o tratamento robusto de bases de dados inflacionadas de zeros.</p></li>
+<li><p><strong>Flexibilidade espacial.</strong> Capacidade de modelar anisotropia geométrica, permitindo que a dependência espacial apresente taxas de decaimento distintas dependendo da direção geográfica.</p></li>
+<li><p><strong>Suavizadores penalizados.</strong> Integração direta com a sintaxe de <em>splines</em> <code>s()</code> e <code>t2()</code> derivada do <code>mgcv</code>.</p></li>
+<li><p><strong>Amostragem Bayesiana.</strong> Transição direta para inferência Bayesiana por meio da integração com os pacotes <a href="https://github.com/kaskr/tmbstan">tmbstan</a> e <a href="https://github.com/stan-dev/rstan/wiki/Rstan-Getting-Started">rstan</a>.</p></li>
 </ul>
-<p><strong>Como utilizar</strong></p>
+</section>
+<section id="como-utilizar" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar">Como utilizar</h4>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -372,92 +455,449 @@ div.csl-indent {
 </div>
 <p>Para mais informações sugiro a leitura do artigo <span class="citation" data-cites="anderson2025sdmtmb">Anderson et al. (<a href="references.html#ref-anderson2025sdmtmb" role="doc-biblioref">2025</a>)</span>.</p>
 </section>
-<section id="shinyappspatialmodelfeedback" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="shinyappspatialmodelfeedback"><span class="header-section-number">9.2</span> ShinyAppSpatialModelFeedback</h2>
-<p>Desenvolvido por Mario Figueira Pereira e colaboradores (Universidade de Valência).</p>
-<p>Trata-se de uma aplicação Shiny (<em>ShinyAppSpatialModelFeedback</em>) projetada especificamente para ajuste de modelos espaciais utilizando pacote INLA (<em>Integrated Nested Laplace Approximation</em>) e a abordagem SPDE (<em>Stochastic Partial Differential Equations</em>). A interface gráfica permite ao usuário realizar desde a simulação de dados espaciais até o ajuste de modelos complexos sem a necessidade de programar manualmente a estrutura do modelo.</p>
-<p><strong>Funções suportadas</strong></p>
-<p>A aplicação suporta quatro estruturas principais de modelagem:</p>
-<ul>
-<li><p>Modelo Independente: Para análise geoestatística;</p></li>
-<li><p>Processos de Cox Log-Gaussianos (LGCP): Para modelagem de padrões de pontos (processos pontuais).</p></li>
-<li><p>Modelo Preferencial: Para casos onde o processo de amostragem e o fenômeno espacial estão correlacionados (amostragem preferencial).</p></li>
-<li><p>Modelo de Mistura: Para dados provenientes de diferentes processos de amostragem.</p></li>
-</ul>
-<p><strong>Como utilizar</strong></p>
-<p>A ferramenta roda diretamente sobre o <code>R/RStudio</code>. Para iniciá-la, basta ter o pacote <code>shiny</code> instalado e executar o seguinte comando no console do R:”</p>
+</section>
+<section id="metricgraph" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="metricgraph"><span class="header-section-number">A.2</span> MetricGraph</h2>
+<p>Eventos e medições sobre ruas, rodovias ou rios vivem numa rede, e nela a distância relevante é a percorrida ao longo das linhas, não a distância em linha reta. O pacote <a href="https://davidbolin.github.io/MetricGraph/">MetricGraph</a>, de David Bolin, Alexandre Simas e Jonas Wallin, trata a rede como um grafo métrico, isto é, um conjunto de vértices ligados por arestas que têm comprimento e sobre as quais há um ponto em cada posição. Sobre esse domínio ele define os campos de Whittle-Matérn como soluções da equação <span class="math inline">\((\kappa^2 - \Delta)^{\alpha/2}(\tau u) = \mathcal{W}\)</span>, em que <span class="math inline">\(\Delta\)</span> é o laplaciano do grafo e <span class="math inline">\(\mathcal{W}\)</span> o ruído branco gaussiano <span class="citation" data-cites="bolin2024gaussian">(<a href="references.html#ref-bolin2024gaussian" role="doc-biblioref">Bolin, Simas, e Wallin 2024</a>)</span>. É a mesma ideia da SPDE do <a href="inla.html" class="quarto-xref"><span>Capítulo 9</span></a>, agora sem malha obrigatória quando <span class="math inline">\(\alpha\)</span> é inteiro, pois o campo nos vértices e nos locais observados já tem precisão esparsa.</p>
+<section id="funções-principais-1" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-principais-1">Funções principais</h4>
+<div id="tbl-mg-funcoes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mg-funcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;A.1: Funções de uso mais frequente no MetricGraph.
+</figcaption>
+<div aria-describedby="tbl-mg-funcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Função</th>
+<th style="text-align: left;">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>metric_graph$new()</code></td>
+<td style="text-align: left;">constrói a rede a partir de linhas ou de objetos <code>sf</code> e <code>sp</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>add_observations()</code></td>
+<td style="text-align: left;">associa os dados a arestas e posições</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sample_spde()</code></td>
+<td style="text-align: left;">simula um campo de Whittle-Matérn na rede</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>graph_lme()</code></td>
+<td style="text-align: left;">ajusta modelos lineares de efeitos mistos por verossimilhança</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>graph_spde()</code></td>
+<td style="text-align: left;">declara o campo para uso com o R-INLA e o <em>inlabru</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>lgcp_graph()</code></td>
+<td style="text-align: left;">ajusta processos de Cox log-gaussianos sobre a rede</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="como-utilizar-1" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-1">Como utilizar</h4>
+<p>O exemplo monta uma pequena rede de ruas, simula um campo com parâmetros conhecidos, observa-o com erro em 250 pontos e ajusta o modelo.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(shiny)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runGitHub</span>(<span class="at">repo =</span> <span class="st">"ShinyAppSpatialModelFeedback"</span>, <span class="at">username =</span> <span class="st">"MarioFigueiraP"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(MetricGraph, ggplot2, knitr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ruas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">lapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(y) <span class="fu">cbind</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, y)),      <span class="co"># ruas horizontais</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>          <span class="fu">lapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(x) <span class="fu">cbind</span>(x, <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>)),      <span class="co"># ruas verticais</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>          <span class="fu">list</span>(<span class="fu">rbind</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>))))               <span class="co"># avenida diagonal</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>grafo <span class="ot">&lt;-</span> metric_graph<span class="sc">$</span><span class="fu">new</span>(<span class="at">edges =</span> ruas,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">tolerance =</span> <span class="fu">list</span>(<span class="at">vertex_vertex =</span> <span class="fl">1e-3</span>, <span class="at">vertex_edge =</span> <span class="fl">1e-3</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">edge_edge =</span> <span class="fl">1e-3</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">250</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>locais <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">sample</span>(grafo<span class="sc">$</span>nE, n, <span class="cn">TRUE</span>), <span class="fu">runif</span>(n))   <span class="co"># aresta e posição</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">sample_spde</span>(<span class="at">kappa =</span> <span class="fl">1.5</span>, <span class="at">tau =</span> <span class="fl">0.5</span>, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">graph =</span> grafo,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                 <span class="at">PtE =</span> locais)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y =</span> <span class="dv">2</span> <span class="sc">+</span> u <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="fl">0.2</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                    <span class="at">aresta =</span> locais[, <span class="dv">1</span>], <span class="at">pos =</span> locais[, <span class="dv">2</span>])</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>grafo<span class="sc">$</span><span class="fu">add_observations</span>(<span class="at">data =</span> dados, <span class="at">edge_number =</span> <span class="st">"aresta"</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                       <span class="at">distance_on_edge =</span> <span class="st">"pos"</span>, <span class="at">normalized =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ajuste_mg <span class="ot">&lt;-</span> <span class="fu">graph_lme</span>(y <span class="sc">~</span> <span class="dv">1</span>, <span class="at">graph =</span> grafo,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">model =</span> <span class="fu">list</span>(<span class="at">type =</span> <span class="st">"WhittleMatern"</span>, <span class="at">alpha =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>est <span class="ot">&lt;-</span> <span class="fu">summary</span>(ajuste_mg)<span class="sc">$</span>coefficients</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">rbind</span>(est<span class="sc">$</span>fixed_effects, est<span class="sc">$</span>random_effects,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>             est<span class="sc">$</span>random_effects_matern, est<span class="sc">$</span>meas_error)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(tab) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"intercepto"</span>, <span class="st">"$</span><span class="sc">\\</span><span class="st">tau$"</span>, <span class="st">"$</span><span class="sc">\\</span><span class="st">kappa$"</span>, <span class="st">"$</span><span class="sc">\\</span><span class="st">sigma$"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"alcance"</span>, <span class="st">"$</span><span class="sc">\\</span><span class="st">sigma_</span><span class="sc">\\</span><span class="st">varepsilon$"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tab, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>, <span class="at">escape =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Estimativa"</span>, <span class="st">"Erro padrão"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-mg-estimativas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mg-estimativas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;A.2: Estimativas do modelo de Whittle-Matérn na rede.
+</figcaption>
+<div aria-describedby="tbl-mg-estimativas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Estimativa</th>
+<th style="text-align: right;">Erro padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">intercepto</td>
+<td style="text-align: right;">2.111</td>
+<td style="text-align: right;">0.276</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.036</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: right;">1.155</td>
+<td style="text-align: right;">0.307</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: right;">1.339</td>
+<td style="text-align: right;">0.151</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alcance</td>
+<td style="text-align: right;">1.731</td>
+<td style="text-align: right;">0.439</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma_\varepsilon\)</span></td>
+<td style="text-align: right;">0.166</td>
+<td style="text-align: right;">0.035</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Os valores usados na simulação foram intercepto 2, <span class="math inline">\(\tau = 0{,}5\)</span>, <span class="math inline">\(\kappa = 1{,}5\)</span> e <span class="math inline">\(\sigma_\varepsilon = 0{,}2\)</span>. Para mapear a predição, cria-se uma malha apenas para o desenho.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>grafo<span class="sc">$</span><span class="fu">build_mesh</span>(<span class="at">h =</span> <span class="fl">0.05</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>nos <span class="ot">&lt;-</span> grafo<span class="sc">$</span>mesh<span class="sc">$</span>VtE                                  <span class="co"># aresta e posição</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>previsto <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste_mg, <span class="at">normalized =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">aresta =</span> nos[, <span class="dv">1</span>], <span class="at">pos =</span> nos[, <span class="dv">2</span>]),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">edge_number =</span> <span class="st">"aresta"</span>, <span class="at">distance_on_edge =</span> <span class="st">"pos"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>malha_mg <span class="ot">&lt;-</span> grafo<span class="sc">$</span><span class="fu">process_data</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">aresta =</span> nos[, <span class="dv">1</span>], <span class="at">pos =</span> nos[, <span class="dv">2</span>],</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">media =</span> previsto<span class="sc">$</span>mean),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">edge_number =</span> <span class="st">"aresta"</span>, <span class="at">distance_on_edge =</span> <span class="st">"pos"</span>, <span class="at">normalized =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> grafo<span class="sc">$</span><span class="fu">get_data</span>()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>grafo<span class="sc">$</span><span class="fu">plot_function</span>(<span class="at">data =</span> <span class="st">"media"</span>, <span class="at">newdata =</span> malha_mg, <span class="at">vertex_size =</span> <span class="dv">0</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                    <span class="at">line_width =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(.coord_x, .coord_y), <span class="at">data =</span> obs, <span class="at">size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">colour =</span> <span class="st">"média"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-mg-predicao" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mg-predicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Rcomplementares_files/figure-html/fig-mg-predicao-1.png" class="img-fluid figure-img" width="1800">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mg-predicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;A.1: Média predita ao longo da rede e locais observados.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A documentação do pacote traz também exemplos com dados de ruas do OpenStreetMap, redes fluviais, modelos espaço-temporais e processos pontuais.</p>
+</section>
+</section>
+<section id="hgwrr" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="hgwrr"><span class="header-section-number">A.3</span> hgwrr</h2>
+<p>Observações agrupadas, como apartamentos dentro de condomínios, combinam dois tipos de heterogeneidade, a que varia entre os grupos conforme a sua localização e a que distingue as unidades dentro de cada grupo. O pacote <a href="https://hpdell.github.io/hgwrr/">hgwrr</a>, de Yigong Hu, Richard Harris e Richard Timmerman, ajusta o modelo de regressão hierárquica e geograficamente ponderada <span class="citation" data-cites="hu2022uncovering">(<a href="references.html#ref-hu2022uncovering" role="doc-biblioref">Hu et al. 2022</a>)</span>, que para a unidade <span class="math inline">\(i\)</span> do grupo <span class="math inline">\(g\)</span> se escreve</p>
+<p><span class="math display">\[
+y_{gi} = \mathbf{u}_{gi}^\top \boldsymbol{\gamma}(\mathbf{s}_g) +
+\mathbf{x}_{gi}^\top \boldsymbol{\beta} +
+\mathbf{z}_{gi}^\top \boldsymbol{\mu}_g + \varepsilon_{gi},
+\qquad \boldsymbol{\mu}_g \sim \mathcal{N}(\mathbf{0}, \mathbf{D}),
+\quad \varepsilon_{gi} \sim \mathcal{N}(0, \sigma^2).
+\]</span></p>
+<p>Os coeficientes <span class="math inline">\(\boldsymbol{\gamma}(\mathbf{s}_g)\)</span> variam no espaço e são estimados por ponderação geográfica (<a href="lattice_data.html#sec-GWR" class="quarto-xref"><span>Seção 4.14.1</span></a>), <span class="math inline">\(\boldsymbol{\beta}\)</span> é comum a todos e <span class="math inline">\(\boldsymbol{\mu}_g\)</span> é um efeito aleatório do grupo. A estimação alterna a parte geograficamente ponderada e a máxima verossimilhança da parte aleatória.</p>
+<section id="funções-principais-2" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-principais-2">Funções principais</h4>
+<div id="tbl-hgwr-funcoes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hgwr-funcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;A.3: Funções de uso mais frequente no hgwrr.
+</figcaption>
+<div aria-describedby="tbl-hgwr-funcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Função</th>
+<th style="text-align: left;">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>hgwr()</code></td>
+<td style="text-align: left;">ajusta o modelo, com largura de banda fixa ou escolhida por validação cruzada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>spatial_hetero_test()</code></td>
+<td style="text-align: left;">testa por permutação se uma variável é espacialmente heterogênea</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>summary()</code> e <code>coef()</code></td>
+<td style="text-align: left;">resumem o ajuste e extraem os coeficientes por grupo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="como-utilizar-2" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-2">Como utilizar</h4>
+<p>Na fórmula, os termos dentro de <code>L()</code> têm coeficientes que variam no espaço, os termos entre parênteses definem os efeitos aleatórios e os demais são fixos. O exemplo usa os preços de apartamentos em Wuhan que acompanham o pacote. A largura de banda é o número de grupos vizinhos considerados.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(hgwrr, sf, ggplot2, knitr)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(wuhan.hp)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>m_hgwr <span class="ot">&lt;-</span> <span class="fu">hgwr</span>(Price <span class="sc">~</span> <span class="fu">L</span>(d.Water <span class="sc">+</span> d.Commercial) <span class="sc">+</span> BuildingArea <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                 (Floor.High <span class="sc">|</span> group), <span class="at">data =</span> wuhan.hp, <span class="at">bw =</span> <span class="dv">299</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>faixa <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(m_hgwr<span class="sc">$</span>gamma, <span class="dv">2</span>, quantile, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>)))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="cn">NA</span>, m_hgwr<span class="sc">$</span>beta[, <span class="dv">1</span>], <span class="cn">NA</span>), faixa)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(tab) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Intercepto (fixo)"</span>, <span class="st">"Área construída (fixo)"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"Intercepto (local)"</span>, <span class="st">"Distância à água (local)"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"Distância ao comércio (local)"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">knitr.kable.NA =</span> <span class="st">""</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tab, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Mínimo"</span>, <span class="st">"Estimativa ou mediana"</span>, <span class="st">"Máximo"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-hgwr-estimativas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hgwr-estimativas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;A.4: Efeitos fixos e resumo dos coeficientes que variam no espaço.
+</figcaption>
+<div aria-describedby="tbl-hgwr-estimativas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Mínimo</th>
+<th style="text-align: right;">Estimativa ou mediana</th>
+<th style="text-align: right;">Máximo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Intercepto (fixo)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9.995</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Área construída (fixo)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-0.021</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Intercepto (local)</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">0.218</td>
+<td style="text-align: right;">0.267</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distância à água (local)</td>
+<td style="text-align: right;">-4.887</td>
+<td style="text-align: right;">-3.415</td>
+<td style="text-align: right;">-2.670</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Distância ao comércio (local)</td>
+<td style="text-align: right;">-6.277</td>
+<td style="text-align: right;">-4.914</td>
+<td style="text-align: right;">-3.444</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>locais <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(wuhan.hp)[<span class="sc">!</span><span class="fu">duplicated</span>(wuhan.hp<span class="sc">$</span>group), ]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>mapa_coef <span class="ot">&lt;-</span> <span class="cf">function</span>(j, titulo) {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> locais[, <span class="dv">1</span>], <span class="at">y =</span> locais[, <span class="dv">2</span>], <span class="at">b =</span> m_hgwr<span class="sc">$</span>gamma[, j])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(x, y, <span class="at">colour =</span> b)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_viridis_c</span>(<span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> titulo) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">10</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>patchwork<span class="sc">::</span><span class="fu">wrap_plots</span>(<span class="fu">mapa_coef</span>(<span class="dv">2</span>, <span class="st">"distância à água"</span>),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">mapa_coef</span>(<span class="dv">3</span>, <span class="st">"distância ao comércio"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-hgwr-coef" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hgwr-coef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Rcomplementares_files/figure-html/fig-hgwr-coef-1.png" class="img-fluid figure-img" width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hgwr-coef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;A.2: Coeficientes locais da distância à água e ao comércio.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Para mais detalhes, ver a <a href="https://hpdell.github.io/hgwrr/articles/introduction.html">documentação do pacote</a>.</p>
+</section>
+</section>
+<section id="shinyappspatialmodelfeedback" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="shinyappspatialmodelfeedback"><span class="header-section-number">A.4</span> ShinyAppSpatialModelFeedback</h2>
+<p>Desenvolvido por Mario Figueira Pereira e colaboradores (Universidade de Valência).</p>
+<p>Trata-se de uma aplicação Shiny (<em>ShinyAppSpatialModelFeedback</em>) projetada especificamente para ajuste de modelos espaciais utilizando o pacote INLA (<em>Integrated Nested Laplace Approximation</em>) e a abordagem SPDE (<em>Stochastic Partial Differential Equations</em>). A interface gráfica permite ao usuário realizar desde a simulação de dados espaciais até o ajuste de modelos complexos sem a necessidade de programar manualmente a estrutura do modelo.</p>
+<section id="funções-suportadas" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-suportadas">Funções suportadas</h4>
+<p>A aplicação suporta quatro estruturas principais de modelagem:</p>
+<ul>
+<li><p><strong>Modelo Independente.</strong> Para análise geoestatística;</p></li>
+<li><p><strong>Processos de Cox Log-Gaussianos (LGCP).</strong> Para modelagem de padrões de pontos (processos pontuais).</p></li>
+<li><p><strong>Modelo Preferencial.</strong> Para casos onde o processo de amostragem e o fenômeno espacial estão correlacionados (amostragem preferencial).</p></li>
+<li><p><strong>Modelo de Mistura.</strong> Para dados provenientes de diferentes processos de amostragem.</p></li>
+</ul>
+</section>
+<section id="como-utilizar-3" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-3">Como utilizar</h4>
+<p>A ferramenta roda diretamente sobre o <code>R/RStudio</code>. Para iniciá-la, basta ter o pacote <code>shiny</code> instalado e executar o seguinte comando no console do R.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(shiny)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runGitHub</span>(<span class="at">repo =</span> <span class="st">"ShinyAppSpatialModelFeedback"</span>, <span class="at">username =</span> <span class="st">"MarioFigueiraP"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para mais detalhes consulte o Github do Mário clicando <a href="https://github.com/MarioFigueiraP/ShinyAppSpatialModelFeedback">aqui</a> bem como o artigo <span class="citation" data-cites="figueira2024shiny">Figueira, Conesa, e López-Quı́lez (<a href="references.html#ref-figueira2024shiny" role="doc-biblioref">2024</a>)</span> .</p>
 </section>
-<section id="spatialepiapp" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="spatialepiapp"><span class="header-section-number">9.3</span> SpatialEpiApp</h2>
+</section>
+<section id="spatialepiapp" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="spatialepiapp"><span class="header-section-number">A.5</span> SpatialEpiApp</h2>
 <p>Desenvolvido pela professora Paula Moraga (KAUST), o <em>SpatialEpiApp</em> é uma aplicação web baseada em Shiny focada na análise de dados epidemiológicos usando abordagens espaciais e espaço-temporais.</p>
-<p>A aplicação integra visualização interativa de dados com dois dos métodos: inferência Bayesiana via INLA e estatística de varredura (<a href="https://en.wikipedia.org/wiki/Scan_statistic">scan statistics</a>).</p>
-<p><strong>Funções suportadas</strong></p>
+<p>A aplicação integra a visualização interativa de dados a dois métodos. Inferência Bayesiana via INLA e estatística de varredura (<a href="https://en.wikipedia.org/wiki/Scan_statistic">scan statistics</a>).</p>
+<section id="funções-suportadas-1" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-suportadas-1">Funções suportadas</h4>
 <ul>
-<li><p>Estimativa de risco de doenças: Ajuste de modelos Bayesianos utilizando o pacote <code>R-INLA</code> para obter estimativas de risco relativo e suas incertezas (suavização de mapas);</p></li>
-<li><p>Detecção de clusters: Identificação de conglomerados espaciais e espaço-temporais utilizando a metodologia de estatística de varredura implementada no software <code>SaTScan</code>;</p></li>
-<li><p>Visualização interativa: Criação de mapas interativos (com zoom e pan) e gráficos de séries temporais para exploração dos dados;</p></li>
-<li><p>Geração de relatórios: Produção automática de relatórios reprodutíveis contendo os resultados das análises realizadas.</p></li>
+<li><p><strong>Estimativa de risco de doenças.</strong> Ajuste de modelos Bayesianos utilizando o pacote <code>R-INLA</code> para obter estimativas de risco relativo e suas incertezas (suavização de mapas);</p></li>
+<li><p><strong>Detecção de clusters.</strong> Identificação de conglomerados espaciais e espaço-temporais utilizando a metodologia de estatística de varredura implementada no software <code>SaTScan</code>;</p></li>
+<li><p><strong>Visualização interativa.</strong> Criação de mapas interativos (com zoom e pan) e gráficos de séries temporais para exploração dos dados;</p></li>
+<li><p><strong>Geração de relatórios.</strong> Produção automática de relatórios reprodutíveis contendo os resultados das análises realizadas.</p></li>
 </ul>
-<p><strong>Como utilizar</strong></p>
+</section>
+<section id="como-utilizar-4" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-4">Como utilizar</h4>
 <p>Para utilizar o <code>SpatialEpiApp</code>, é necessário instalar o pacote a partir do GitHub. Note que, para a funcionalidade de detecção de clusters, é necessário ter o software <em>SaTScan</em> instalado externamente no computador.</p>
-<p>Para iniciar a aplicação, execute o seguinte comando no console do R/Rstudio:</p>
+<p>Para iniciar a aplicação, execute o seguinte comando no console do R/Rstudio.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(remotes)) <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"Paula-Moraga/SpatialEpiApp"</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(SpatialEpiApp)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">run_app</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(remotes)) <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"Paula-Moraga/SpatialEpiApp"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(SpatialEpiApp)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">run_app</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para mais detalhes, consulte o repositório oficial clicando <a href="https://www.paulamoraga.com/software.html">aqui</a> bem como o artigo original <span class="citation" data-cites="moraga2017spatialepiapp">Moraga (<a href="references.html#ref-moraga2017spatialepiapp" role="doc-biblioref">2017</a>)</span> .</p>
 </section>
-<section id="sstcdapp" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="sstcdapp"><span class="header-section-number">9.4</span> SSTCDapp</h2>
+</section>
+<section id="sstcdapp" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sstcdapp"><span class="header-section-number">A.6</span> SSTCDapp</h2>
 <p>Desenvolvido pelo grupo de estatística espacial da Universidade Pública de Navarra (<a href="https://spatialstatisticsupna.github.io/">UPNA</a>), o <code>SSTCDapp</code> é uma aplicação Shiny focada na análise de dados de contagem (por exemplo, número de casos de doenças ou crimes) em contextos espaciais e espaço-temporais.</p>
 <p>A ferramenta permite o ajuste de modelos hierárquicos Bayesianos espaciais e oferece uma interface amigável para quem deseja analisar riscos relativos e padrões temporais sem escrever código extensivo em R/Rstudio.</p>
-<p><strong>Funções principais</strong></p>
+<section id="funções-principais-3" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="funções-principais-3">Funções principais</h4>
 <ul>
-<li><p>Modelagem espaço-temporal: Foco específico em dados de contagem;</p></li>
-<li><p>Estimativa de risco: Suavização de taxas e mapas de risco;</p></li>
-<li><p>Interface Web: Acessível diretamente pelo navegador sem necessidade de instalação local complexa.</p></li>
+<li><p><strong>Modelagem espaço-temporal.</strong> Foco específico em dados de contagem;</p></li>
+<li><p><strong>Estimativa de risco.</strong> Suavização de taxas e mapas de risco;</p></li>
+<li><p><strong>Interface Web.</strong> Acessível diretamente pelo navegador sem necessidade de instalação local complexa.</p></li>
 </ul>
-<p><strong>Como utilizar</strong></p>
-<p>A ferramenta é gratuita, mas requer um registro simples para obtenção de senha de acesso. Qualquer problema eles disponibilizaram o email <a href="mailto:app.estadistica@unavarra.es">app.estadistica@unavarra.es</a>.</p>
-<p><strong>Nota:</strong> Não encontrei um artigo referente ao uso deste app. Caso tenha conhecimento de alguma publicação relacionada, por favor, informe-me pelo email <a href="mailto:amnhancololo@gmail.com">amnhancololo@gmail.com</a>, porém os slides <span class="citation" data-cites="Adin2019ShinyDiseaseMapping">Adin, Goicoa, e Ugarte (<a href="references.html#ref-Adin2019ShinyDiseaseMapping" role="doc-biblioref">2019</a>)</span> dão uma visão geral.</p>
 </section>
-<section id="repositório-brverse" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="repositório-brverse"><span class="header-section-number">9.5</span> Repositório brverse</h2>
+<section id="como-utilizar-5" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-5">Como utilizar</h4>
+<p>A ferramenta é gratuita, mas requer um registro simples para obtenção de senha de acesso. Em caso de problemas, os autores disponibilizam o e-mail <a href="mailto:app.estadistica@unavarra.es">app.estadistica@unavarra.es</a>.</p>
+<p>Nota. Não encontrei um artigo referente ao uso deste app. Caso tenha conhecimento de alguma publicação relacionada, por favor, informe-me pelo email <a href="mailto:amnhancololo@gmail.com">amnhancololo@gmail.com</a>, mas os slides de <span class="citation" data-cites="Adin2019ShinyDiseaseMapping">Adin, Goicoa, e Ugarte (<a href="references.html#ref-Adin2019ShinyDiseaseMapping" role="doc-biblioref">2019</a>)</span> dão uma visão geral.</p>
+</section>
+</section>
+<section id="repositório-brverse" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="repositório-brverse"><span class="header-section-number">A.7</span> Repositório brverse</h2>
 <p>De Rafael H. M. Pereira e colaboradores, o <em>brverse</em> é um repositório que contém vários pacotes <code>R</code> que permitem o acesso a dados Brasileiros.</p>
-<p><strong>Áreas de dados abrangidas</strong></p>
+<section id="áreas-de-dados-abrangidas" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="áreas-de-dados-abrangidas">Áreas de dados abrangidas</h4>
 <p>O repositório organiza dezenas de pacotes divididos por temas, incluindo:</p>
 <ul>
-<li><p>Geociências e dados espaciais: Acesso direto a malhas cartográficas oficiais do IBGE (<code>geobr</code>), geocodificação e padronização de endereços (<code>enderecobr</code>, <code>geocodebr</code>);</p></li>
-<li><p>Economia e Finanças: Extração de séries temporais macroeconômicas do Ipeadata (<code>ipeadatar</code>), Banco Central (<code>rbcb</code>) e dados do Tesouro Direto;</p></li>
-<li><p>População e Sociedade: Ferramentas para download e processamento rápido de microdados dos Censos Demográficos (<code>censobr</code>) e pesquisas como a PNAD (<code>PNADcIBGE</code>);</p></li>
-<li><p>Saúde e meio ambiente: Acesso facilitado a dados do DataSUS (<code>microdatasus</code>), dados climáticos (<code>brclimr</code>) e biodiversidade (<code>flora</code>).</p></li>
+<li><p><strong>Geociências e dados espaciais.</strong> Acesso direto a malhas cartográficas oficiais do IBGE (<code>geobr</code>), geocodificação e padronização de endereços (<code>enderecobr</code>, <code>geocodebr</code>);</p></li>
+<li><p><strong>Economia e Finanças.</strong> Extração de séries temporais macroeconômicas do Ipeadata (<code>ipeadatar</code>), Banco Central (<code>rbcb</code>) e dados do Tesouro Direto;</p></li>
+<li><p><strong>População e Sociedade.</strong> Ferramentas para download e processamento rápido de microdados dos Censos Demográficos (<code>censobr</code>) e pesquisas como a PNAD (<code>PNADcIBGE</code>);</p></li>
+<li><p><strong>Saúde e meio ambiente.</strong> Acesso facilitado a dados do DataSUS (<code>microdatasus</code>), dados climáticos (<code>brclimr</code>) e biodiversidade (<code>flora</code>).</p></li>
 </ul>
-<p><strong>Como utilizar</strong></p>
-<p>Abaixo, um exemplo de como carregar alguns pacotes:</p>
+</section>
+<section id="como-utilizar-6" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="como-utilizar-6">Como utilizar</h4>
+<p>Abaixo, um exemplo de como carregar alguns pacotes.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Código</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(geobr, ipeadatar, censobr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(pacman)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(geobr, ipeadatar, censobr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Para acessar a lista completa de pacotes e suas respectivas documentações, consulte o repositório oficial no GitHub clicando <a href="https://github.com/ipeaGIT/brverse">aqui</a>.</p>
@@ -481,13 +921,19 @@ Dica
 Adin, Aritz, Tomás Goicoa, e Lola Ugarte. 2019. <span>“Shiny web application for disease mapping: Making easy the fit of spatio-temporal models”</span>. Em <em>Proceedings of the UseR! 2019 Conference</em>. Toulouse, France: Public University of Navarre.
 </div>
 <div id="ref-anderson2025sdmtmb" class="csl-entry" role="listitem">
-Anderson, Sean C, Eric J Ward, Philina A English, Lewis AK Barnett, e James T Thorson. 2025. <span>“sdmTMB: an R package for fast, flexible, and user-friendly generalized linear mixed effects models with spatial and spatiotemporal random fields”</span>. <em>Journal of Statistical Software</em> 115: 1–46.
+Anderson, Sean C, Eric J Ward, Philina A English, Lewis AK Barnett, e James T Thorson. 2025. <span>“sdmTMB: an R package for fast, flexible, and user-friendly generalized linear mixed effects models with spatial and spatiotemporal random fields”</span>. <em>Journal of Statistical Software</em> 115 (2): 1–46. <a href="https://doi.org/10.18637/jss.v115.i02">https://doi.org/10.18637/jss.v115.i02</a>.
 </div>
 <div id="ref-bates2015fitting" class="csl-entry" role="listitem">
 Bates, Douglas, Martin Mächler, Ben Bolker, e Steve Walker. 2015. <span>“Fitting linear mixed-effects models using lme4”</span>. <em>Journal of statistical software</em> 67: 1–48.
 </div>
+<div id="ref-bolin2024gaussian" class="csl-entry" role="listitem">
+Bolin, David, Alexandre B. Simas, e Jonas Wallin. 2024. <span>“Gaussian <span>Whittle–Mat<span>é</span>rn</span> fields on metric graphs”</span>. <em>Bernoulli</em> 30 (2): 1611–39. <a href="https://doi.org/10.3150/23-BEJ1647">https://doi.org/10.3150/23-BEJ1647</a>.
+</div>
 <div id="ref-figueira2024shiny" class="csl-entry" role="listitem">
 Figueira, Mario, David Conesa, e Antonio López-Quı́lez. 2024. <span>“A shiny R app for spatial analysis of species distribution models”</span>. <em>Ecological Informatics</em> 80: 102542.
+</div>
+<div id="ref-hu2022uncovering" class="csl-entry" role="listitem">
+Hu, Yigong, Binbin Lu, Yong Ge, e Guanpeng Dong. 2022. <span>“Uncovering spatial heterogeneity in real estate prices via combined hierarchical linear model and geographically weighted regression”</span>. <em>Environment and Planning B: Urban Analytics and City Science</em> 49 (6): 1715–40. <a href="https://doi.org/10.1177/23998083211063885">https://doi.org/10.1177/23998083211063885</a>.
 </div>
 <div id="ref-krainski2018advanced" class="csl-entry" role="listitem">
 Krainski, Elias, Virgilio Gómez-Rubio, Haakon Bakka, Amanda Lenzi, Daniela Castro-Camilo, Daniel Simpson, Finn Lindgren, e Håvard Rue. 2018. <em>Advanced spatial modeling with stochastic partial differential equations using R and INLA</em>. Chapman; Hall/CRC.
@@ -502,6 +948,7 @@ Osgood-Zimmerman, Aaron, e Jon Wakefield. 2023. <span>“A statistical review of
 Wood, Simon N. 2025. <span>“Generalized additive models”</span>. <em>Annual Review of Statistics and Its Application</em> 12 (1): 497–526.
 </div>
 </div>
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -907,21 +1354,18 @@ Wood, Simon N. 2025. <span>“Generalized additive models”</span>. <em>Annual 
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./STdados_Area.html" class="pagination-link" aria-label="Dados de Área Espaço-Temporais">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span>
+      <a href="./references.html" class="pagination-link" aria-label="Referências Bibliográficas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Referências Bibliográficas</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./references.html" class="pagination-link" aria-label="Referências Bibliográficas">
-        <span class="nav-page-text">Referências Bibliográficas</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
   </div>
 </nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+<p>© 2026 Nhancololo, Scalon e Alencar. Livro resultante do Curso de Verão do IME-USP.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

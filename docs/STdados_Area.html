@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -50,7 +85,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Rcomplementares.html" rel="next">
+<link href="./inla.html" rel="next">
 <link href="./PointSptemporal.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -62,7 +97,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6d088c4ce919446e15da3b20ce9bdb36.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-adfb7aa5927b0a6bc2496039ed2dac31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -91,6 +126,69 @@ div.csl-indent {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<!-- visit counter; the host name keeps the book apart from the website -->
+<script>
+  window.goatcounter = { path: function (p) { return location.host + p } }
+</script>
+<script data-goatcounter="https://alex-monito-nhancololo.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const name = "book";
+  const source = "https://raw.githubusercontent.com/Nhancololo/" +
+    "nhancololo.github.io/stats/visits.json";
+  const pt = document.documentElement.lang.startsWith("pt");
+
+  const send = () =>
+    window.goatcounter.count({ path: "visit-" + name, event: true });
+  const counter = document.querySelector("script[data-goatcounter]");
+  if (window.goatcounter && window.goatcounter.count) send();
+  else if (counter) counter.addEventListener("load", send);
+
+  const add = (parent, tag, text) => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.textContent = text;
+    return el;
+  };
+
+  const box = document.createElement("details");
+  box.className = "visits";
+  const show = (data) => {
+    const site = data[name];
+    if (!site || !site.total) return;
+    const lang = pt ? "pt" : "en";
+    const number = new Intl.NumberFormat(lang);
+    const region = new Intl.DisplayNames([lang], { type: "region" });
+    const known = site.countries.filter((c) => /^[A-Z]{2}$/.test(c.id));
+    const open = box.open;
+    box.replaceChildren();
+    const places = known.length === 1 ? (pt ? "país" : "country")
+      : (pt ? "países" : "countries");
+    add(box, "summary", number.format(site.total) +
+      (pt ? " visitas de " : " visits from ") +
+      number.format(known.length) + " " + places);
+    const list = add(box, "ul", "");
+    known.forEach((c) => add(list, "li",
+      region.of(c.id) + ": " + number.format(c.count)));
+    const when = new Date(data.updated).toLocaleString(lang);
+    add(box, "p", (pt ? "Actualizado em " : "Updated ") + when);
+    const parent = document.querySelector("footer .wrap") ||
+      document.querySelector("main") || document.body;
+    parent.appendChild(box);
+  };
+
+  const load = () =>
+    fetch(source, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && show(data))
+      .catch(() => {});
+  load();
+  setInterval(load, 60000);
+});
+</script>
+<style>
+  .visits { margin: 2rem 0 1rem; font-size: 0.9rem; }
+  .visits ul { columns: 12rem; }
+</style>
 <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 
@@ -135,7 +233,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./STdados_Area.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-tempo</a></li><li class="breadcrumb-item"><a href="./STdados_Area.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -151,6 +249,9 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introdução à Estatística Espacial</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Introdução-à-Estatística-Espacial.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -169,7 +270,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Introdução ao R/Rstudio</span></a>
+ <span class="menu-text">Ferramentas e fundamentos</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -178,20 +279,9 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução ao R/RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">no PDF as tabelas interativas viram tabelas LaTeX com as primeiras linhas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Fundamentos da Estatística Espacial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./fundEstspatial.html" class="sidebar-item-text sidebar-link">
@@ -202,47 +292,25 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Geostatística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Os três tipos de dados espaciais</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./geostat.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Geoestatística</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Dados de Área (Lattice)</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lattice_data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dados de Área</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Processos Pontuais</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./point_process.html" class="sidebar-item-text sidebar-link">
@@ -253,13 +321,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Espaço-Temporal</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Espaço-tempo</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./gstemporal.html" class="sidebar-item-text sidebar-link">
@@ -282,17 +350,17 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Recursos Computacionais Complementares</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Inferência Bayesiana aproximada</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  <a href="./inla.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span></a>
   </div>
 </li>
       </ul>
@@ -303,6 +371,23 @@ window.Quarto = {
  <span class="menu-text">Referências Bibliográficas</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Rcomplementares.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -313,44 +398,47 @@ window.Quarto = {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#desafio-da-dimensionalidade" id="toc-desafio-da-dimensionalidade" class="nav-link active" data-scroll-target="#desafio-da-dimensionalidade"><span class="header-section-number">8.0.1</span> Desafio da Dimensionalidade</a></li>
-  <li><a href="#análise-exploratória-de-dados-espaço-temporais-estda" id="toc-análise-exploratória-de-dados-espaço-temporais-estda" class="nav-link" data-scroll-target="#análise-exploratória-de-dados-espaço-temporais-estda"><span class="header-section-number">8.1</span> Análise Exploratória de Dados Espaço-Temporais (ESTDA)</a>
+  <li><a href="#o-desafio-da-dimensão" id="toc-o-desafio-da-dimensão" class="nav-link active" data-scroll-target="#o-desafio-da-dimensão"><span class="header-section-number">8.1</span> O desafio da dimensão</a></li>
+  <li><a href="#estacionariedade-e-separabilidade" id="toc-estacionariedade-e-separabilidade" class="nav-link" data-scroll-target="#estacionariedade-e-separabilidade"><span class="header-section-number">8.2</span> Estacionariedade e separabilidade</a></li>
+  <li><a href="#análise-exploratória" id="toc-análise-exploratória" class="nav-link" data-scroll-target="#análise-exploratória"><span class="header-section-number">8.3</span> Análise exploratória</a>
   <ul class="collapse">
-  <li><a href="#mapas-animados-e-small-multiples" id="toc-mapas-animados-e-small-multiples" class="nav-link" data-scroll-target="#mapas-animados-e-small-multiples"><span class="header-section-number">8.1.1</span> Mapas Animados e Small Multiples</a></li>
-  <li><a href="#autocorrelação-espaço-temporal" id="toc-autocorrelação-espaço-temporal" class="nav-link" data-scroll-target="#autocorrelação-espaço-temporal"><span class="header-section-number">8.1.2</span> Autocorrelação Espaço-Temporal</a></li>
-  <li><a href="#dinâmica-de-lisa-transições" id="toc-dinâmica-de-lisa-transições" class="nav-link" data-scroll-target="#dinâmica-de-lisa-transições"><span class="header-section-number">8.1.3</span> Dinâmica de LISA (Transições)</a></li>
-  <li><a href="#matrizes-de-pesos-espaço-temporais" id="toc-matrizes-de-pesos-espaço-temporais" class="nav-link" data-scroll-target="#matrizes-de-pesos-espaço-temporais"><span class="header-section-number">8.1.4</span> Matrizes de Pesos Espaço-Temporais</a></li>
-  <li><a href="#vizinhança-temporal" id="toc-vizinhança-temporal" class="nav-link" data-scroll-target="#vizinhança-temporal"><span class="header-section-number">8.1.5</span> Vizinhança Temporal</a></li>
+  <li><a href="#sequência-de-mapas" id="toc-sequência-de-mapas" class="nav-link" data-scroll-target="#sequência-de-mapas"><span class="header-section-number">8.3.1</span> Sequência de mapas</a></li>
+  <li><a href="#diagrama-de-hovmöller" id="toc-diagrama-de-hovmöller" class="nav-link" data-scroll-target="#diagrama-de-hovmöller"><span class="header-section-number">8.3.2</span> Diagrama de Hovmöller</a></li>
+  <li><a href="#trajetória-do-i-de-moran" id="toc-trajetória-do-i-de-moran" class="nav-link" data-scroll-target="#trajetória-do-i-de-moran"><span class="header-section-number">8.3.3</span> Trajetória do I de Moran</a></li>
+  <li><a href="#diagrama-de-moran-espaço-temporal" id="toc-diagrama-de-moran-espaço-temporal" class="nav-link" data-scroll-target="#diagrama-de-moran-espaço-temporal"><span class="header-section-number">8.3.4</span> Diagrama de Moran espaço-temporal</a></li>
+  <li><a href="#dinâmica-dos-indicadores-locais-lisa" id="toc-dinâmica-dos-indicadores-locais-lisa" class="nav-link" data-scroll-target="#dinâmica-dos-indicadores-locais-lisa"><span class="header-section-number">8.3.5</span> Dinâmica dos indicadores locais (LISA)</a></li>
   </ul></li>
-  <li><a href="#modelagem-de-dados-de-área-espaço-temporais" id="toc-modelagem-de-dados-de-área-espaço-temporais" class="nav-link" data-scroll-target="#modelagem-de-dados-de-área-espaço-temporais"><span class="header-section-number">8.2</span> Modelagem de dados de área espaço-temporais</a>
+  <li><a href="#matrizes-de-pesos-espaço-temporais" id="toc-matrizes-de-pesos-espaço-temporais" class="nav-link" data-scroll-target="#matrizes-de-pesos-espaço-temporais"><span class="header-section-number">8.4</span> Matrizes de pesos espaço-temporais</a></li>
+  <li><a href="#modelos-hierárquicos-para-mapeamento-de-doenças" id="toc-modelos-hierárquicos-para-mapeamento-de-doenças" class="nav-link" data-scroll-target="#modelos-hierárquicos-para-mapeamento-de-doenças"><span class="header-section-number">8.5</span> Modelos hierárquicos para mapeamento de doenças</a>
   <ul class="collapse">
-  <li><a href="#tendências-paramétricas" id="toc-tendências-paramétricas" class="nav-link" data-scroll-target="#tendências-paramétricas"><span class="header-section-number">8.2.1</span> Tendências Paramétricas</a></li>
-  <li><a href="#tendências-não-paramétricas" id="toc-tendências-não-paramétricas" class="nav-link" data-scroll-target="#tendências-não-paramétricas"><span class="header-section-number">8.2.2</span> Tendências Não-Paramétricas</a></li>
-  <li><a href="#interações-espaço-tempo-delta_it" id="toc-interações-espaço-tempo-delta_it" class="nav-link" data-scroll-target="#interações-espaço-tempo-delta_it"><span class="header-section-number">8.2.3</span> Interações Espaço-Tempo (<span class="math inline">\(\delta_{it}\)</span>)</a></li>
-  <li><a href="#desafio-da-identificabilidade-e-restrições" id="toc-desafio-da-identificabilidade-e-restrições" class="nav-link" data-scroll-target="#desafio-da-identificabilidade-e-restrições"><span class="header-section-number">8.2.4</span> Desafio da Identificabilidade e Restrições</a></li>
+  <li><a href="#tendência-paramétrica" id="toc-tendência-paramétrica" class="nav-link" data-scroll-target="#tendência-paramétrica"><span class="header-section-number">8.5.1</span> Tendência paramétrica</a></li>
+  <li><a href="#tendência-não-paramétrica" id="toc-tendência-não-paramétrica" class="nav-link" data-scroll-target="#tendência-não-paramétrica"><span class="header-section-number">8.5.2</span> Tendência não paramétrica</a></li>
+  <li><a href="#tipos-de-interação" id="toc-tipos-de-interação" class="nav-link" data-scroll-target="#tipos-de-interação"><span class="header-section-number">8.5.3</span> Tipos de interação</a></li>
+  <li><a href="#identificabilidade" id="toc-identificabilidade" class="nav-link" data-scroll-target="#identificabilidade"><span class="header-section-number">8.5.4</span> Identificabilidade</a></li>
+  <li><a href="#um-exemplo-executável-com-mgcv" id="toc-um-exemplo-executável-com-mgcv" class="nav-link" data-scroll-target="#um-exemplo-executável-com-mgcv"><span class="header-section-number">8.5.5</span> Um exemplo executável com <em>mgcv</em></a></li>
+  <li><a href="#a-alternativa-bayesiana" id="toc-a-alternativa-bayesiana" class="nav-link" data-scroll-target="#a-alternativa-bayesiana"><span class="header-section-number">8.5.6</span> A alternativa Bayesiana</a></li>
   </ul></li>
-  <li><a href="#implementação-no-r" id="toc-implementação-no-r" class="nav-link" data-scroll-target="#implementação-no-r"><span class="header-section-number">8.3</span> Implementação no R</a></li>
-  <li><a href="#modelos-econométricos-espaço-temporais" id="toc-modelos-econométricos-espaço-temporais" class="nav-link" data-scroll-target="#modelos-econométricos-espaço-temporais"><span class="header-section-number">8.4</span> Modelos Econométricos Espaço-Temporais</a>
+  <li><a href="#sec-sdmtmb-area-st" id="toc-sec-sdmtmb-area-st" class="nav-link" data-scroll-target="#sec-sdmtmb-area-st"><span class="header-section-number">8.6</span> Mapeamento de risco com sdmTMB</a></li>
+  <li><a href="#modelos-econométricos-de-painel-espacial" id="toc-modelos-econométricos-de-painel-espacial" class="nav-link" data-scroll-target="#modelos-econométricos-de-painel-espacial"><span class="header-section-number">8.7</span> Modelos econométricos de painel espacial</a>
   <ul class="collapse">
-  <li><a href="#efeitos-fixos-vs.-aleatórios" id="toc-efeitos-fixos-vs.-aleatórios" class="nav-link" data-scroll-target="#efeitos-fixos-vs.-aleatórios"><span class="header-section-number">8.4.1</span> Efeitos Fixos vs.&nbsp;Aleatórios</a></li>
-  <li><a href="#modelos-estáticos-de-painel-espacial" id="toc-modelos-estáticos-de-painel-espacial" class="nav-link" data-scroll-target="#modelos-estáticos-de-painel-espacial"><span class="header-section-number">8.4.2</span> Modelos Estáticos de Painel Espacial</a></li>
-  <li><a href="#modelos-dinâmicos-de-painel-espacial" id="toc-modelos-dinâmicos-de-painel-espacial" class="nav-link" data-scroll-target="#modelos-dinâmicos-de-painel-espacial"><span class="header-section-number">8.4.3</span> Modelos Dinâmicos de Painel Espacial</a></li>
+  <li><a href="#efeitos-fixos-e-aleatórios" id="toc-efeitos-fixos-e-aleatórios" class="nav-link" data-scroll-target="#efeitos-fixos-e-aleatórios"><span class="header-section-number">8.7.1</span> Efeitos fixos e aleatórios</a></li>
+  <li><a href="#modelos-estáticos" id="toc-modelos-estáticos" class="nav-link" data-scroll-target="#modelos-estáticos"><span class="header-section-number">8.7.2</span> Modelos estáticos</a></li>
+  <li><a href="#ajuste-no-r" id="toc-ajuste-no-r" class="nav-link" data-scroll-target="#ajuste-no-r"><span class="header-section-number">8.7.3</span> Ajuste no R</a></li>
+  <li><a href="#efeitos-diretos-e-indiretos" id="toc-efeitos-diretos-e-indiretos" class="nav-link" data-scroll-target="#efeitos-diretos-e-indiretos"><span class="header-section-number">8.7.4</span> Efeitos diretos e indiretos</a></li>
   </ul></li>
-  <li><a href="#implementação-no-r-1" id="toc-implementação-no-r-1" class="nav-link" data-scroll-target="#implementação-no-r-1"><span class="header-section-number">8.5</span> Implementação no R</a></li>
-  <li><a href="#modelagem-local-não-estacionária-no-espaço-tempo" id="toc-modelagem-local-não-estacionária-no-espaço-tempo" class="nav-link" data-scroll-target="#modelagem-local-não-estacionária-no-espaço-tempo"><span class="header-section-number">8.6</span> Modelagem Local Não-Estacionária no Espaço-Tempo</a>
+  <li><a href="#sec-painel-dinamico" id="toc-sec-painel-dinamico" class="nav-link" data-scroll-target="#sec-painel-dinamico"><span class="header-section-number">8.8</span> Modelos dinâmicos de painel espacial</a></li>
+  <li><a href="#modelagem-local-no-espaço-tempo" id="toc-modelagem-local-no-espaço-tempo" class="nav-link" data-scroll-target="#modelagem-local-no-espaço-tempo"><span class="header-section-number">8.9</span> Modelagem local no espaço-tempo</a>
   <ul class="collapse">
-  <li><a href="#regressão-geograficamente-e-temporalmente-ponderada-gtwr" id="toc-regressão-geograficamente-e-temporalmente-ponderada-gtwr" class="nav-link" data-scroll-target="#regressão-geograficamente-e-temporalmente-ponderada-gtwr"><span class="header-section-number">8.6.1</span> Regressão Geograficamente e Temporalmente Ponderada (GTWR)</a></li>
-  <li><a href="#matriz-de-pesos-espaço-temporal" id="toc-matriz-de-pesos-espaço-temporal" class="nav-link" data-scroll-target="#matriz-de-pesos-espaço-temporal"><span class="header-section-number">8.6.2</span> Matriz de Pesos Espaço-Temporal</a></li>
-  <li><a href="#mgtwr-multiescalaridade-espaço-temporal" id="toc-mgtwr-multiescalaridade-espaço-temporal" class="nav-link" data-scroll-target="#mgtwr-multiescalaridade-espaço-temporal"><span class="header-section-number">8.6.3</span> MGTWR: Multiescalaridade Espaço-Temporal</a></li>
+  <li><a href="#regressão-geográfica-e-temporalmente-ponderada-gtwr" id="toc-regressão-geográfica-e-temporalmente-ponderada-gtwr" class="nav-link" data-scroll-target="#regressão-geográfica-e-temporalmente-ponderada-gtwr"><span class="header-section-number">8.9.1</span> Regressão geográfica e temporalmente ponderada (GTWR)</a></li>
+  <li><a href="#gtwr-multiescala-mgtwr" id="toc-gtwr-multiescala-mgtwr" class="nav-link" data-scroll-target="#gtwr-multiescala-mgtwr"><span class="header-section-number">8.9.2</span> GTWR multiescala (MGTWR)</a></li>
   </ul></li>
-  <li><a href="#aplicações-no-r" id="toc-aplicações-no-r" class="nav-link" data-scroll-target="#aplicações-no-r"><span class="header-section-number">8.7</span> Aplicações no R</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-Temporal</a></li><li class="breadcrumb-item"><a href="./STdados_Area.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./gstemporal.html">Espaço-tempo</a></li><li class="breadcrumb-item"><a href="./STdados_Area.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-dados_area_st" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dados de Área Espaço-Temporais</span></span></h1>
 </div>
@@ -369,329 +457,988 @@ window.Quarto = {
 </header>
 
 
-<p>No contexto puramente espacial (ver <a href="lattice_data.html" class="quarto-xref"><span>Capítulo 4</span></a>), definimos o processo estocástico como um conjunto de variáveis aleatórias indexadas por um conjunto discreto de unidades geográficas <span class="math inline">\(D = \{1, \dots, n\}\)</span>. Quando introduzimos a dimensão temporal, o domínio de estudo torna-se o produto cartesiano entre o espaço discreto e o tempo discreto <span class="math inline">\(T = \{1, \dots, T_{max}\}\)</span>. Assim, enquanto a análise espacial estática nos permite identificar onde algo ocorre, a análise espaço-temporal permite-nos entender quando, com que velocidade e para onde o fenômeno evolui.</p>
-<p>Formalmente, denotamos a variável de interesse por <span class="math inline">\(y_{it}\)</span>, onde:</p>
-<ul>
-<li><p><span class="math inline">\(i \in \{1, \dots, n\}\)</span> representa a unidade espacial (ex: município, setor censitário);</p></li>
-<li><p><span class="math inline">\(t \in \{1, \dots, T\}\)</span> representa a unidade temporal (ex: ano, mês, semana).</p></li>
-</ul>
-<p>Diferente da geoestatística espaço-temporal (ver <a href="gstemporal.html" class="quarto-xref"><span>Capítulo 6</span></a>), onde o domínio é contínuo (<span class="math inline">\(\mathbf{s} \in \mathbb{R}^2, t \in \mathbb{R}\)</span>), em dados de área a localização e o tempo são fixos e agregados. O conjunto de dados resultante é frequentemente visualizado como um Cubo de Dados Espaço-Temporais (<em>Space-Time Data Cube</em>), onde as dimensões são: Unidades Espaciais <span class="math inline">\(\times\)</span> Unidades Temporais <span class="math inline">\(\times\)</span> Atributos.</p>
-<p>Em epidemiologia e ciências sociais, a estrutura mais comum para a variável resposta <span class="math inline">\(y_{it}\)</span> é uma contagem (número de casos, crimes, eventos) observada numa população em risco <span class="math inline">\(n_{it}\)</span> (ou <span class="math inline">\(E_{it}\)</span> para esperados). A modelagem foca-se, portanto, no risco relativo ou taxa subjacente <span class="math inline">\(\theta_{it}\)</span> ou <span class="math inline">\(r_{it}\)</span> <span class="citation" data-cites="blangiardo2015spatial ugarte2014fitting">(<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">Blangiardo e Cameletti 2015</a>; <a href="references.html#ref-ugarte2014fitting" role="doc-biblioref">Ugarte et al. 2014</a>)</span>:</p>
-<p><span class="math display">\[y_{it} \sim \text{Distribuição}(E_{it} \cdot r_{it})\]</span></p>
-<p>O objetivo da inferência estatística é estimar a matriz de riscos <span class="math inline">\(\mathbf{R} = [r_{it}]\)</span> de dimensão <span class="math inline">\(n \times T\)</span>, recuperando o padrão latente (sinal) do ruído estocástico inerente a contagens pequenas.</p>
-<section id="desafio-da-dimensionalidade" class="level3" data-number="8.0.1">
-<h3 data-number="8.0.1" class="anchored" data-anchor-id="desafio-da-dimensionalidade"><span class="header-section-number">8.0.1</span> Desafio da Dimensionalidade</h3>
-<p>A principal barreira na análise de dados espaço-temporais é o crescimento explosivo da dimensionalidade, frequentemente referido como o problema do “Big N” <span class="citation" data-cites="sigrist2015stochastic">(<a href="references.html#ref-sigrist2015stochastic" role="doc-biblioref">Sigrist, Künsch, e Stahel 2015</a>)</span>.</p>
-<p>Considere um vetor <span class="math inline">\(\mathbf{y}\)</span> que empilha todas as observações. Este vetor tem comprimento <span class="math inline">\(N_{total} = n \times T\)</span>. A estrutura de dependência completa entre todas as observações é descrita por uma matriz de covariância <span class="math inline">\(\mathbf{\Sigma}_{ST}\)</span> de dimensão <span class="math inline">\((nT) \times (nT)\)</span>.</p>
-<p>Para ilustrar, considere um estudo da Dengue nos 5.570 municípios do Brasil ao longo de 120 meses (10 anos):</p>
-<ul>
-<li><p><span class="math inline">\(n = 5.570\)</span></p></li>
-<li><p><span class="math inline">\(T = 120\)</span></p></li>
-<li><p><span class="math inline">\(N_{total} = 668.400\)</span> observações.</p></li>
-</ul>
-<p>A matriz de covariância resultante teria <span class="math inline">\(668.400 \times 668.400\)</span> elementos, totalizando aproximadamente 446 bilhões de entradas. Operações matriciais padrão necessárias para a estimação (como a inversão da matriz de covariância ou a decomposição de Cholesky da matriz de precisão) possuem complexidade computacional cúbica <span class="math inline">\(\mathcal{O}((nT)^3)\)</span> para matrizes densas.</p>
-<p>Isso torna inviável a modelagem de uma estrutura de covariância não estruturada (livre). A solução, conforme discutido por <span class="citation" data-cites="sigrist2015stochastic">Sigrist, Künsch, e Stahel (<a href="references.html#ref-sigrist2015stochastic" role="doc-biblioref">2015</a>)</span> e <span class="citation" data-cites="rue2009approximate">Rue, Martino, e Chopin (<a href="references.html#ref-rue2009approximate" role="doc-biblioref">2009</a>)</span>, reside na imposição de esparsidade (através de Campos Aleatórios de Markov - GMRF) e estruturas simplificadas (como separabilidade ou dinâmica autorregressiva), que reduzem o número de parâmetros a serem estimados e permitem algoritmos eficientes.</p>
-<p>Para tornar a modelagem tratável, baseamo-nos em pressupostos sobre como o espaço e o tempo se relacionam.</p>
-<p><strong>Estacionariedade</strong></p>
-<p>A estacionariedade em dados de área é um conceito mais restrito do que na geoestatística, dado que a topologia é irregular.</p>
-<ul>
-<li>Estacionariedade Temporal: Um processo é temporalmente estacionário se as suas propriedades estatísticas (média e covariância) não mudam com o deslocamento no tempo.</li>
-</ul>
-<p><span class="math display">\[E[y_{it}] = \mu_i \quad \text{(constante no tempo, pode variar no espaço)}\]</span></p>
-<p><span class="math display">\[\text{Cov}(y_{it}, y_{i,t+k}) = C(k) \quad \text{(depende apenas do lag } k\text{)}\]</span></p>
-<p>Na prática, a maioria dos dados de área (doenças, economia) não é estacionária na média, apresentando tendências de crescimento ou decrescimento. Modelos como os de <span class="citation" data-cites="bernardinelli1995bayesian">Bernardinelli et al. (<a href="references.html#ref-bernardinelli1995bayesian" role="doc-biblioref">1995</a>)</span> são desenhados explicitamente para capturar essa não-estacionariedade através de tendências lineares paramétricas.</p>
-<ul>
-<li>Estacionariedade Espacial: Implica que a relação de dependência entre vizinhos é constante em todo o mapa. Em modelos CAR (Conditional Autoregressive), isso é controlado pelo parâmetro de precisão espacial. Assumir estacionariedade espacial significa assumir que o grau de suavização necessário no sul do mapa é o mesmo necessário no norte. Modelos adaptativos (não abordados neste capítulo introdutório) relaxam essa hipótese.</li>
-</ul>
-<p><strong>Separabilidade vs.&nbsp;Não-Separabilidade</strong></p>
-<p>A distinção teórica mais importante na modelagem espaço-temporal é a separabilidade da estrutura de covariância.</p>
-<p>Uma estrutura de covariância é dita separável se puder ser decomposta no produto de uma covariância puramente espacial e uma covariância puramente temporal <span class="citation" data-cites="knorr2000bayesian">(<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">Knorr-Held 2000</a>)</span>:</p>
-<p><span class="math display">\[\text{Cov}((i, t), (j, u)) = C_S(i, j) \cdot C_T(t, u)\]</span></p>
-<p>Em termos de matrizes de precisão (o inverso da covariância, <span class="math inline">\(\mathbf{Q} = \mathbf{\Sigma}^{-1}\)</span>), que são o foco da inferência Bayesiana via INLA, a separabilidade implica que a precisão do processo espaço-temporal é o Produto de Kronecker (<span class="math inline">\(\otimes\)</span>) das precisões marginais:</p>
-<p><span class="math display">\[\mathbf{Q}_{ST} = \mathbf{Q}_{T} \otimes \mathbf{Q}_{S}\]</span></p>
-<ul>
-<li><p>Modelos Separáveis (Efeitos Principais): Assumem que a evolução temporal é a mesma para todas as áreas (ou flutua aleatoriamente em torno de uma média global) e que o padrão espacial é constante ao longo do tempo. Não há interação. O risco é apenas a soma do risco do lugar com o risco do momento: <span class="math inline">\(\log(r_{it}) = \text{Espaço}_i + \text{Tempo}_t\)</span>.</p></li>
-<li><p>Modelos Não-Separáveis (Interação): Reconhecem que a dinâmica temporal pode depender da localização. Por exemplo, uma epidemia pode começar na capital e difundir-se para o interior. O padrão espacial muda a cada instante <span class="math inline">\(t\)</span>. Isso exige termos de interação <span class="math inline">\(\delta_{it}\)</span> que capturam a dependência complexa onde o espaço afeta a evolução temporal e vice-versa.</p></li>
-</ul>
-<p>A modelagem adequada dessas interações, conforme descrito por <span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span>, é o cerne da análise espaço-temporal moderna de dados de área.</p>
+<p>No <a href="lattice_data.html" class="quarto-xref"><span>Capítulo 4</span></a>, o processo foi definido como um conjunto de variáveis aleatórias indexadas por unidades geográficas <span class="math inline">\(D^L = \{A_1, \dots, A_n\}\)</span>. Ao acrescentar o tempo, <span class="math inline">\(t \in \{1, \dots, T\}\)</span> (anos, meses, semanas), passamos a perguntar não apenas <em>onde</em> o fenômeno ocorre, mas quando, com que velocidade e para onde evolui.</p>
+<p>Denotamos por <span class="math inline">\(y_{it}\)</span> a realização da variável <span class="math inline">\(Y_{it}\)</span> na unidade <span class="math inline">\(A_i\)</span> (município, estado, setor censitário) no período <span class="math inline">\(t\)</span>. Diferentemente da geoestatística espaço-temporal (<a href="gstemporal.html" class="quarto-xref"><span>Capítulo 6</span></a>), o domínio é discreto e os dados são agregados por área e período.</p>
+<p>Em epidemiologia e nas ciências sociais, <span class="math inline">\(y_{it}\)</span> é frequentemente uma contagem (casos, óbitos, crimes), acompanhada de uma população em risco ou de um número esperado <span class="math inline">\(E_{it}\)</span>. O modelo mais comum é <span class="citation" data-cites="blangiardo2015spatial ugarte2014fitting">(<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">Blangiardo e Cameletti 2015</a>; <a href="references.html#ref-ugarte2014fitting" role="doc-biblioref">Ugarte et al. 2014</a>)</span></p>
+<p><span class="math display">\[y_{it} \mid r_{it} \sim \text{Poisson}(E_{it}\, r_{it}),\]</span></p>
+<p>e o objetivo é estimar a matriz de riscos relativos <span class="math inline">\([r_{it}]_{n \times T}\)</span>, separando o padrão latente do ruído das contagens pequenas.</p>
+<section id="o-desafio-da-dimensão" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="o-desafio-da-dimensão"><span class="header-section-number">8.1</span> O desafio da dimensão</h2>
+<p>Empilhando as observações em um vetor de comprimento <span class="math inline">\(N = nT\)</span>, a matriz de covariância completa tem dimensão <span class="math inline">\(nT \times nT\)</span>. Para a dengue nos 5570 municípios brasileiros em 120 meses, <span class="math inline">\(N = 668\,400\)</span>, e a matriz teria cerca de 447 bilhões de entradas (mais de 3 TB de memória). Fatorá-la, com custo <span class="math inline">\(\mathcal{O}(N^3)\)</span>, é inviável. A saída é impor estrutura. Campos de Markov gaussianos, com matrizes de precisão esparsas, separabilidade ou dinâmica autorregressiva <span class="citation" data-cites="rue2009approximate sigrist2015stochastic">(<a href="references.html#ref-rue2009approximate" role="doc-biblioref">Rue, Martino, e Chopin 2009</a>; <a href="references.html#ref-sigrist2015stochastic" role="doc-biblioref">Sigrist, Künsch, e Stahel 2015</a>)</span>.</p>
 </section>
-<section id="análise-exploratória-de-dados-espaço-temporais-estda" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="análise-exploratória-de-dados-espaço-temporais-estda"><span class="header-section-number">8.1</span> Análise Exploratória de Dados Espaço-Temporais (ESTDA)</h2>
-<p>A Análise Exploratória de Dados Espaço-Temporais (ESTDA) estende os conceitos da ESDA tradicional para incorporar a dinâmica temporal. O objetivo não é apenas identificar padrões espaciais, mas compreender como esses padrões persistem, mudam ou se deslocam ao longo do tempo.</p>
-<p>A visualização é o primeiro passo para compreender a estrutura dos dados. A complexidade de representar três dimensões (espaço 2D + tempo) numa superfície 2D exige estratégias específicas.</p>
-<section id="mapas-animados-e-small-multiples" class="level3" data-number="8.1.1">
-<h3 data-number="8.1.1" class="anchored" data-anchor-id="mapas-animados-e-small-multiples"><span class="header-section-number">8.1.1</span> Mapas Animados e Small Multiples</h3>
-<p>A abordagem mais direta é visualizar a sequência temporal de mapas espaciais.</p>
-<ul>
-<li><p>Small Multiples (Facetas): Apresentam uma grelha de mapas lado a lado, onde cada mapa corresponde a um instante de tempo <span class="math inline">\(t\)</span>. Permite a comparação visual simultânea e a deteção de tendências globais e mudanças nos padrões locais.</p></li>
-<li><p>Mapas Animados: Mostram a evolução do fenómeno de forma hierarquica. São particularmente úteis para identificar a direção de propagação (difusão) de um fenómeno, como uma onda epidémica que se desloca de uma região para outra.</p></li>
-<li><p>Diagrama de Hovmöller também é uma técnica poderosa para visualizar a evolução espaço-temporal colapsando uma das dimensões espaciais. Num eixo representa-se o tempo e no outro uma dimensão espacial (ex: latitude, longitude ou uma transecção específica). A cor representa o valor da variável <span class="math inline">\(y\)</span>.</p></li>
-</ul>
-<p>Esta visualização permite identificar rapidamente padrões de:</p>
-<ul>
-<li><p>Estacionariedade: Se as faixas de cor são horizontais, o padrão espacial mantém-se constante no tempo.</p></li>
-<li><p>Propagação: Se as faixas são diagonais, indica que o fenómeno se está a deslocar no espaço ao longo do tempo (onda viajante).</p></li>
-</ul>
+<section id="estacionariedade-e-separabilidade" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="estacionariedade-e-separabilidade"><span class="header-section-number">8.2</span> Estacionariedade e separabilidade</h2>
+<p>Um processo de área é temporalmente estacionário se a média não depende de <span class="math inline">\(t\)</span>, <span class="math inline">\(\mathbb{E}[y_{it}] = \mu_i\)</span>, e a covariância na mesma área depende só da defasagem, <span class="math inline">\(\operatorname{Cov}(y_{it}, y_{i,t+k}) = C_i(k)\)</span>. Dados de doenças ou econômicos raramente satisfazem isso, por terem tendências; modelos como o de <span class="citation" data-cites="bernardinelli1995bayesian">Bernardinelli et al. (<a href="references.html#ref-bernardinelli1995bayesian" role="doc-biblioref">1995</a>)</span> representam essa não estacionariedade explicitamente.</p>
+<p>No espaço, a irregularidade da malha torna o conceito menos natural que na geoestatística. Em um modelo CAR, por exemplo, áreas com números diferentes de vizinhos têm variâncias diferentes. O que se supõe constante são os parâmetros, como a precisão e o grau de suavização, iguais em todo o mapa.</p>
+<p>A covariância é separável se <span class="citation" data-cites="knorr2000bayesian">(<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">Knorr-Held 2000</a>)</span></p>
+<p><span class="math display">\[\operatorname{Cov}\{(i, t), (j, u)\} = C_S(i, j)\, C_T(t, u),\]</span></p>
+<p>o que, em termos de precisões e com o vetor empilhado período a período, equivale a <span class="math inline">\(\mathbf{Q}_{ST} = \mathbf{Q}_T \otimes \mathbf{Q}_S\)</span>. A separabilidade é uma propriedade da covariância e não deve ser confundida com um modelo aditivo de efeitos principais, <span class="math inline">\(\log r_{it} = \alpha + \text{espaço}_i + \text{tempo}_t\)</span>, no qual o padrão espacial é o mesmo em todos os períodos. Quando há interação espaço-tempo (uma epidemia que começa na capital e se difunde para o interior, por exemplo), são necessários termos <span class="math inline">\(\delta_{it}\)</span>.</p>
 </section>
-<section id="autocorrelação-espaço-temporal" class="level3" data-number="8.1.2">
-<h3 data-number="8.1.2" class="anchored" data-anchor-id="autocorrelação-espaço-temporal"><span class="header-section-number">8.1.2</span> Autocorrelação Espaço-Temporal</h3>
-<p>Para quantificar a dependência, estendemos os indicadores globais e locais para o domínio temporal.</p>
-<p><strong>Trajetória do I de Moran Global</strong></p>
-<p>Calcula-se o Índice de Moran <span class="math inline">\(I_t\)</span> separadamente para cada instante de tempo <span class="math inline">\(t\)</span>, utilizando a mesma matriz de vizinhança espacial <span class="math inline">\(\mathbf{W}_S\)</span>. O gráfico da série temporal <span class="math inline">\(I_t\)</span> vs.&nbsp;<span class="math inline">\(t\)</span> revela a dinâmica da estrutura espacial:</p>
-<ul>
-<li><p>Se <span class="math inline">\(I_t\)</span> é constante e elevado, a estrutura de aglomeração espacial é persistente e estável.</p></li>
-<li><p>Se <span class="math inline">\(I_t\)</span> cresce com o tempo, o processo está a tornar-se cada vez mais clusterizado (concentração espacial).</p></li>
-<li><p>Se <span class="math inline">\(I_t\)</span> oscila ou decresce, a estrutura espacial está a fragmentar-se ou é volátil.</p></li>
-</ul>
-<p><strong>Scatterplot de Moran Espaço-Temporal</strong></p>
-<p>O diagrama de dispersão de Moran tradicional plota <span class="math inline">\(y_i\)</span> vs.&nbsp;o desfasamento espacial contemporâneo <span class="math inline">\(\sum_j w_{ij} y_j\)</span>. Na versão espaço-temporal, estamos interessados na dependência cruzada entre o espaço e o tempo.</p>
-<p>Plotamos o valor da variável no tempo atual, <span class="math inline">\(y_{i,t}\)</span>, contra o desfasamento espacial no tempo anterior, <span class="math inline">\(\sum_j w_{ij} y_{j,t-1}\)</span>.</p>
-<p><span class="math display">\[y_{i,t} \quad \text{vs.} \quad [\mathbf{W}_S \mathbf{y}_{t-1}]_i\]</span></p>
-<p>A inclinação da reta de regressão neste gráfico indica a força da dependência espaço-temporal: até que ponto o valor dos meus vizinhos no passado ajuda a explicar o meu valor no presente? Uma correlação forte sugere um processo de difusão espacial.</p>
+<section id="análise-exploratória" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="análise-exploratória"><span class="header-section-number">8.3</span> Análise exploratória</h2>
+<p>A análise exploratória procura saber como os padrões espaciais persistem, mudam ou se deslocam. Usaremos o painel <code>Produc</code>, do pacote <em>plm</em>, com dados anuais de 48 estados dos Estados Unidos de 1970 a 1986, incluindo a taxa de desemprego (<code>unemp</code>), o produto estadual (<code>gsp</code>), o capital público (<code>pcap</code>), o capital privado (<code>pc</code>) e o emprego (<code>emp</code>). A matriz de vizinhança por contiguidade, padronizada por linhas, é a <code>usaww</code>, do pacote <em>splm</em> <span class="citation" data-cites="millo2012splm">(<a href="references.html#ref-millo2012splm" role="doc-biblioref">Millo e Piras 2012</a>)</span>. A malha vem do pacote <em>spData</em>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(sf, spData, spdep, spatialreg, plm, splm, dplyr, tidyr,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               ggplot2, patchwork)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(Produc, <span class="at">package =</span> <span class="st">"plm"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(usaww, <span class="at">package =</span> <span class="st">"splm"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>lw <span class="ot">&lt;-</span> <span class="fu">mat2listw</span>(usaww, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># malha na mesma ordem das linhas da matriz de vizinhança</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="fu">filter</span>(us_states, NAME <span class="sc">!=</span> <span class="st">"District of Columbia"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>mapa<span class="sc">$</span>state <span class="ot">&lt;-</span> <span class="fu">toupper</span>(<span class="fu">gsub</span>(<span class="st">" "</span>, <span class="st">"_"</span>, mapa<span class="sc">$</span>NAME))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>mapa<span class="sc">$</span>state[mapa<span class="sc">$</span>state <span class="sc">==</span> <span class="st">"TENNESSEE"</span>] <span class="ot">&lt;-</span> <span class="st">"TENNESSE"</span>  <span class="co"># grafia de Produc</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> mapa[<span class="fu">match</span>(<span class="fu">levels</span>(Produc<span class="sc">$</span>state), mapa<span class="sc">$</span>state), ]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># matriz estados x anos</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">xtabs</span>(unemp <span class="sc">~</span> state <span class="sc">+</span> year, Produc)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>anos <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">colnames</span>(Y))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(Y)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 48 17</code></pre>
+</div>
+</div>
+<section id="sequência-de-mapas" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="sequência-de-mapas"><span class="header-section-number">8.3.1</span> Sequência de mapas</h3>
+<p>A forma mais direta de ver a evolução é uma sequência de mapas com escala de cores comum (<em>small multiples</em>).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1970</span>, <span class="dv">1973</span>, <span class="dv">1975</span>, <span class="dv">1979</span>, <span class="dv">1982</span>, <span class="dv">1986</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>painel <span class="ot">&lt;-</span> mapa <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">filter</span>(Produc, year <span class="sc">%in%</span> sel), <span class="at">by =</span> <span class="st">"state"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">relationship =</span> <span class="st">"one-to-many"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(painel) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> unemp), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"magma"</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">"Desemprego (%)"</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> year) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">5070</span>, <span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-mapas-desemprego" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mapas-desemprego-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-mapas-desemprego-1.png" class="img-fluid figure-img" width="3000">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapas-desemprego-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.1: Taxa de desemprego (%) nos estados contíguos dos EUA em seis anos, na mesma escala de cores.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="dinâmica-de-lisa-transições" class="level3" data-number="8.1.3">
-<h3 data-number="8.1.3" class="anchored" data-anchor-id="dinâmica-de-lisa-transições"><span class="header-section-number">8.1.3</span> Dinâmica de LISA (Transições)</h3>
-<p>Os indicadores locais de associação espacial (LISA) classificam cada área em quadrantes (HH, LL, HL, LH) em cada instante <span class="math inline">\(t\)</span>. A análise da dinâmica foca-se nas transições de estado destas áreas.</p>
-<p>Podemos construir uma Matriz de Transição de Markov que estima a probabilidade de uma área mudar de classificação de um ano para o outro. Por exemplo, qual é a probabilidade <span class="math inline">\(P(HH_{t+1} | HL_t)\)</span> de uma área que era um outlier espacial (HL) ser “absorvida” pelo cluster de alto valor (tornando-se HH) no período seguinte?</p>
-<ul>
-<li><p>Estabilidade: Áreas que permanecem no mesmo quadrante (ex: HH <span class="math inline">\(\to\)</span> HH) indicam hotspots persistentes ou crónicos.</p></li>
-<li><p>Volatilidade: Áreas que mudam frequentemente de quadrante indicam instabilidade local.</p></li>
-</ul>
-<p>Esta análise permite distinguir entre Co-ocorrência Espaço-Temporal (clusters que aparecem no mesmo lugar e ao mesmo tempo por coincidência ou fatores externos) e Interação Espaço-Temporal genuína (onde a dinâmica interna do processo cria dependência entre o espaço e o tempo).</p>
+<section id="diagrama-de-hovmöller" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="diagrama-de-hovmöller"><span class="header-section-number">8.3.2</span> Diagrama de Hovmöller</h3>
+<p>Com o tempo no eixo horizontal e as áreas ordenadas por uma coordenada espacial no vertical, o diagrama de Hovmöller mostra todos os períodos de uma vez. Faixas horizontais indicam áreas persistentemente altas ou baixas; faixas verticais, choques comuns a todas; faixas inclinadas, propagação.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>longitude <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(mapa)))[, <span class="dv">1</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ordem <span class="ot">&lt;-</span> mapa<span class="sc">$</span>state[<span class="fu">order</span>(longitude)]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Produc, <span class="fu">aes</span>(year, <span class="fu">factor</span>(state, <span class="at">levels =</span> ordem), <span class="at">fill =</span> unemp)) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"magma"</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">"Desemprego (%)"</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Ano"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-hovmoller-desemprego" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hovmoller-desemprego-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-hovmoller-desemprego-1.png" class="img-fluid figure-img" width="2700">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hovmoller-desemprego-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.2: Diagrama de Hovmöller da taxa de desemprego (%), com os estados ordenados de oeste (embaixo) para leste (em cima).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>As recessões de 1975 e de 1982 e 1983 aparecem como faixas verticais, enquanto alguns estados se mantêm sistematicamente acima ou abaixo dos demais.</p>
 </section>
-<section id="matrizes-de-pesos-espaço-temporais" class="level3" data-number="8.1.4">
-<h3 data-number="8.1.4" class="anchored" data-anchor-id="matrizes-de-pesos-espaço-temporais"><span class="header-section-number">8.1.4</span> Matrizes de Pesos Espaço-Temporais</h3>
-<p>Para modelar formalmente a dependência num contexto espaço-temporal, precisamos de definir quem é “vizinho” de quem no domínio combinado espaço-tempo. A matriz de pesos <span class="math inline">\(\mathbf{W}_{ST}\)</span> passa a ter dimensão <span class="math inline">\((nT) \times (nT)\)</span>, representando as conexões entre todas as <span class="math inline">\(N_{total}\)</span> observações.</p>
-<p><strong>Matriz de Vizinhança por Blocos</strong></p>
-<p>A construção da matriz <span class="math inline">\(\mathbf{W}_{ST}\)</span> é feita tipicamente através do Produto de Kronecker (<span class="math inline">\(\otimes\)</span>) de matrizes marginais, assumindo uma estrutura regular (as mesmas áreas são observadas nos mesmos tempos).</p>
-<p>Seja <span class="math inline">\(\mathbf{W}_N\)</span> a matriz de vizinhança espacial (<span class="math inline">\(n \times n\)</span>) e <span class="math inline">\(\mathbf{W}_T\)</span> a matriz de vizinhança temporal (<span class="math inline">\(T \times T\)</span>).</p>
-<p>Se quisermos representar apenas a estrutura espacial repetida no tempo (sem conexão temporal), a matriz global é:</p>
+<section id="trajetória-do-i-de-moran" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="trajetória-do-i-de-moran"><span class="header-section-number">8.3.3</span> Trajetória do I de Moran</h3>
+<p>Calculando o índice de Moran global <span class="math inline">\(I_t\)</span> em cada período, com a mesma matriz <span class="math inline">\(\mathbf{W}\)</span>, obtém-se a evolução da estrutura espacial. Valores estáveis e altos indicam agrupamento persistente; valores crescentes, concentração espacial progressiva; oscilações, uma estrutura instável.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>moran_t <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">ano =</span> anos, <span class="at">I =</span> <span class="fu">apply</span>(Y, <span class="dv">2</span>, <span class="cf">function</span>(y) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">moran.test</span>(y, lw)<span class="sc">$</span>estimate[<span class="dv">1</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(moran_t, <span class="fu">aes</span>(ano, I)) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">/</span> <span class="dv">47</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Ano"</span>, <span class="at">y =</span> <span class="fu">expression</span>(I[t])) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-moran-tempo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-moran-tempo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-moran-tempo-1.png" class="img-fluid figure-img" width="2400">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-moran-tempo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.3: Índice de Moran global da taxa de desemprego em cada ano. A linha tracejada é o valor esperado sob ausência de autocorrelação.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A autocorrelação é positiva em todos os anos, com máximo em meados da década de 1970.</p>
+</section>
+<section id="diagrama-de-moran-espaço-temporal" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="diagrama-de-moran-espaço-temporal"><span class="header-section-number">8.3.4</span> Diagrama de Moran espaço-temporal</h3>
+<p>No diagrama de Moran usual, compara-se <span class="math inline">\(y_{it}\)</span> com a defasagem espacial contemporânea <span class="math inline">\(\sum_j w_{ij} y_{jt}\)</span>. A versão espaço-temporal compara <span class="math inline">\(y_{it}\)</span> com a defasagem dos vizinhos no período anterior, <span class="math inline">\([\mathbf{W} \mathbf{y}_{t-1}]_i\)</span>. A inclinação mostra quanto o passado dos vizinhos se associa ao presente de uma área.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">scale</span>(Y)  <span class="co"># padronização dentro de cada ano</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Wz <span class="ot">&lt;-</span> usaww <span class="sc">%*%</span> z</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">z =</span> <span class="fu">as.vector</span>(z[, <span class="sc">-</span><span class="dv">1</span>]),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Wz_ant =</span> <span class="fu">as.vector</span>(Wz[, <span class="sc">-</span><span class="fu">ncol</span>(Wz)]))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(st, <span class="fu">aes</span>(Wz_ant, z)) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">colour =</span> <span class="st">"#b2182b"</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Defasagem espacial em t - 1"</span>, <span class="at">y =</span> <span class="st">"Valor em t"</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-moran-st" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-moran-st-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-moran-st-1.png" class="img-fluid figure-img" width="1650">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-moran-st-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.4: Desemprego padronizado em cada ano contra a média padronizada dos vizinhos no ano anterior.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Essa associação mistura difusão espacial com persistência temporal (uma área parecida com os vizinhos tende a continuar parecida). Para separá-las, é preciso um modelo que inclua as duas, como o painel dinâmico da <a href="#sec-painel-dinamico" class="quarto-xref"><span>Seção 8.8</span></a>.</p>
+</section>
+<section id="dinâmica-dos-indicadores-locais-lisa" class="level3" data-number="8.3.5">
+<h3 data-number="8.3.5" class="anchored" data-anchor-id="dinâmica-dos-indicadores-locais-lisa"><span class="header-section-number">8.3.5</span> Dinâmica dos indicadores locais (LISA)</h3>
+<p>Em cada período, cada área pode ser classificada em um quadrante do diagrama de Moran, alto-alto (AA), baixo-baixo (BB), alto-baixo (AB) ou baixo-alto (BA), em que a primeira letra se refere à área e a segunda aos vizinhos. Aqui usamos apenas os sinais, sem teste de significância. A matriz de transição estima a probabilidade de passar de um quadrante a outro em um período.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>quadrante <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">paste0</span>(<span class="fu">ifelse</span>(z <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"A"</span>, <span class="st">"B"</span>),</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                           <span class="fu">ifelse</span>(Wz <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"A"</span>, <span class="st">"B"</span>)), <span class="at">nrow =</span> <span class="fu">nrow</span>(z))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>niveis <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"AA"</span>, <span class="st">"BA"</span>, <span class="st">"BB"</span>, <span class="st">"AB"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>transicao <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="at">de =</span> <span class="fu">factor</span>(quadrante[, <span class="sc">-</span><span class="fu">ncol</span>(z)], niveis),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">para =</span> <span class="fu">factor</span>(quadrante[, <span class="sc">-</span><span class="dv">1</span>], niveis))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(transicao, <span class="dv">1</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-transicao" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-transicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.1: Probabilidades de transição entre quadrantes de Moran.
+</figcaption>
+<div aria-describedby="tbl-area-transicao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">AA</th>
+<th style="text-align: right;">BA</th>
+<th style="text-align: right;">BB</th>
+<th style="text-align: right;">AB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AA</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BA</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BB</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AB</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.58</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>A diagonal reúne as permanências. Probabilidades altas em AA e BB indicam focos persistentes de desemprego alto ou baixo. Persistência no tempo, por si só, não demonstra interação espaço-tempo; ela pode vir de características permanentes das áreas.</p>
+</section>
+</section>
+<section id="matrizes-de-pesos-espaço-temporais" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="matrizes-de-pesos-espaço-temporais"><span class="header-section-number">8.4</span> Matrizes de pesos espaço-temporais</h2>
+<p>Para formalizar a vizinhança no domínio conjunto, constroem-se matrizes <span class="math inline">\(nT \times nT\)</span> a partir da vizinhança espacial <span class="math inline">\(\mathbf{W}\)</span> (<span class="math inline">\(n \times n\)</span>), com as observações empilhadas período a período. A repetição da estrutura espacial, sem ligação entre períodos, é</p>
 <p><span class="math display">\[
-\mathbf{W}_{ST} = \mathbf{I}_T \otimes \mathbf{W}_N =
+\mathbf{I}_T \otimes \mathbf{W} =
 \begin{bmatrix}
-\mathbf{W}_N &amp; \mathbf{0} &amp; \cdots &amp; \mathbf{0} \\
-\mathbf{0} &amp; \mathbf{W}_N &amp; \cdots &amp; \mathbf{0} \\
+\mathbf{W} &amp; \mathbf{0} &amp; \cdots &amp; \mathbf{0} \\
+\mathbf{0} &amp; \mathbf{W} &amp; \cdots &amp; \mathbf{0} \\
 \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
-\mathbf{0} &amp; \mathbf{0} &amp; \cdots &amp; \mathbf{W}_N
-\end{bmatrix}
+\mathbf{0} &amp; \mathbf{0} &amp; \cdots &amp; \mathbf{W}
+\end{bmatrix}.
 \]</span></p>
-<p>Esta é uma matriz diagonal por blocos, onde cada bloco representa as conexões espaciais num instante <span class="math inline">\(t\)</span>.</p>
-</section>
-<section id="vizinhança-temporal" class="level3" data-number="8.1.5">
-<h3 data-number="8.1.5" class="anchored" data-anchor-id="vizinhança-temporal"><span class="header-section-number">8.1.5</span> Vizinhança Temporal</h3>
-<p>Para incorporar a dinâmica, precisamos definir vizinhos no tempo. Geralmente, assume-se uma estrutura causal (o futuro não afeta o passado) ou uma estrutura de correlação simétrica (para modelos descritivos).</p>
-<p>Numa estrutura autorregressiva simples de primeira ordem (AR1), o “vizinho” temporal de <span class="math inline">\(t\)</span> é apenas <span class="math inline">\(t-1\)</span>. A matriz <span class="math inline">\(\mathbf{W}_T\)</span> teria 1s na sub-diagonal inferior.</p>
-<p>Numa estrutura de suavização (como RW1), <span class="math inline">\(t\)</span> é vizinho de <span class="math inline">\(t-1\)</span> e <span class="math inline">\(t+1\)</span>.</p>
-<p><strong>Lag Espaço-Temporal</strong></p>
-<p>O conceito mais rico é o de Lag Espaço-Temporal. Este termo captura a influência cruzada: o impacto que os vizinhos espaciais da unidade <span class="math inline">\(i\)</span> tiveram no passado sobre a unidade <span class="math inline">\(i\)</span> no presente.</p>
-<p>Se definirmos uma matriz de lag temporal <span class="math inline">\(\mathbf{L}_T\)</span> (que conecta <span class="math inline">\(t\)</span> a <span class="math inline">\(t-1\)</span>), o lag espaço-temporal é representado pelo produto:</p>
-<p><span class="math display">\[\mathbf{W}_{ST\_lag} = \mathbf{L}_T \otimes \mathbf{W}_N\]</span></p>
-<p>Isso cria conexões entre <span class="math inline">\(y_{j, t-1}\)</span> e <span class="math inline">\(y_{i, t}\)</span> se, e somente se, <span class="math inline">\(j\)</span> é vizinho espacial de <span class="math inline">\(i\)</span>. Este é o mecanismo fundamental para modelar processos de difusão e contágio em modelos econométricos e epidemiológicos.</p>
-</section>
-</section>
-<section id="modelagem-de-dados-de-área-espaço-temporais" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="modelagem-de-dados-de-área-espaço-temporais"><span class="header-section-number">8.2</span> Modelagem de dados de área espaço-temporais</h2>
-<p>A modelagem bayesiana hierárquica tornou-se a abordagem padrão para os dados de área, com maior enfoque para o mapeamento de doenças, permitindo acomodar a complexidade da estrutura de dependência e as diferentes fontes de incerteza inerentes a dados epidemiológicos. A extensão dos modelos espaciais estáticos (como o modelo BYM, ver <a href="lattice_data.html" class="quarto-xref"><span>Capítulo 4</span></a>) para o domínio temporal permite analisar não apenas a distribuição geográfica do risco, mas também a sua evolução dinâmica.</p>
-<p>Neste contexto, o preditor linear <span class="math inline">\(\eta_{it}\)</span> (geralmente o log-risco relativo, <span class="math inline">\(\log(r_{it})\)</span>) é decomposto em componentes aditivos que capturam efeitos espaciais, temporais e a interação entre eles.</p>
-<section id="tendências-paramétricas" class="level3" data-number="8.2.1">
-<h3 data-number="8.2.1" class="anchored" data-anchor-id="tendências-paramétricas"><span class="header-section-number">8.2.1</span> Tendências Paramétricas</h3>
-<p>O modelo proposto por <span class="citation" data-cites="bernardinelli1995bayesian">Bernardinelli et al. (<a href="references.html#ref-bernardinelli1995bayesian" role="doc-biblioref">1995</a>)</span> introduz a dimensão temporal através de uma tendência paramétrica linear, permitindo que cada área geográfica tenha a sua própria evolução temporal. O modelo decompõe o log-risco relativo da seguinte forma:</p>
-<p><span class="math display">\[\eta_{it} = \mu + \theta_i + \phi_i + (\beta + \delta_i) \cdot t\]</span></p>
-<p>Onde:</p>
+<p>Para o tempo, seja <span class="math inline">\(\mathbf{L}_T\)</span> a matriz <span class="math inline">\(T \times T\)</span> com 1 na subdiagonal, que liga <span class="math inline">\(t\)</span> a <span class="math inline">\(t-1\)</span>. Então:</p>
 <ul>
-<li><p><span class="math inline">\(\mu\)</span> é o intercepto global, representando o nível médio de risco em todo o mapa no tempo inicial.</p></li>
-<li><p><span class="math inline">\(\theta_i\)</span> e <span class="math inline">\(\phi_i\)</span> são, respectivamente, os efeitos espaciais não estruturado (heterogeneidade) e estruturado (clustering), idênticos aos do modelo BYM puramente espacial. Juntos, <span class="math inline">\(\mu + \theta_i + \phi_i\)</span> definem o intercepto específico da área <span class="math inline">\(i\)</span>.</p></li>
-<li><p><span class="math inline">\(\beta\)</span> é a tendência temporal global linear, capturando o aumento ou diminuição média do risco em todo o domínio ao longo do tempo.</p></li>
-<li><p><span class="math inline">\(t\)</span> é a covariável de tempo (anos, meses), geralmente centrada para melhorar a convergência e a interpretação.</p></li>
-<li><p><span class="math inline">\(\delta_i\)</span> é a tendência diferencial da área <span class="math inline">\(i\)</span>. Este termo de interação é crucial: ele mede o desvio da tendência da área <span class="math inline">\(i\)</span> em relação à tendência global <span class="math inline">\(\beta\)</span>.</p></li>
-<li><p>Se <span class="math inline">\(\delta_i &gt; 0\)</span>, o risco na área <span class="math inline">\(i\)</span> está a crescer mais rapidamente do que a média global.</p></li>
-<li><p>Se <span class="math inline">\(\delta_i &lt; 0\)</span>, o risco na área <span class="math inline">\(i\)</span> está a crescer mais lentamente (ou a decrescer mais rapidamente) do que a média.</p></li>
+<li><p><span class="math inline">\(\mathbf{L}_T \otimes \mathbf{I}_n\)</span> liga cada área a si mesma no período anterior;</p></li>
+<li><p><span class="math inline">\(\mathbf{L}_T \otimes \mathbf{W}\)</span> liga cada área aos seus vizinhos no período anterior, a defasagem espaço-temporal usada em modelos de difusão e contágio.</p></li>
 </ul>
-<p>O termo <span class="math inline">\(\delta_i\)</span> é modelado como um efeito aleatório espacial (geralmente com prior ICAR), permitindo que áreas vizinhas tenham evoluções temporais semelhantes. Esta estrutura é particularmente útil para identificar áreas onde o problema de saúde está a emergir ou a agravar-se, distinguindo-as de áreas com risco persistentemente alto mas estável <span class="citation" data-cites="law2014bayesian">(<a href="references.html#ref-law2014bayesian" role="doc-biblioref">Law, Quick, e Chan 2014</a>)</span>.</p>
+<p>A estrutura <span class="math inline">\(\mathbf{L}_T\)</span> é causal (o futuro não afeta o passado). Em modelos de suavização, como o passeio aleatório, usa-se uma vizinhança temporal simétrica, com <span class="math inline">\(t\)</span> vizinho de <span class="math inline">\(t-1\)</span> e <span class="math inline">\(t+1\)</span>.</p>
 </section>
-<section id="tendências-não-paramétricas" class="level3" data-number="8.2.2">
-<h3 data-number="8.2.2" class="anchored" data-anchor-id="tendências-não-paramétricas"><span class="header-section-number">8.2.2</span> Tendências Não-Paramétricas</h3>
-<p>A suposição de linearidade na evolução temporal pode ser restritiva para séries longas ou para fenómenos com dinâmicas complexas (ex: sazonalidade, ciclos epidémicos). <span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span> propôs uma estrutura não paramétrica dinâmica que substitui a tendência linear por um efeito temporal suave <span class="math inline">\(\gamma_t\)</span>, modelado através de um passeio aleatório (<em>Random Walk</em>):</p>
-<p><span class="math display">\[\eta_{it} = \mu + \xi_i + \gamma_t + \psi_t + \nu_{it}\]</span></p>
+<section id="modelos-hierárquicos-para-mapeamento-de-doenças" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="modelos-hierárquicos-para-mapeamento-de-doenças"><span class="header-section-number">8.5</span> Modelos hierárquicos para mapeamento de doenças</h2>
+<p>Nos modelos bayesianos hierárquicos, o preditor <span class="math inline">\(\eta_{it} = \log r_{it}\)</span> é decomposto em efeitos espaciais, temporais e de interação, estendendo o modelo BYM (ver <a href="lattice_data.html#sec-BYM" class="quarto-xref"><span>Seção 4.9</span></a>).</p>
+<section id="tendência-paramétrica" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="tendência-paramétrica"><span class="header-section-number">8.5.1</span> Tendência paramétrica</h3>
+<p>No modelo de <span class="citation" data-cites="bernardinelli1995bayesian">Bernardinelli et al. (<a href="references.html#ref-bernardinelli1995bayesian" role="doc-biblioref">1995</a>)</span>, cada área tem a sua própria tendência linear</p>
+<p><span class="math display">\[\eta_{it} = \mu + \theta_i + \phi_i + (\beta + \delta_i)\, t,\]</span></p>
+<p>em que <span class="math inline">\(\mu\)</span> é o intercepto, <span class="math inline">\(\theta_i\)</span> e <span class="math inline">\(\phi_i\)</span> são os efeitos espaciais não estruturado e estruturado, <span class="math inline">\(\beta\)</span> é a tendência global e <span class="math inline">\(\delta_i\)</span> a tendência diferencial da área, com o tempo <span class="math inline">\(t\)</span> centrado. Se <span class="math inline">\(\delta_i &gt; 0\)</span>, o risco cresce mais (ou decresce menos) que a média. Os <span class="math inline">\(\delta_i\)</span> podem receber uma priori espacial (ICAR), o que permite identificar áreas vizinhas onde o problema está emergindo, distintas das de risco alto, mas estável <span class="citation" data-cites="law2014bayesian">(<a href="references.html#ref-law2014bayesian" role="doc-biblioref">Law, Quick, e Chan 2014</a>)</span>.</p>
+</section>
+<section id="tendência-não-paramétrica" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="tendência-não-paramétrica"><span class="header-section-number">8.5.2</span> Tendência não paramétrica</h3>
+<p>A linearidade é restritiva em séries longas ou com ciclos. <span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span> propõe</p>
+<p><span class="math display">\[\eta_{it} = \mu + \theta_i + \phi_i + \gamma_t + \psi_t + \delta_{it},\]</span></p>
+<p>em que <span class="math inline">\(\gamma_t\)</span> é um efeito temporal não estruturado (i.i.d.), <span class="math inline">\(\psi_t\)</span> um efeito temporal estruturado e <span class="math inline">\(\delta_{it}\)</span> a interação. Para <span class="math inline">\(\psi_t\)</span> usam-se passeios aleatórios:</p>
 <ul>
-<li><p><span class="math inline">\(\xi_i\)</span>: Efeito espacial principal (geralmente BYM ou Leroux).</p></li>
-<li><p><span class="math inline">\(\gamma_t\)</span>: Efeito temporal não estruturado (ruído i.i.d.), capturando flutuações anuais aleatórias.</p></li>
-<li><p><span class="math inline">\(\psi_t\)</span>: Efeito temporal estruturado, modelado tipicamente por um Random Walk de primeira (RW1) ou segunda ordem (RW2).</p></li>
-<li><p>RW1: <span class="math inline">\(\psi_t | \psi_{t-1} \sim N(\psi_{t-1}, \sigma^2)\)</span>, penaliza mudanças abruptas no nível.</p></li>
-<li><p>RW2: <span class="math inline">\(\psi_t | \psi_{t-1}, \psi_{t-2} \sim N(2\psi_{t-1} - \psi_{t-2}, \sigma^2)\)</span>, penaliza mudanças na curvatura (tendência mais suave).</p></li>
-<li><p><span class="math inline">\(\nu_{it}\)</span>: Termo de interação espaço-tempo, que captura desvios locais e temporais da estrutura principal.</p></li>
+<li><p>primeira ordem (RW1), <span class="math inline">\(\psi_t \mid \psi_{t-1} \sim N(\psi_{t-1}, \sigma^2)\)</span>, que penaliza mudanças de nível;</p></li>
+<li><p>segunda ordem (RW2), <span class="math inline">\(\psi_t \mid \psi_{t-1}, \psi_{t-2} \sim N(2\psi_{t-1} - \psi_{t-2}, \sigma^2)\)</span>, que penaliza mudanças de inclinação e produz curvas mais suaves.</p></li>
 </ul>
 </section>
-<section id="interações-espaço-tempo-delta_it" class="level3" data-number="8.2.3">
-<h3 data-number="8.2.3" class="anchored" data-anchor-id="interações-espaço-tempo-delta_it"><span class="header-section-number">8.2.3</span> Interações Espaço-Tempo (<span class="math inline">\(\delta_{it}\)</span>)</h3>
-<p>A componente mais rica e complexa destes modelos é a interação <span class="math inline">\(\nu_{it}\)</span> (ou <span class="math inline">\(\delta_{it}\)</span>), que descreve como a dependência espacial varia no tempo ou, equivalentemente, como a dependência temporal varia no espaço. <span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span> classificou estas interações em quatro tipos fundamentais, baseados na estrutura da matriz de precisão a priori <span class="math inline">\(\mathbf{Q}_{\delta}\)</span>.</p>
-<p>A precisão da interação é definida como o produto de Kronecker das matrizes de precisão dos efeitos marginais que interagem: <span class="math inline">\(\mathbf{Q}_{\delta} = \mathbf{Q}_{tempo} \otimes \mathbf{Q}_{espaço}\)</span>.</p>
-<ul>
-<li>Tipo I (Interação Não Estruturada): Combina os efeitos não estruturados do espaço (<span class="math inline">\(\mathbf{I}_n\)</span>) e do tempo (<span class="math inline">\(\mathbf{I}_T\)</span>). <span class="math inline">\(\nu_{it} \sim N(0, \sigma^2)\)</span> independentes.</li>
-</ul>
-<p>Representa ruído global espaço-temporal sem qualquer padrão. Captura sobredispersão extra que não é explicada pelos efeitos principais nem pela estrutura espacial ou temporal.</p>
-<ul>
-<li>Tipo II (Tendência Temporal Estruturada, Espaço Independente): Combina a estrutura temporal (RW1/RW2) com o espaço não estruturado (<span class="math inline">\(\mathbf{I}_n\)</span>). <span class="math inline">\(\mathbf{Q}_{II} = \mathbf{Q}_{RW} \otimes \mathbf{I}_n\)</span>.</li>
-</ul>
-<p>Cada área <span class="math inline">\(i\)</span> possui a sua própria evolução temporal suave, mas estas curvas de evolução são independentes entre si. O que acontece num município ao longo do tempo não influencia a evolução temporal do município vizinho. Útil quando áreas geograficamente próximas têm dinâmicas temporais muito distintas.</p>
-<ul>
-<li>Tipo III (Estrutura Espacial Constante, Tempo Independente): Combina a estrutura espacial (CAR/ICAR) com o tempo não estruturado (<span class="math inline">\(\mathbf{I}_T\)</span>). <span class="math inline">\(\mathbf{Q}_{III} = \mathbf{I}_T \otimes \mathbf{Q}_{CAR}\)</span>.</li>
-</ul>
-<p>Em cada instante <span class="math inline">\(t\)</span>, existe uma estrutura espacial suave (clusters), mas a forma desses clusters muda aleatoriamente de um tempo para o outro. Não há continuidade temporal na estrutura espacial.</p>
-<ul>
-<li>Tipo IV (Interação Totalmente Estruturada): Combina a estrutura espacial (CAR/ICAR) com a estrutura temporal (RW1/RW2). <span class="math inline">\(\mathbf{Q}_{IV} = \mathbf{Q}_{RW} \otimes \mathbf{Q}_{CAR}\)</span>.</li>
-</ul>
-<p>É o modelo mais complexo e coerente para fenómenos de difusão. Assume que a evolução temporal de uma área é semelhante à evolução temporal dos seus vizinhos. E, simultaneamente, que o padrão espacial num tempo <span class="math inline">\(t\)</span> é semelhante ao padrão espacial em <span class="math inline">\(t-1\)</span>. As mudanças no risco propagam-se suavemente tanto no espaço como no tempo <span class="citation" data-cites="schrodle2011spatio">(<a href="references.html#ref-schrodle2011spatio" role="doc-biblioref">Schrödle e Held 2011</a>)</span>.</p>
+<section id="tipos-de-interação" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="tipos-de-interação"><span class="header-section-number">8.5.3</span> Tipos de interação</h3>
+<p><span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span> definiu quatro tipos de interação, com precisão dada pelo produto de Kronecker das precisões dos efeitos que interagem, <span class="math inline">\(\mathbf{Q}_\delta = \mathbf{Q}_{tempo} \otimes \mathbf{Q}_{espaço}\)</span>:</p>
+<div id="tbl-interacao" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.2: Tipos de interação espaço-tempo.
+</figcaption>
+<div aria-describedby="tbl-interacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tipo</th>
+<th style="text-align: left;">Efeitos que interagem</th>
+<th style="text-align: center;"><span class="math inline">\(\mathbf{Q}_\delta\)</span></th>
+<th style="text-align: left;">Interpretação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_t\)</span> e <span class="math inline">\(\theta_i\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{I}_T \otimes \mathbf{I}_n\)</span></td>
+<td style="text-align: left;">desvios independentes em cada área e período</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">II</td>
+<td style="text-align: left;"><span class="math inline">\(\psi_t\)</span> e <span class="math inline">\(\theta_i\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{Q}_{RW} \otimes \mathbf{I}_n\)</span></td>
+<td style="text-align: left;">cada área tem sua evolução suave, independente das vizinhas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">III</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma_t\)</span> e <span class="math inline">\(\phi_i\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{I}_T \otimes \mathbf{Q}_{CAR}\)</span></td>
+<td style="text-align: left;">em cada período há um padrão espacial próprio, sem continuidade no tempo</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">IV</td>
+<td style="text-align: left;"><span class="math inline">\(\psi_t\)</span> e <span class="math inline">\(\phi_i\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{Q}_{RW} \otimes \mathbf{Q}_{CAR}\)</span></td>
+<td style="text-align: left;">a evolução de uma área se assemelha à das vizinhas</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 </section>
-<section id="desafio-da-identificabilidade-e-restrições" class="level3" data-number="8.2.4">
-<h3 data-number="8.2.4" class="anchored" data-anchor-id="desafio-da-identificabilidade-e-restrições"><span class="header-section-number">8.2.4</span> Desafio da Identificabilidade e Restrições</h3>
-<p>Um aspecto crítico, frequentemente negligenciado mas descrito por <span class="citation" data-cites="goicoa2018spatio">Goicoa et al. (<a href="references.html#ref-goicoa2018spatio" role="doc-biblioref">2018</a>)</span>, é a identificabilidade desses modelos. Como o preditor linear <span class="math inline">\(\eta_{it}\)</span> é uma soma de vários efeitos latentes (intercepto, espaço, tempo, interação), existe uma redundância inerente. Por exemplo, somar uma constante ao intercepto <span class="math inline">\(\mu\)</span> e subtrair a mesma constante de todos os efeitos espaciais <span class="math inline">\(\xi_i\)</span> não altera o valor final de <span class="math inline">\(\eta_{it}\)</span>. O modelo não consegue distinguir “quem é quem” sem restrições adicionais.</p>
-<p>O problema agrava-se com termos dinâmicos e interações:</p>
+<section id="identificabilidade" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="identificabilidade"><span class="header-section-number">8.5.4</span> Identificabilidade</h3>
+<p>Como <span class="math inline">\(\eta_{it}\)</span> soma vários efeitos latentes, há redundâncias. Somar uma constante a <span class="math inline">\(\mu\)</span> e subtraí-la de todos os efeitos espaciais não altera <span class="math inline">\(\eta_{it}\)</span>. São necessárias restrições, como <span class="math inline">\(\sum_i \phi_i = 0\)</span> e <span class="math inline">\(\sum_t \psi_t = 0\)</span>. O RW2 é ainda invariante a tendências lineares. Na interação, <span class="math inline">\(\mathbf{Q}_\delta\)</span> tem posto deficiente, e o número de restrições depende do tipo <span class="citation" data-cites="schrodle2011spatio">(<a href="references.html#ref-schrodle2011spatio" role="doc-biblioref">Schrödle e Held 2011</a>)</span>. A forma de impor essas restrições afeta os resultados; <span class="citation" data-cites="goicoa2018spatio">Goicoa et al. (<a href="references.html#ref-goicoa2018spatio" role="doc-biblioref">2018</a>)</span> mostram como reparametrizar o modelo pela decomposição espectral das precisões, separando a parte não identificável, que passa aos efeitos fixos.</p>
+</section>
+<section id="um-exemplo-executável-com-mgcv" class="level3" data-number="8.5.5">
+<h3 data-number="8.5.5" class="anchored" data-anchor-id="um-exemplo-executável-com-mgcv"><span class="header-section-number">8.5.5</span> Um exemplo executável com <em>mgcv</em></h3>
+<p>O pacote <em>mgcv</em> permite ajustar versões penalizadas desses modelos. Um efeito espacial de Markov (<code>bs = "mrf"</code>), um efeito temporal suave e a interação entre eles (<code>ti()</code>) <span class="citation" data-cites="wood2025generalized">(<a href="references.html#ref-wood2025generalized" role="doc-biblioref">Wood 2025</a>)</span>. Para que a verdade seja conhecida, simulamos contagens em 10 anos sobre o mapa dos estados, com riscos que variam no espaço, no tempo e na interação entre ambos.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(mgcv)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>vizinhos <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(mapa)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(vizinhos) <span class="ot">&lt;-</span> mapa<span class="sc">$</span>state</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>centro <span class="ot">&lt;-</span> <span class="fu">scale</span>(<span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(mapa))))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">state =</span> <span class="fu">factor</span>(mapa<span class="sc">$</span>state, <span class="at">levels =</span> mapa<span class="sc">$</span>state), <span class="at">ano =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(d<span class="sc">$</span>state)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>tt <span class="ot">&lt;-</span> (d<span class="sc">$</span>ano <span class="sc">-</span> <span class="fl">5.5</span>) <span class="sc">/</span> <span class="fl">4.5</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>E <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(<span class="dv">48</span>, <span class="dv">20</span>, <span class="dv">200</span>))[i]</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>rr <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fl">0.3</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="fl">1.5</span> <span class="sc">*</span> centro[i, <span class="dv">1</span>]) <span class="sc">+</span> <span class="fl">0.25</span> <span class="sc">*</span> centro[i, <span class="dv">2</span>] <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.25</span> <span class="sc">*</span> tt <span class="sc">+</span> <span class="fl">0.35</span> <span class="sc">*</span> centro[i, <span class="dv">1</span>] <span class="sc">*</span> tt)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>casos <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="fu">nrow</span>(d), d<span class="sc">$</span>E <span class="sc">*</span> d<span class="sc">$</span>rr)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>xt <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">nb =</span> vizinhos)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">gam</span>(casos <span class="sc">~</span> <span class="fu">offset</span>(<span class="fu">log</span>(E)) <span class="sc">+</span> <span class="fu">s</span>(state, <span class="at">bs =</span> <span class="st">"mrf"</span>, <span class="at">xt =</span> xt, <span class="at">k =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>            <span class="fu">s</span>(ano, <span class="at">k =</span> <span class="dv">6</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>          <span class="at">family =</span> poisson, <span class="at">data =</span> d, <span class="at">method =</span> <span class="st">"REML"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">gam</span>(casos <span class="sc">~</span> <span class="fu">offset</span>(<span class="fu">log</span>(E)) <span class="sc">+</span> <span class="fu">s</span>(state, <span class="at">bs =</span> <span class="st">"mrf"</span>, <span class="at">xt =</span> xt, <span class="at">k =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>            <span class="fu">s</span>(ano, <span class="at">k =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>            <span class="fu">ti</span>(state, ano, <span class="at">bs =</span> <span class="fu">c</span>(<span class="st">"mrf"</span>, <span class="st">"cr"</span>), <span class="at">k =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">5</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>               <span class="at">xt =</span> <span class="fu">list</span>(xt, <span class="fu">list</span>())),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>          <span class="at">family =</span> poisson, <span class="at">data =</span> d, <span class="at">method =</span> <span class="st">"REML"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.3: Comparação dos dois modelos pelo AIC.
+</figcaption>
+<div aria-describedby="tbl-area-st-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">df</th>
+<th style="text-align: right;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">m1</td>
+<td style="text-align: right;">33.26</td>
+<td style="text-align: right;">6738</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">m2</td>
+<td style="text-align: right;">58.18</td>
+<td style="text-align: right;">3699</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>O modelo com interação é claramente preferido. A <a href="#fig-mrf" class="quarto-xref">Figura&nbsp;<span>8.5</span></a> compara o risco verdadeiro com o estimado.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>estimado <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">fitted</span>(m2)) <span class="sc">/</span> d<span class="sc">$</span>E</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>comparacao <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(ano <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(state, ano, <span class="at">Verdadeiro =</span> rr, <span class="at">Estimado =</span> estimado) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(Verdadeiro, Estimado), <span class="at">names_to =</span> <span class="st">"tipo"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">tipo =</span> <span class="fu">factor</span>(tipo, <span class="fu">c</span>(<span class="st">"Verdadeiro"</span>, <span class="st">"Estimado"</span>)))</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">left_join</span>(mapa, comparacao, <span class="at">by =</span> <span class="st">"state"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">relationship =</span> <span class="st">"one-to-many"</span>)) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> value), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#2166ac"</span>, <span class="at">high =</span> <span class="st">"#b2182b"</span>, <span class="at">midpoint =</span> <span class="dv">1</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>                       <span class="at">transform =</span> <span class="st">"log"</span>, <span class="at">name =</span> <span class="st">"Risco"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>                       <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="sc">+</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(tipo <span class="sc">~</span> <span class="fu">paste</span>(<span class="st">"ano"</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, ano))) <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">5070</span>, <span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-mrf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-mrf-1.png" class="img-fluid figure-img" width="2700">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mrf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.5: Risco relativo verdadeiro (acima) e estimado com interação espaço-tempo (abaixo) em três anos simulados.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="a-alternativa-bayesiana" class="level3" data-number="8.5.6">
+<h3 data-number="8.5.6" class="anchored" data-anchor-id="a-alternativa-bayesiana"><span class="header-section-number">8.5.6</span> A alternativa Bayesiana</h3>
+<p>Na abordagem Bayesiana, os mesmos modelos são ajustados com o INLA <span class="citation" data-cites="rue2009approximate blangiardo2015spatial">(<a href="references.html#ref-rue2009approximate" role="doc-biblioref">Rue, Martino, e Chopin 2009</a>; <a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">Blangiardo e Cameletti 2015</a>)</span>, e a interação segue a classificação de <span class="citation" data-cites="knorr2000bayesian">Knorr-Held (<a href="references.html#ref-knorr2000bayesian" role="doc-biblioref">2000</a>)</span> em quatro tipos, conforme quais estruturas, espacial e temporal, são combinadas. A construção das matrizes, as restrições de identificabilidade e um exemplo completo com excesso de zeros estão na <a href="inla.html#sec-inla-area" class="quarto-xref"><span>Seção 9.10</span></a>.</p>
+</section>
+</section>
+<section id="sec-sdmtmb-area-st" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-sdmtmb-area-st"><span class="header-section-number">8.6</span> Mapeamento de risco com sdmTMB</h2>
+<p>A versão espaço-temporal do modelo da <a href="lattice_data.html#sec-sdmtmb-area" class="quarto-xref"><span>Seção 4.16</span></a> é</p>
+<p><span class="math display">\[y_{it} \mid r_{it} \sim \text{Poisson}(E_{it}\, r_{it}), \qquad \log r_{it} = \beta_0 + \varepsilon_{it}, \qquad \boldsymbol\varepsilon_t = \rho\, \boldsymbol\varepsilon_{t-1} + \sqrt{1 - \rho^2}\, \boldsymbol\delta_t,\]</span></p>
+<p>com <span class="math inline">\(\boldsymbol\delta_t\)</span> independentes e de estrutura CAR. Aplica-se às contagens simuladas acima, cujo risco verdadeiro é conhecido. O termo espacial permanente é omitido, pois, com <span class="math inline">\(\rho\)</span> próximo de 1, o próprio processo AR(1) representa o padrão persistente e os dois componentes deixam de ser separáveis.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(sdmTMB)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>dom_eua <span class="ot">&lt;-</span> <span class="fu">make_areal_domain</span>(mapa, <span class="at">id_column =</span> <span class="st">"state"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>ajuste_risco <span class="ot">&lt;-</span> <span class="fu">sdmTMB</span>(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  casos <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> d, <span class="at">mesh =</span> dom_eua, <span class="at">spatial_model =</span> <span class="st">"car"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">poisson</span>(), <span class="at">time =</span> <span class="st">"ano"</span>, <span class="at">spatial =</span> <span class="st">"off"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">spatiotemporal =</span> <span class="st">"ar1"</span>, <span class="at">offset =</span> <span class="fu">log</span>(d<span class="sc">$</span>E)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(ajuste_risco, <span class="at">effects =</span> <span class="st">"ran_pars"</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-ran" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-ran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.4: Parâmetros do campo do modelo de risco.
+</figcaption>
+<div aria-describedby="tbl-area-st-ran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">term</th>
+<th style="text-align: right;">estimate</th>
+<th style="text-align: right;">std.error</th>
+<th style="text-align: right;">conf.low</th>
+<th style="text-align: right;">conf.high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">sigma_E</td>
+<td style="text-align: right;">0.3021</td>
+<td style="text-align: right;">0.02792</td>
+<td style="text-align: right;">0.2521</td>
+<td style="text-align: right;">0.3621</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">alpha_car</td>
+<td style="text-align: right;">0.9948</td>
+<td style="text-align: right;">0.00245</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">0.998</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">rho</td>
+<td style="text-align: right;">0.9576</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.9326</td>
+<td style="text-align: right;">0.9735</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>rr_sdm <span class="ot">&lt;-</span> <span class="fu">predict</span>(ajuste_risco, <span class="at">newdata =</span> d, <span class="at">type =</span> <span class="st">"response"</span>,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">offset =</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">nrow</span>(d)))<span class="sc">$</span>est</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>rqeqm <span class="ot">&lt;-</span> <span class="cf">function</span>(erro) <span class="fu">sqrt</span>(<span class="fu">mean</span>(erro<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quadro</span>(<span class="fu">c</span>(<span class="at">bruto =</span> <span class="fu">rqeqm</span>(d<span class="sc">$</span>casos <span class="sc">/</span> d<span class="sc">$</span>E <span class="sc">-</span> d<span class="sc">$</span>rr),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">sdmTMB =</span> <span class="fu">rqeqm</span>(d<span class="sc">$</span>rr_sdm <span class="sc">-</span> d<span class="sc">$</span>rr)))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-rqeqm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-rqeqm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.5: Erro das estimativas de risco relativo.
+</figcaption>
+<div aria-describedby="tbl-area-st-rqeqm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">bruto</th>
+<th style="text-align: right;">sdmTMB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.1216</td>
+<td style="text-align: right;">0.06027</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>O modelo reduz a menos da metade o erro das taxas brutas em relação ao risco verdadeiro.</p>
+</section>
+<section id="modelos-econométricos-de-painel-espacial" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="modelos-econométricos-de-painel-espacial"><span class="header-section-number">8.7</span> Modelos econométricos de painel espacial</h2>
+<p>Dados de painel combinam <span class="math inline">\(n\)</span> unidades e <span class="math inline">\(T\)</span> períodos. Em relação a um corte transversal, há mais graus de liberdade, menos colinearidade e, sobretudo, a possibilidade de controlar a heterogeneidade não observada <span class="citation" data-cites="baltagi2008econometric">(<a href="references.html#ref-baltagi2008econometric" role="doc-biblioref">Baltagi 2008</a>)</span>.</p>
+<section id="efeitos-fixos-e-aleatórios" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="efeitos-fixos-e-aleatórios"><span class="header-section-number">8.7.1</span> Efeitos fixos e aleatórios</h3>
+<p>O modelo de painel sem dependência espacial é</p>
+<p><span class="math display">\[y_{it} = \alpha + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \mu_i + \lambda_t + \epsilon_{it},\]</span></p>
+<p>em que <span class="math inline">\(\mu_i\)</span> reúne as características da unidade constantes no tempo (localização, cultura, relevo), <span class="math inline">\(\lambda_t\)</span> os choques comuns a todas as unidades (ciclos econômicos, mudanças na legislação) e <span class="math inline">\(\epsilon_{it}\)</span> o erro idiossincrático, com <span class="math inline">\(\mathbb{E}(\epsilon_{it}) = 0\)</span> e <span class="math inline">\(\operatorname{Var}(\epsilon_{it}) = \sigma^2\)</span>.</p>
 <ul>
-<li><p>Random Walk de 1ª Ordem (RW1): É invariante a translações (nível). Requer a restrição <span class="math inline">\(\sum \psi_t = 0\)</span>.</p></li>
-<li><p>Random Walk de 2ª Ordem (RW2): É invariante a translações e a tendências lineares (inclinação). Requer restrições sobre o nível e a inclinação. Se o software (como PQL ou INLA mal configurado) impuser restrições automáticas erradas (ex: forçar a inclinação a ser zero quando há uma tendência linear real nos dados), as estimativas de tendência podem ser severamente enviesadas, aparecendo artificialmente planas <span class="citation" data-cites="goicoa2018spatio">(<a href="references.html#ref-goicoa2018spatio" role="doc-biblioref">Goicoa et al. 2018</a>)</span>.</p></li>
+<li><p><strong>Efeitos fixos.</strong> <span class="math inline">\(\mu_i\)</span> e <span class="math inline">\(\lambda_t\)</span> são parâmetros e podem estar correlacionados com <span class="math inline">\(\mathbf{x}_{it}\)</span>. São eliminados pela transformação <em>within</em> (subtração das médias). É a escolha usual quando as unidades são a população de interesse, como todos os estados de um país.</p></li>
+<li><p><strong>Efeitos aleatórios.</strong> <span class="math inline">\(\mu_i \sim N(0, \sigma^2_\mu)\)</span>, independente das covariáveis. O estimador é mais eficiente se a suposição vale, e inconsistente se não vale.</p></li>
 </ul>
-<p>Para a interação espaço-tempo <span class="math inline">\(\nu_{it}\)</span>, a matriz de precisão (produto de Kronecker) é singular (posto incompleto). O número de restrições necessárias (Rank Deficiency) depende do tipo de interação e do tipo de Random Walk (RW1 vs RW2). <span class="citation" data-cites="schrodle2011spatio">Schrödle e Held (<a href="references.html#ref-schrodle2011spatio" role="doc-biblioref">2011</a>)</span> explicam que as restrições devem ser ortogonais aos autovetores do espaço nulo da matriz de precisão.</p>
-<p>Em vez de impor restrições ad-hoc, <span class="citation" data-cites="goicoa2018spatio">Goicoa et al. (<a href="references.html#ref-goicoa2018spatio" role="doc-biblioref">2018</a>)</span> sugerem uma reparametrização do modelo baseada na decomposição espectral das matrizes de precisão. Essencialmente, separa-se a parte nula (não identificável, como o nível médio ou a tendência linear) da parte própria (identificável) dos efeitos aleatórios. A parte nula é movida para os efeitos fixos (intercepto e inclinação global), e as colunas redundantes na matriz de design são removidas. Isso garante identificabilidade matemática sem distorcer a forma das tendências estimadas.</p>
+</section>
+<section id="modelos-estáticos" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="modelos-estáticos"><span class="header-section-number">8.7.2</span> Modelos estáticos</h3>
+<p>A especificação geral, indexada por <span class="math inline">\(\boldsymbol{\vartheta} = (\boldsymbol{\beta}^\top, \boldsymbol{\theta}^\top, \rho, \psi, \sigma^2)^\top\)</span>, aninha os modelos espaciais usuais <span class="citation" data-cites="elhorst2014spatial millo2012splm">(<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">Elhorst et al. 2014</a>; <a href="references.html#ref-millo2012splm" role="doc-biblioref">Millo e Piras 2012</a>)</span></p>
+<p><span class="math display">\[y_{it} = \rho \sum_{j} w_{ij} y_{jt} + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \sum_{j} w_{ij} \mathbf{x}_{jt}^\top \boldsymbol{\theta} + \mu_i + \lambda_t + u_{it}, \qquad u_{it} = \psi \sum_{j} w_{ij} u_{jt} + \epsilon_{it}.\]</span></p>
+<ul>
+<li><p>SAR (<span class="math inline">\(\psi = 0\)</span>, <span class="math inline">\(\boldsymbol{\theta} = \mathbf{0}\)</span>), dependência na resposta, com efeitos de transbordamento globais;</p></li>
+<li><p>SEM (<span class="math inline">\(\rho = 0\)</span>, <span class="math inline">\(\boldsymbol{\theta} = \mathbf{0}\)</span>), dependência no erro, devida por exemplo a variáveis omitidas espacialmente correlacionadas;</p></li>
+<li><p>SDM (<span class="math inline">\(\psi = 0\)</span>), defasagens espaciais da resposta e das covariáveis <span class="citation" data-cites="lesage2009introduction">(<a href="references.html#ref-lesage2009introduction" role="doc-biblioref">LeSage e Pace 2009</a>)</span>.</p></li>
+</ul>
+<p>Quanto ao erro, na especificação de Baltagi a correlação espacial afeta apenas <span class="math inline">\(\epsilon_{it}\)</span>; na de Kapoor, Kelejian e Prucha, também o efeito individual <span class="math inline">\(\mu_i\)</span> <span class="citation" data-cites="baltagi2008econometric kapoor2007panel">(<a href="references.html#ref-baltagi2008econometric" role="doc-biblioref">Baltagi 2008</a>; <a href="references.html#ref-kapoor2007panel" role="doc-biblioref">Kapoor, Kelejian, e Prucha 2007</a>)</span>.</p>
+</section>
+<section id="ajuste-no-r" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="ajuste-no-r"><span class="header-section-number">8.7.3</span> Ajuste no R</h3>
+<p>Ajustamos uma função de produção para <code>log(gsp)</code> com efeitos fixos de estado e de ano. Começamos sem dependência espacial e aplicamos os testes do multiplicador de Lagrange para defasagem (<code>lml</code>) e erro (<code>lme</code>), nas versões simples e robustas (<code>rlml</code>, <code>rlme</code>).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>forma <span class="ot">&lt;-</span> <span class="fu">log</span>(gsp) <span class="sc">~</span> <span class="fu">log</span>(pcap) <span class="sc">+</span> <span class="fu">log</span>(pc) <span class="sc">+</span> <span class="fu">log</span>(emp) <span class="sc">+</span> unemp</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sem_espaco <span class="ot">&lt;-</span> <span class="fu">plm</span>(forma, <span class="at">data =</span> Produc, <span class="at">model =</span> <span class="st">"within"</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">effect =</span> <span class="st">"twoways"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">"lml"</span>, <span class="st">"lme"</span>, <span class="st">"rlml"</span>, <span class="st">"rlme"</span>), <span class="cf">function</span>(teste) {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slmtest</span>(forma, <span class="at">data =</span> Produc, <span class="at">listw =</span> lw, <span class="at">test =</span> teste,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">model =</span> <span class="st">"within"</span>, <span class="at">effect =</span> <span class="st">"twoways"</span>)<span class="sc">$</span>p.value</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>}))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-lm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-lm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.6: Valores-p dos testes LM condicionais.
+</figcaption>
+<div aria-describedby="tbl-area-st-lm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">lml.LM</th>
+<th style="text-align: right;">lme.LM</th>
+<th style="text-align: right;">rlml.LM</th>
+<th style="text-align: right;">rlme.LM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">9.05e-17</td>
+<td style="text-align: right;">2.902e-23</td>
+<td style="text-align: right;">0.001825</td>
+<td style="text-align: right;">3.68e-10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Todos rejeitam, e o sinal é mais forte para o erro espacial. Na função <code>spml()</code>, <code>lag = TRUE</code> inclui a defasagem da resposta, cujo coeficiente aparece como <code>lambda</code>, e <code>spatial.error = "b"</code> o erro de Baltagi, com coeficiente <code>rho</code> (atenção, os nomes não são os das equações acima).</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>ajusta <span class="ot">&lt;-</span> <span class="cf">function</span>(lag, erro) {</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">spml</span>(forma, <span class="at">data =</span> Produc, <span class="at">listw =</span> lw, <span class="at">model =</span> <span class="st">"within"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">effect =</span> <span class="st">"twoways"</span>, <span class="at">lag =</span> lag, <span class="at">spatial.error =</span> erro)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>sar <span class="ot">&lt;-</span> <span class="fu">ajusta</span>(<span class="cn">TRUE</span>, <span class="st">"none"</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>sem <span class="ot">&lt;-</span> <span class="fu">ajusta</span>(<span class="cn">FALSE</span>, <span class="st">"b"</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>sarar <span class="ot">&lt;-</span> <span class="fu">ajusta</span>(<span class="cn">TRUE</span>, <span class="st">"b"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>paineis <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">SAR =</span> sar, <span class="at">SEM =</span> sem, <span class="at">SARAR =</span> sarar)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(paineis), <span class="cf">function</span>(nome) {</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  tab <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">summary</span>(paineis[[nome]])<span class="sc">$</span>CoefTable[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>)], <span class="dv">4</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">modelo =</span> nome, <span class="at">termo =</span> <span class="fu">rownames</span>(tab), tab, <span class="at">row.names =</span> <span class="cn">NULL</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>}))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-paineis" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-paineis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.7: Coeficientes dos modelos de painel espacial.
+</figcaption>
+<div aria-describedby="tbl-area-st-paineis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">modelo</th>
+<th style="text-align: right;">termo</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">Pr(&gt;|t|)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">SAR</td>
+<td style="text-align: right;">lambda</td>
+<td style="text-align: right;">0.1967</td>
+<td style="text-align: right;">0.0269</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SAR</td>
+<td style="text-align: right;">log(pcap)</td>
+<td style="text-align: right;">-0.0349</td>
+<td style="text-align: right;">0.0248</td>
+<td style="text-align: right;">0.1594</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">SAR</td>
+<td style="text-align: right;">log(pc)</td>
+<td style="text-align: right;">0.1591</td>
+<td style="text-align: right;">0.0255</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SAR</td>
+<td style="text-align: right;">log(emp)</td>
+<td style="text-align: right;">0.6879</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">SAR</td>
+<td style="text-align: right;">unemp</td>
+<td style="text-align: right;">-0.0035</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.0009</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SEM</td>
+<td style="text-align: right;">rho</td>
+<td style="text-align: right;">0.3909</td>
+<td style="text-align: right;">0.0399</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">SEM</td>
+<td style="text-align: right;">log(pcap)</td>
+<td style="text-align: right;">-0.0134</td>
+<td style="text-align: right;">0.0247</td>
+<td style="text-align: right;">0.589</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SEM</td>
+<td style="text-align: right;">log(pc)</td>
+<td style="text-align: right;">0.1558</td>
+<td style="text-align: right;">0.0255</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">SEM</td>
+<td style="text-align: right;">log(emp)</td>
+<td style="text-align: right;">0.7588</td>
+<td style="text-align: right;">0.0278</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SEM</td>
+<td style="text-align: right;">unemp</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0.0012</td>
+<td style="text-align: right;">0.0089</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>No modelo com as duas dependências, a defasagem da resposta deixa de ser significativa, e o erro espacial permanece. O SEM é o mais adequado. O teste de Hausman espacial indica ainda que os efeitos aleatórios seriam inadequados.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sphtest</span>(forma, <span class="at">data =</span> Produc, <span class="at">listw =</span> lw, <span class="at">spatial.model =</span> <span class="st">"lag"</span>,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">method =</span> <span class="st">"GM"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-hausman" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-hausman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.8: Teste de Hausman espacial.
+</figcaption>
+<div aria-describedby="tbl-area-st-hausman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quantidade</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Teste</td>
+<td style="text-align: left;">Hausman test for spatial models</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">chisq</td>
+<td style="text-align: left;">81.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">df</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Valor-p</td>
+<td style="text-align: left;">&lt; 0,0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alternativa</td>
+<td style="text-align: left;">one model is inconsistent</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="efeitos-diretos-e-indiretos" class="level3" data-number="8.7.4">
+<h3 data-number="8.7.4" class="anchored" data-anchor-id="efeitos-diretos-e-indiretos"><span class="header-section-number">8.7.4</span> Efeitos diretos e indiretos</h3>
+<p>Em um modelo com defasagem da resposta, <span class="math inline">\(\boldsymbol{\beta}\)</span> não é o efeito marginal. Em cada período, <span class="math inline">\(\partial \mathbb{E}[\mathbf{y}_t] / \partial \mathbf{x}_{kt}^\top = (\mathbf{I} - \rho \mathbf{W})^{-1} \beta_k\)</span>. A média da diagonal dessa matriz é o efeito direto (na própria área), a média das somas das linhas o efeito total, e a diferença, o efeito indireto ou transbordamento <span class="citation" data-cites="lesage2009introduction">(<a href="references.html#ref-lesage2009introduction" role="doc-biblioref">LeSage e Pace 2009</a>)</span>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="dv">48</span>) <span class="sc">-</span> <span class="fu">coef</span>(sar)[<span class="st">"lambda"</span>] <span class="sc">*</span> usaww)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">coef</span>(sar)[<span class="fu">c</span>(<span class="st">"log(pcap)"</span>, <span class="st">"log(pc)"</span>, <span class="st">"log(emp)"</span>, <span class="st">"unemp"</span>)]</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>direto <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">diag</span>(S)) <span class="sc">*</span> beta</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">rowSums</span>(S)) <span class="sc">*</span> beta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(direto, <span class="at">indireto =</span> total <span class="sc">-</span> direto, total), <span class="dv">4</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-area-st-efeitos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-area-st-efeitos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.9: Efeitos diretos, indiretos e totais.
+</figcaption>
+<div aria-describedby="tbl-area-st-efeitos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">direto</th>
+<th style="text-align: right;">indireto</th>
+<th style="text-align: right;">total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">log(pcap)</td>
+<td style="text-align: right;">-0.0352</td>
+<td style="text-align: right;">-0.0082</td>
+<td style="text-align: right;">-0.0434</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">log(pc)</td>
+<td style="text-align: right;">0.1607</td>
+<td style="text-align: right;">0.0374</td>
+<td style="text-align: right;">0.1981</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">log(emp)</td>
+<td style="text-align: right;">0.6946</td>
+<td style="text-align: right;">0.1617</td>
+<td style="text-align: right;">0.8563</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unemp</td>
+<td style="text-align: right;">-0.0035</td>
+<td style="text-align: right;">-0.0008</td>
+<td style="text-align: right;">-0.0043</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section>
 </section>
-<section id="implementação-no-r" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="implementação-no-r"><span class="header-section-number">8.3</span> Implementação no R</h2>
-<p>A estimação destes modelos via MCMC é computacionalmente proibitiva para grandes bases de dados. A abordagem INLA (Integrated Nested Laplace Approximations), implementada no pacote R-INLA, permite ajustar estes modelos de forma eficiente explorando a esparsidade das matrizes de precisão GMRF <span class="citation" data-cites="rue2009approximate blangiardo2015spatial">(<a href="references.html#ref-rue2009approximate" role="doc-biblioref">Rue, Martino, e Chopin 2009</a>; <a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">Blangiardo e Cameletti 2015</a>)</span>.</p>
-<p>A especificação de interações espaço-temporais no R-INLA utiliza o conceito de grupo (group). Em vez de construir explicitamente a matriz de Kronecker gigante, definimos a estrutura espacial principal e indicamos que ela deve ser replicada no tempo com uma correlação específica.</p>
-<div class="callout callout-style-default callout-important callout-titled">
+<section id="sec-painel-dinamico" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-painel-dinamico"><span class="header-section-number">8.8</span> Modelos dinâmicos de painel espacial</h2>
+<p>Modelos dinâmicos incluem a resposta defasada no tempo. A forma geral <span class="citation" data-cites="yu2008quasi parent2012spatial">(<a href="references.html#ref-yu2008quasi" role="doc-biblioref">Yu, Jong, e Lee 2008</a>; <a href="references.html#ref-parent2012spatial" role="doc-biblioref">Parent e LeSage 2012</a>)</span> é</p>
+<p><span class="math display">\[y_{it} = \tau y_{i,t-1} + \rho \sum_{j} w_{ij} y_{jt} + \eta \sum_{j} w_{ij} y_{j,t-1} + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \mu_i + \lambda_t + \epsilon_{it},\]</span></p>
+<p>com três tipos de dependência, temporal (<span class="math inline">\(\tau\)</span>, inércia da própria área), espacial contemporânea (<span class="math inline">\(\rho\)</span>) e espaço-temporal (<span class="math inline">\(\eta\)</span>, vizinhos no passado). O efeito de uma mudança permanente em <span class="math inline">\(x_k\)</span> é, no curto prazo, <span class="math inline">\((\mathbf{I} - \rho\mathbf{W})^{-1}\beta_k\)</span> e, no longo prazo,</p>
+<p><span class="math display">\[\{(1 - \tau)\mathbf{I} - (\rho + \eta)\mathbf{W}\}^{-1} \beta_k,\]</span></p>
+<p>supondo o processo estável <span class="citation" data-cites="debarsy2012interpreting">(<a href="references.html#ref-debarsy2012interpreting" role="doc-biblioref">Debarsy, Ertur, e LeSage 2012</a>)</span>. Sem os termos espaciais, reduz-se ao conhecido <span class="math inline">\(\beta_k / (1 - \tau)\)</span>. <span class="citation" data-cites="parent2012spatial">Parent e LeSage (<a href="references.html#ref-parent2012spatial" role="doc-biblioref">2012</a>)</span> estudam a restrição <span class="math inline">\(\eta = -\rho\tau\)</span>, que fatora o filtro em uma parte espacial e uma temporal e simplifica a estimação.</p>
+<p>Com <span class="math inline">\(T\)</span> pequeno, a correlação entre <span class="math inline">\(y_{i,t-1}\)</span> e o efeito fixo transformado gera o viés de Nickell. São usados estimadores de momentos ou de quase máxima verossimilhança com correção de viés <span class="citation" data-cites="yu2008quasi lee2010estimation">(<a href="references.html#ref-yu2008quasi" role="doc-biblioref">Yu, Jong, e Lee 2008</a>; <a href="references.html#ref-lee2010estimation" role="doc-biblioref">Lee e Yu 2010</a>)</span>. O pacote <em>splm</em> cobre os modelos estáticos; os dinâmicos exigem implementações específicas.</p>
+</section>
+<section id="modelagem-local-no-espaço-tempo" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="modelagem-local-no-espaço-tempo"><span class="header-section-number">8.9</span> Modelagem local no espaço-tempo</h2>
+<section id="regressão-geográfica-e-temporalmente-ponderada-gtwr" class="level3" data-number="8.9.1">
+<h3 data-number="8.9.1" class="anchored" data-anchor-id="regressão-geográfica-e-temporalmente-ponderada-gtwr"><span class="header-section-number">8.9.1</span> Regressão geográfica e temporalmente ponderada (GTWR)</h3>
+<p>A GTWR <span class="citation" data-cites="huang2010geographically fotheringham2015geographical">(<a href="references.html#ref-huang2010geographically" role="doc-biblioref">Huang, Wu, e Barry 2010</a>; <a href="references.html#ref-fotheringham2015geographical" role="doc-biblioref">Fotheringham, Crespo, e Yao 2015</a>)</span> estende a GWR (<a href="lattice_data.html#sec-GWR" class="quarto-xref"><span>Seção 4.14.1</span></a>), permitindo que os coeficientes variem no espaço e no tempo</p>
+<p><span class="math display">\[y_i = \beta_0(u_i, v_i, t_i) + \sum_{k=1}^p \beta_k(u_i, v_i, t_i)\, x_{ik} + \epsilon_i,\]</span></p>
+<p>em que <span class="math inline">\((u_i, v_i, t_i)\)</span> são as coordenadas da observação <span class="math inline">\(i\)</span>. A proximidade é medida por uma distância espaço-temporal,</p>
+<p><span class="math display">\[(d_{ij}^{ST})^2 = \lambda\, \{(u_i - u_j)^2 + (v_i - v_j)^2\} + \mu\, (t_i - t_j)^2,\]</span></p>
+<p>em que <span class="math inline">\(\lambda, \mu \geq 0\)</span> equilibram as duas escalas, e os pesos resultam de um núcleo aplicado a ela. A função <code>gtwr()</code>, do pacote <em>GWmodel</em>, implementa o método. A escolha da largura de banda é demorada, por isso o bloco usa <em>cache</em>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(GWmodel, sp)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_transform</span>(<span class="fu">st_geometry</span>(mapa), <span class="dv">5070</span>)))</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">SpatialPointsDataFrame</span>(</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  xy[<span class="fu">as.integer</span>(Produc<span class="sc">$</span>state), ] <span class="sc">/</span> <span class="dv">1000</span>,  <span class="co"># km</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(Produc, <span class="at">lgsp =</span> <span class="fu">log</span>(gsp), <span class="at">lpc =</span> <span class="fu">log</span>(pc), <span class="at">lemp =</span> <span class="fu">log</span>(emp))</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>bw <span class="ot">&lt;-</span> <span class="fu">bw.gtwr</span>(lgsp <span class="sc">~</span> lpc <span class="sc">+</span> lemp, <span class="at">data =</span> dados, <span class="at">obs.tv =</span> Produc<span class="sc">$</span>year,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">approach =</span> <span class="st">"AICc"</span>, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>local <span class="ot">&lt;-</span> <span class="fu">gtwr</span>(lgsp <span class="sc">~</span> lpc <span class="sc">+</span> lemp, <span class="at">data =</span> dados, <span class="at">obs.tv =</span> Produc<span class="sc">$</span>year,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">st.bw =</span> bw, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>bw</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>coefs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">state =</span> Produc<span class="sc">$</span>state, <span class="at">year =</span> Produc<span class="sc">$</span>year,</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">lemp =</span> local<span class="sc">$</span>SDF<span class="sc">$</span>lemp)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">left_join</span>(mapa, <span class="fu">filter</span>(coefs, year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1970</span>, <span class="dv">1978</span>, <span class="dv">1986</span>)),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">by =</span> <span class="st">"state"</span>, <span class="at">relationship =</span> <span class="st">"one-to-many"</span>)) <span class="sc">+</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> lemp), <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Coeficiente"</span>) <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> year) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">5070</span>, <span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-gtwr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gtwr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="STdados_Area_files/figure-html/fig-gtwr-1.png" class="img-fluid figure-img" width="2400">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gtwr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.6: GTWR: elasticidade local do produto em relação ao emprego em três anos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A largura de banda selecionada (número de vizinhos) é pequena, de modo que cada regressão local usa sobretudo o próprio estado em anos próximos. Os coeficientes devem ser lidos como exploratórios. Com poucas observações efetivas, eles variam muito e o ajuste dentro da amostra é otimista.</p>
+</section>
+<section id="gtwr-multiescala-mgtwr" class="level3" data-number="8.9.2">
+<h3 data-number="8.9.2" class="anchored" data-anchor-id="gtwr-multiescala-mgtwr"><span class="header-section-number">8.9.2</span> GTWR multiescala (MGTWR)</h3>
+<p>A GTWR usa uma única largura de banda para todas as covariáveis, embora processos diferentes possam operar em escalas diferentes. A MGTWR <span class="citation" data-cites="wu2018multiscale">(<a href="references.html#ref-wu2018multiscale" role="doc-biblioref">Wu et al. 2019</a>)</span> permite uma largura de banda espaço-temporal por termo</p>
+<p><span class="math display">\[y_i = \sum_{k=0}^p \beta_{bw_k}(u_i, v_i, t_i)\, x_{ik} + \epsilon_i,\]</span></p>
+<p>em que <span class="math inline">\(bw_k\)</span> indica a banda do <span class="math inline">\(k\)</span>-ésimo coeficiente. A estimação usa <em>backfitting</em>, como em um modelo aditivo. Uma banda grande sugere uma relação estável no espaço e no tempo; uma banda pequena, uma relação local ou que muda depressa <span class="citation" data-cites="hu2022exploring">(<a href="references.html#ref-hu2022exploring" role="doc-biblioref">Hu, Zhang, e Li 2022</a>)</span>. <span class="citation" data-cites="wu2018multiscale">Wu et al. (<a href="references.html#ref-wu2018multiscale" role="doc-biblioref">2019</a>)</span> aplicam o método a preços de habitação, e <span class="citation" data-cites="hu2022exploring">Hu, Zhang, e Li (<a href="references.html#ref-hu2022exploring" role="doc-biblioref">2022</a>)</span> à qualidade de habitats durante a urbanização.</p>
+<p>O pacote <em>GWmodel</em> traz a GTWR e a GWR multiescala puramente espacial (<code>gwr.multiscale()</code>); a MGTWR exige implementações específicas.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Importante
+Dica
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Aos interessados no ajuste destes modelos usando INLA, recomenda-se os livros <span class="citation" data-cites="blangiardo2015spatial">Blangiardo e Cameletti (<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">2015</a>)</span>, <span class="citation" data-cites="krainski2018advanced">Krainski et al. (<a href="references.html#ref-krainski2018advanced" role="doc-biblioref">2018</a>)</span> e <span class="citation" data-cites="RueHeld2005">Rue e Held (<a href="references.html#ref-RueHeld2005" role="doc-biblioref">2005</a>)</span> bem como os artigos <span class="citation" data-cites="rue2017bayesian">Rue et al. (<a href="references.html#ref-rue2017bayesian" role="doc-biblioref">2017</a>)</span>, <span class="citation" data-cites="bakka2018spatial">Bakka et al. (<a href="references.html#ref-bakka2018spatial" role="doc-biblioref">2018</a>)</span>, e as referências eles existentes.</p>
-</div>
-</div>
-</section>
-<section id="modelos-econométricos-espaço-temporais" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="modelos-econométricos-espaço-temporais"><span class="header-section-number">8.4</span> Modelos Econométricos Espaço-Temporais</h2>
-<p>A econometria espacial de painel (Spatial Panel Data) combina as dimensões transversal (<span class="math inline">\(N\)</span> unidades espaciais) e longitudinal (<span class="math inline">\(T\)</span> períodos de tempo). Esta estrutura de dados oferece vantagens expressivas sobre a análise puramente espacial (cross-section): aumenta os graus de liberdade, reduz a colinearidade entre variáveis e, crucialmente, permite controlar a heterogeneidade não observada <span class="citation" data-cites="baltagi2008econometric">(<a href="references.html#ref-baltagi2008econometric" role="doc-biblioref">Baltagi 2008</a>)</span>.</p>
-<p>O objetivo central é modelar uma variável dependente <span class="math inline">\(y_{it}\)</span> em função de covariáveis <span class="math inline">\(x_{it}\)</span>, incorporando simultaneamente a dependência espacial e a estrutura temporal dos dados.</p>
-<section id="efeitos-fixos-vs.-aleatórios" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="efeitos-fixos-vs.-aleatórios"><span class="header-section-number">8.4.1</span> Efeitos Fixos vs.&nbsp;Aleatórios</h3>
-<p>A especificação da heterogeneidade individual e temporal é o primeiro passo na modelagem de painel. O modelo básico sem dependência espacial é:</p>
-<p><span class="math display">\[y_{it} = \alpha + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \mu_i + \lambda_t + \epsilon_{it}\]</span></p>
-<p>Onde:</p>
-<ul>
-<li><p><span class="math inline">\(\alpha\)</span>: Intercepto global.</p></li>
-<li><p><span class="math inline">\(\mathbf{x}_{it}\)</span>: Vetor de covariáveis que variam no tempo e no espaço.</p></li>
-<li><p><span class="math inline">\(\epsilon_{it}\)</span>: Termo de erro idiossincrático (i.i.d.).</p></li>
-<li><p><span class="math inline">\(\mu_i\)</span>: Efeito Individual (Espacial). Captura todas as características da unidade <span class="math inline">\(i\)</span> que são constantes no tempo e não foram incluídas no modelo (ex: localização geográfica, cultura local, topografia).</p></li>
-<li><p><span class="math inline">\(\lambda_t\)</span>: Efeito Temporal. Captura choques globais que afetam todas as unidades simultaneamente no tempo <span class="math inline">\(t\)</span> (ex: ciclos económicos nacionais, mudanças na legislação federal, pandemias).</p></li>
-</ul>
-<p>A distinção entre efeitos fixos e aleatórios é fundamental na econometria:</p>
-<ul>
-<li><p>Efeitos Fixos (FE): Assume-se que <span class="math inline">\(\mu_i\)</span> e <span class="math inline">\(\lambda_t\)</span> são parâmetros desconhecidos a serem estimados. Permite-se que <span class="math inline">\(\mu_i\)</span> esteja correlacionado com as covariáveis <span class="math inline">\(\mathbf{x}_{it}\)</span> (endogeneidade). É a escolha preferida quando o foco é a inferência causal intra-unidade e quando a amostra representa a população inteira (ex: todos os estados de um país). A estimação é feita tipicamente através da transformação “within” (subtração da média temporal) para eliminar os <span class="math inline">\(\mu_i\)</span>.</p></li>
-<li><p>Efeitos Aleatórios (RE): Assume-se que <span class="math inline">\(\mu_i \sim N(0, \sigma_\mu^2)\)</span> e <span class="math inline">\(\lambda_t \sim N(0, \sigma_\lambda^2)\)</span> são variáveis aleatórias independentes das covariáveis <span class="math inline">\(\mathbf{x}_{it}\)</span>. É mais eficiente se a suposição de independência for válida, mas torna-se inconsistente se houver correlação.</p></li>
-</ul>
-</section>
-<section id="modelos-estáticos-de-painel-espacial" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="modelos-estáticos-de-painel-espacial"><span class="header-section-number">8.4.2</span> Modelos Estáticos de Painel Espacial</h3>
-<p>Os modelos estáticos introduzem a dependência espacial nas equações de painel, mas assumem que o ajuste ao equilíbrio é instantâneo (não há dinâmica temporal na variável dependente).</p>
-<p>A especificação geral aninha vários modelos espaciais, conforme descrito por <span class="citation" data-cites="millo2012splm">Millo e Piras (<a href="references.html#ref-millo2012splm" role="doc-biblioref">2012</a>)</span> e <span class="citation" data-cites="elhorst2014spatial">Elhorst (<a href="references.html#ref-elhorst2014spatial" role="doc-biblioref">2014</a>)</span>:</p>
-<p><span class="math display">\[y_{it} = \rho \sum_{j=1}^N w_{ij} y_{jt} + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \sum_{j=1}^N w_{ij} \mathbf{x}_{jt}^\top \boldsymbol{\theta} + \mu_i + \lambda_t + u_{it}\]</span></p>
-<p><span class="math display">\[u_{it} = \psi \sum_{j=1}^N w_{ij} u_{jt} + \epsilon_{it}\]</span></p>
-<p>Onde <span class="math inline">\(w_{ij}\)</span> são os elementos da matriz de pesos espaciais <span class="math inline">\(\mathbf{W}\)</span>.</p>
-<ul>
-<li><p>SAR (Spatial Autoregressive): <span class="math inline">\(\psi = 0, \boldsymbol{\theta} = \mathbf{0}\)</span>. A dependência ocorre na variável dependente (<span class="math inline">\(\rho \neq 0\)</span>). Implica efeitos de transbordamento (spillovers) globais.</p></li>
-<li><p>SEM (Spatial Error Model): <span class="math inline">\(\rho = 0, \boldsymbol{\theta} = \mathbf{0}\)</span>. A dependência ocorre apenas no erro (<span class="math inline">\(\psi \neq 0\)</span>). Útil quando a correlação espacial é considerada um “incómodo” ou resultado de variáveis omitidas espacialmente correlacionadas.</p></li>
-<li><p>SDM (Spatial Durbin Model): <span class="math inline">\(\psi = 0\)</span>. Inclui a defasagem espacial de <span class="math inline">\(Y\)</span> (<span class="math inline">\(\rho\)</span>) e de <span class="math inline">\(X\)</span> (<span class="math inline">\(\boldsymbol{\theta}\)</span>). É uma especificação robusta que captura spillovers globais e locais e evita viés de variável omitida <span class="citation" data-cites="lesage2009introduction">(<a href="references.html#ref-lesage2009introduction" role="doc-biblioref">LeSage e Pace 2009</a>)</span>.</p></li>
-</ul>
-<p>A estrutura de erro em modelos de painel espacial pode ser complexa. <span class="citation" data-cites="baltagi2008econometric">Baltagi (<a href="references.html#ref-baltagi2008econometric" role="doc-biblioref">2008</a>)</span> e <span class="citation" data-cites="kapoor2007panel">Kapoor, Kelejian, e Prucha (<a href="references.html#ref-kapoor2007panel" role="doc-biblioref">2007</a>)</span> discutem duas especificações principais para a autocorrelação no erro:</p>
-<ul>
-<li><p>Baltagi (B): A correlação espacial afeta apenas o erro idiossincrático <span class="math inline">\(\epsilon_{it}\)</span>, mas não o efeito individual <span class="math inline">\(\mu_i\)</span>.</p></li>
-<li><p>Kapoor, Kelejian e Prucha (KKP): Assume que tanto o efeito individual quanto o erro idiossincrático partilham a mesma estrutura de correlação espacial. Esta abordagem simplifica a estimação por GM (Métodos dos Momentos Generalizados) e é frequentemente preferida em grandes amostras.</p></li>
-</ul>
-</section>
-<section id="modelos-dinâmicos-de-painel-espacial" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="modelos-dinâmicos-de-painel-espacial"><span class="header-section-number">8.4.3</span> Modelos Dinâmicos de Painel Espacial</h3>
-<p>Modelos dinâmicos incluem a variável dependente defasada no tempo (<span class="math inline">\(y_{i,t-1}\)</span>) como explicativa.</p>
-<p>O modelo dinâmico espacial geral proposto por <span class="citation" data-cites="yu2008quasi">Yu, Jong, e Lee (<a href="references.html#ref-yu2008quasi" role="doc-biblioref">2008</a>)</span> e discutido por <span class="citation" data-cites="parent2012spatial">Parent e LeSage (<a href="references.html#ref-parent2012spatial" role="doc-biblioref">2012</a>)</span> assume a forma:</p>
-<p><span class="math display">\[y_{it} = \tau y_{i,t-1} + \rho \sum_{j=1}^N w_{ij} y_{jt} + \eta \sum_{j=1}^N w_{ij} y_{j,t-1} + \mathbf{x}_{it}^\top \boldsymbol{\beta} + \mu_i + \lambda_t + \epsilon_{it}\]</span></p>
-<p>Esta equação captura três tipos de dependência:</p>
-<ul>
-<li><p>Dependência Temporal Pura (<span class="math inline">\(\tau\)</span>): O valor de hoje depende do valor de ontem na mesma unidade (inércia).</p></li>
-<li><p>Dependência Espacial Contemporânea (<span class="math inline">\(\rho\)</span>): O valor de <span class="math inline">\(i\)</span> hoje depende dos vizinhos <span class="math inline">\(j\)</span> hoje (interação simultânea).</p></li>
-<li><p>Difusão Espaço-Temporal (<span class="math inline">\(\eta\)</span>): O valor de <span class="math inline">\(i\)</span> hoje depende dos vizinhos <span class="math inline">\(j\)</span> no passado (efeito de transbordamento defasado).</p></li>
-</ul>
-<p>A presença da dinâmica temporal altera fundamentalmente a interpretação dos coeficientes. Os efeitos <span class="math inline">\(\boldsymbol{\beta}\)</span> representam apenas o impacto de curto prazo. Devido à persistência (<span class="math inline">\(\tau\)</span>), um choque em <span class="math inline">\(x\)</span> tem efeitos que se propagam no futuro. O efeito de longo prazo é dado pelo efeito de curto prazo multiplicado pelo fator de ajuste dinâmico <span class="math inline">\(1/(1-\tau)\)</span> <span class="citation" data-cites="debarsy2012interpreting">(<a href="references.html#ref-debarsy2012interpreting" role="doc-biblioref">Debarsy, Ertur, e LeSage 2012</a>)</span>.</p>
-<p>Além disso, a combinação de <span class="math inline">\(\rho\)</span> (espaço) e <span class="math inline">\(\tau\)</span> (tempo) gera multiplicadores espaço-temporais complexos. Um choque numa região propaga-se para os vizinhos (<span class="math inline">\(\rho\)</span>) e para o futuro (<span class="math inline">\(\tau\)</span>), criando ondas de impacto que se propagam no espaço e pelo tempo. <span class="citation" data-cites="parent2012spatial">Parent e LeSage (<a href="references.html#ref-parent2012spatial" role="doc-biblioref">2012</a>)</span> propõem uma restrição teórica baseada num filtro espaço-temporal onde <span class="math inline">\(\eta = -\rho \tau\)</span>, o que simplifica a estimação e interpretação, sugerindo que a difusão espaço-temporal é o produto das dinâmicas espaciais e temporais marginais.</p>
-</section>
-</section>
-<section id="implementação-no-r-1" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="implementação-no-r-1"><span class="header-section-number">8.5</span> Implementação no R</h2>
-<p>A estimação destes modelos requer cuidados. Para modelos estáticos, o estimador de Máxima Verossimilhança (ML) é comum, mas torna-se computacionalmente pesado para <span class="math inline">\(N\)</span> grande devido ao determinante Jacobiano. Estimadores de GM (Método dos Momentos) são alternativas eficientes e consistentes. Para modelos dinâmicos, a presença de <span class="math inline">\(y_{i,t-1}\)</span> correlacionado com os efeitos fixos <span class="math inline">\(\mu_i\)</span> gera o viés de Nickell, exigindo estimadores específicos como Quasi-Máxima Verossimilhança (QML) corrigida por viés <span class="citation" data-cites="yu2008quasi lee2010estimation">(<a href="references.html#ref-yu2008quasi" role="doc-biblioref">Yu, Jong, e Lee 2008</a>; <a href="references.html#ref-lee2010estimation" role="doc-biblioref">Lee e Yu 2010</a>)</span>. No ambiente R, o pacote <em>splm</em> implementa estas metodologias <span class="citation" data-cites="millo2012splm">(<a href="references.html#ref-millo2012splm" role="doc-biblioref">Millo e Piras 2012</a>)</span>.</p>
-</section>
-<section id="modelagem-local-não-estacionária-no-espaço-tempo" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="modelagem-local-não-estacionária-no-espaço-tempo"><span class="header-section-number">8.6</span> Modelagem Local Não-Estacionária no Espaço-Tempo</h2>
-<section id="regressão-geograficamente-e-temporalmente-ponderada-gtwr" class="level3" data-number="8.6.1">
-<h3 data-number="8.6.1" class="anchored" data-anchor-id="regressão-geograficamente-e-temporalmente-ponderada-gtwr"><span class="header-section-number">8.6.1</span> Regressão Geograficamente e Temporalmente Ponderada (GTWR)</h3>
-<p>A Regressão Geograficamente e Temporalmente Ponderada (Geographically and Temporally Weighted Regression - GTWR), proposta por <span class="citation" data-cites="huang2010geographically">Huang, Wu, e Barry (<a href="references.html#ref-huang2010geographically" role="doc-biblioref">2010</a>)</span> e aprimorada por <span class="citation" data-cites="fotheringham2015geographical">Fotheringham, Crespo, e Yao (<a href="references.html#ref-fotheringham2015geographical" role="doc-biblioref">2015</a>)</span>, incorpora a dimensão temporal diretamente na matriz de pesos, permitindo que os coeficientes do modelo variem localmente no espaço-tempo.</p>
-<p>O modelo GTWR é definido como:</p>
-<p><span class="math display">\[y_i = \beta_0(u_i, v_i, t_i) + \sum_{k=1}^p \beta_k(u_i, v_i, t_i) x_{ik} + \epsilon_i\]</span></p>
-<p>Onde:</p>
-<ul>
-<li><p><span class="math inline">\((u_i, v_i, t_i)\)</span> são as coordenadas espaço-temporais da observação <span class="math inline">\(i\)</span>.</p></li>
-<li><p><span class="math inline">\(\beta_k(u_i, v_i, t_i)\)</span> é o coeficiente local para a variável <span class="math inline">\(k\)</span>, estimado especificamente para aquele ponto no espaço e no tempo.</p></li>
-</ul>
-</section>
-<section id="matriz-de-pesos-espaço-temporal" class="level3" data-number="8.6.2">
-<h3 data-number="8.6.2" class="anchored" data-anchor-id="matriz-de-pesos-espaço-temporal"><span class="header-section-number">8.6.2</span> Matriz de Pesos Espaço-Temporal</h3>
-<p>A inovação central do GTWR reside na definição da proximidade. No GWR clássico (ver seção <a href="lattice_data.html#sec-GWR" class="quarto-xref"><span>Seção 4.15.1</span></a>), a proximidade é puramente espacial (Distância Euclidiana). No GTWR, utiliza-se uma distância espaço-temporal <span class="math inline">\(d_{ij}^{ST}\)</span> entre a observação <span class="math inline">\(i\)</span> e a observação <span class="math inline">\(j\)</span>:</p>
-<p><span class="math display">\[(d_{ij}^{ST})^2 = \lambda [(u_i - u_j)^2 + (v_i - v_j)^2] + \mu (t_i - t_j)^2\]</span></p>
-<p>Onde <span class="math inline">\(\mu\)</span> é um parâmetro de escala temporal que converte unidades de tempo em unidades de distância métrica, harmonizando as dimensões. Os pesos <span class="math inline">\(w_{ij}\)</span> são então calculados usando uma função kernel (ex: Gaussiana) baseada nesta distância composta. Isso garante que observações próximas geograficamente e temporalmente recebam maior peso na estimação dos coeficientes locais.</p>
-</section>
-<section id="mgtwr-multiescalaridade-espaço-temporal" class="level3" data-number="8.6.3">
-<h3 data-number="8.6.3" class="anchored" data-anchor-id="mgtwr-multiescalaridade-espaço-temporal"><span class="header-section-number">8.6.3</span> MGTWR: Multiescalaridade Espaço-Temporal</h3>
-<p>Uma limitação crítica do GTWR padrão é assumir que todas as variáveis explicativas operam na mesma escala espaço-temporal (utilizando uma única largura de banda <span class="math inline">\(h_{ST}\)</span> para todo o modelo). No entanto, processos reais operam em escalas distintas: alguns são locais e voláteis (ex: trânsito), outros são regionais e estáveis (ex: clima).</p>
-<p>O modelo MGTWR (Multiscale Geographically and Temporally Weighted Regression), desenvolvido por <span class="citation" data-cites="wu2018multiscale">Wu et al. (<a href="references.html#ref-wu2018multiscale" role="doc-biblioref">2019</a>)</span>, relaxa esta restrição, permitindo que cada covariável tenha a sua própria largura de banda espacial e temporal. O modelo é formulado como um Modelo Aditivo Generalizado (GAM):</p>
-<p><span class="math display">\[y_i = \sum_{k=0}^p \beta_{bw_k}(u_i, v_i, t_i) x_{ik} + \epsilon_i\]</span></p>
-<p>Onde <span class="math inline">\(\beta_{bw_k}\)</span> indica que o coeficiente <span class="math inline">\(k\)</span> é gerado por um processo com uma largura de banda específica <span class="math inline">\(bw_k\)</span>.</p>
-<p>A análise das larguras de banda (bandwidths) resultantes permite inferências teóricas sobre a natureza dos processos <span class="citation" data-cites="hu2022exploring">(<a href="references.html#ref-hu2022exploring" role="doc-biblioref">Hu, Zhang, e Li 2022</a>)</span>:</p>
-<ul>
-<li><p>Largura de Banda Grande: Indica que o processo é estacionário (global) ou estável no tempo. A relação entre <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> é constante em toda a região ou período.</p></li>
-<li><p>Largura de Banda Pequena: Indica que o processo é altamente heterogéneo (local) ou dinâmico. A relação muda drasticamente em curtas distâncias ou curtos intervalos de tempo.</p></li>
-</ul>
-</section>
-</section>
-<section id="aplicações-no-r" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="aplicações-no-r"><span class="header-section-number">8.7</span> Aplicações no R</h2>
-<p>Estes modelos são particularmente úteis em estudos urbanos e ambientais onde a estrutura da cidade ou do ecossistema muda rapidamente. <span class="citation" data-cites="wu2018multiscale">Wu et al. (<a href="references.html#ref-wu2018multiscale" role="doc-biblioref">2019</a>)</span> aplicaram o MGTWR para analisar preços de habitação, revelando que fatores como proximidade ao centro têm efeitos estáveis no tempo, enquanto proximidade a parques tem efeitos que mudam anualmente. <span class="citation" data-cites="hu2022exploring">Hu, Zhang, e Li (<a href="references.html#ref-hu2022exploring" role="doc-biblioref">2022</a>)</span> utilizaram a técnica para modelar a qualidade do habitat, demonstrando como a fragmentação da paisagem afeta a ecologia de formas distintas ao longo de décadas de urbanização.</p>
-<p>Atualmente, a implementação destes modelos pode ser realizada através do pacote <code>GWmodel</code>, que utiliza algoritmos de <code>back-fitting</code> para estimar iterativamente as larguras de banda ótimas para cada covariável.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Importante
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li><p>Alguns pacotes tem apresentado alguns erros, sugiro ver sempre se houve atualização do pacote.</p></li>
-<li><p>Os livros de <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="wikle2019spatio">Wikle, Zammit-Mangion, e Cressie (<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">2019</a>)</span> tem a teoria e a prática respectivamente.</p></li>
-<li><p>O livro de <span class="citation" data-cites="blangiardo2015spatial">Blangiardo e Cameletti (<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">2015</a>)</span> tem a teoria, prática e alguns modelos não descritos aqui.</p></li>
-<li><p>Para MGWR brevemente disponibilizo alguns códigos no meu <a href="https://nhancololo.github.io/">website</a>.</p></li>
-</ol>
+<p>Para a teoria dos modelos espaço-temporais, ver <span class="citation" data-cites="cressie2011statistics">Cressie e Wikle (<a href="references.html#ref-cressie2011statistics" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="blangiardo2015spatial">Blangiardo e Cameletti (<a href="references.html#ref-blangiardo2015spatial" role="doc-biblioref">2015</a>)</span>; para a prática no R, <span class="citation" data-cites="wikle2019spatio">Wikle, Zammit-Mangion, e Cressie (<a href="references.html#ref-wikle2019spatio" role="doc-biblioref">2019</a>)</span>. Alguns códigos de modelos ponderados multiescala estão no meu <a href="https://nhancololo.github.io/">website</a>.</p>
 </div>
 </div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
-<div id="ref-bakka2018spatial" class="csl-entry" role="listitem">
-Bakka, Haakon, Håvard Rue, Geir-Arne Fuglstad, Andrea Riebler, David Bolin, Janine Illian, Elias Krainski, Daniel Simpson, e Finn Lindgren. 2018. <span>“Spatial modeling with R-INLA: A review”</span>. <em>Wiley Interdisciplinary Reviews: Computational Statistics</em> 10 (6): e1443.
-</div>
 <div id="ref-baltagi2008econometric" class="csl-entry" role="listitem">
 Baltagi, Badi. 2008. <em>Econometric analysis of panel data</em>. John Wiley &amp; Sons.
 </div>
@@ -708,7 +1455,7 @@ Cressie, Noel, e Christopher K Wikle. 2011. <em>Statistics for Spatio-Temporal D
 Debarsy, Nicolas, Cem Ertur, e James P LeSage. 2012. <span>“Interpreting dynamic space-time panel data models”</span>. <em>Statistical Methodology</em> 9 (1-2): 158–71.
 </div>
 <div id="ref-elhorst2014spatial" class="csl-entry" role="listitem">
-Elhorst, J Paul. 2014. <span>“Spatial econometrics: from cross-sectional data to spatial panels”</span>. <em>Springer</em>.
+Elhorst, J Paul et al. 2014. <em>Spatial econometrics: from cross-sectional data to spatial panels</em>. Vol. 479. Springer.
 </div>
 <div id="ref-fotheringham2015geographical" class="csl-entry" role="listitem">
 Fotheringham, A Stewart, Ricardo Crespo, e Jing Yao. 2015. <span>“Geographical and temporal weighted regression (GTWR)”</span>. <em>Geographical Analysis</em> 47 (4): 431–52.
@@ -728,9 +1475,6 @@ Kapoor, Mudit, Harry H Kelejian, e Ingmar R Prucha. 2007. <span>“Panel data mo
 <div id="ref-knorr2000bayesian" class="csl-entry" role="listitem">
 Knorr-Held, Leonhard. 2000. <span>“Bayesian modelling of inseparable space-time variation in disease risk”</span>. <em>Statistics in medicine</em> 19 (17-18): 2555–67.
 </div>
-<div id="ref-krainski2018advanced" class="csl-entry" role="listitem">
-Krainski, Elias, Virgilio Gómez-Rubio, Haakon Bakka, Amanda Lenzi, Daniela Castro-Camilo, Daniel Simpson, Finn Lindgren, e Håvard Rue. 2018. <em>Advanced spatial modeling with stochastic partial differential equations using R and INLA</em>. Chapman; Hall/CRC.
-</div>
 <div id="ref-law2014bayesian" class="csl-entry" role="listitem">
 Law, Jane, Matthew Quick, e Ping Chan. 2014. <span>“Bayesian spatio-temporal modeling for analysing local patterns of crime over time at the small-area level”</span>. <em>Journal of Quantitative Criminology</em> 30: 57–78.
 </div>
@@ -738,7 +1482,7 @@ Law, Jane, Matthew Quick, e Ping Chan. 2014. <span>“Bayesian spatio-temporal m
 Lee, Lung-fei, e Jihai Yu. 2010. <span>“Estimation of spatial autoregressive panel data models with fixed effects”</span>. <em>Journal of Econometrics</em> 154 (2): 165–85.
 </div>
 <div id="ref-lesage2009introduction" class="csl-entry" role="listitem">
-LeSage, James, e Robert Kelley Pace. 2009. <em>Introduction to spatial econometrics</em>. Chapman; Hall/CRC.
+LeSage, James, e Robert Kelley Pace. 2009. <em>Introduction to spatial econometrics</em>. CRC press.
 </div>
 <div id="ref-millo2012splm" class="csl-entry" role="listitem">
 Millo, Giovanni, e Gianfranco Piras. 2012. <span>“splm: Spatial panel data models in R”</span>. <em>Journal of Statistical Software</em> 47 (1): 1–38.
@@ -746,14 +1490,8 @@ Millo, Giovanni, e Gianfranco Piras. 2012. <span>“splm: Spatial panel data mod
 <div id="ref-parent2012spatial" class="csl-entry" role="listitem">
 Parent, Olivier, e James P LeSage. 2012. <span>“Spatial dynamic panel data models with random effects”</span>. <em>Regional Science and Urban Economics</em> 42 (4): 727–38.
 </div>
-<div id="ref-RueHeld2005" class="csl-entry" role="listitem">
-Rue, Håvard, e Leonhard Held. 2005. <em>Gaussian Markov Random Fields: Theory and Applications</em>. Chapman &amp; Hall/CRC Monographs on Statistics &amp; Applied Probability. Boca Raton: Chapman; Hall/CRC.
-</div>
 <div id="ref-rue2009approximate" class="csl-entry" role="listitem">
-Rue, Håvard, Sara Martino, e Nicolas Chopin. 2009. <span>“Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations”</span>. <em>Journal of the royal statistical society: Series b (statistical methodology)</em> 71 (2): 319–92.
-</div>
-<div id="ref-rue2017bayesian" class="csl-entry" role="listitem">
-Rue, Håvard, Andrea Riebler, Sigrunn H Sørbye, Janine B Illian, Daniel P Simpson, e Finn K Lindgren. 2017. <span>“Bayesian computing with INLA: a review”</span>. <em>Annual Review of Statistics and Its Application</em> 4 (1): 395–421.
+Rue, Håvard, Sara Martino, e Nicolas Chopin. 2009. <span>“Approximate Bayesian inference for latent Gaussian models by using integrated nested Laplace approximations”</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 71 (2): 319–92.
 </div>
 <div id="ref-schrodle2011spatio" class="csl-entry" role="listitem">
 Schrödle, Birgit, e Leonhard Held. 2011. <span>“Spatio-temporal disease mapping using INLA”</span>. <em>Environmetrics</em> 22 (6): 725–34.
@@ -767,13 +1505,17 @@ Ugarte, Marı́a Dolores, Aritz Adin, Tomas Goicoa, e Ana Fernandez Militino. 20
 <div id="ref-wikle2019spatio" class="csl-entry" role="listitem">
 Wikle, Christopher K, Andrew Zammit-Mangion, e Noel Cressie. 2019. <em>Spatio-temporal statistics with R</em>. Chapman; Hall/CRC.
 </div>
+<div id="ref-wood2025generalized" class="csl-entry" role="listitem">
+Wood, Simon N. 2025. <span>“Generalized additive models”</span>. <em>Annual Review of Statistics and Its Application</em> 12 (1): 497–526.
+</div>
 <div id="ref-wu2018multiscale" class="csl-entry" role="listitem">
-Wu, Chao, Fu Ren, Wei Hu, e Qingyun Du. 2019. <span>“Multiscale geographically and temporally weighted regression: exploring the spatiotemporal determinants of housing prices”</span>. <em>International Journal of Geographical Information Science</em> 33 (3): 489–511.
+Wu, Chengdong, Feng Ren, Wei Hu, e Qingyun Du. 2019. <span>“Multiscale geographically and temporally weighted regression: Exploring the spatiotemporal determinants of housing prices”</span>. <em>International Journal of Geographical Information Science</em> 33 (3): 489–511. <a href="https://doi.org/10.1080/13658816.2018.1528246">https://doi.org/10.1080/13658816.2018.1528246</a>.
 </div>
 <div id="ref-yu2008quasi" class="csl-entry" role="listitem">
 Yu, Jihai, Robert de Jong, e Lung-fei Lee. 2008. <span>“Quasi-maximum likelihood estimators for spatial dynamic panel data with fixed effects when both n and T are large”</span>. <em>Journal of Econometrics</em> 146 (1): 118–34.
 </div>
 </div>
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1184,8 +1926,8 @@ Yu, Jihai, Robert de Jong, e Lung-fei Lee. 2008. <span>“Quasi-maximum likeliho
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Rcomplementares.html" class="pagination-link" aria-label="Recursos Computacionais Complementares">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Recursos Computacionais Complementares</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./inla.html" class="pagination-link" aria-label="Modelagem Bayesiana com INLA">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modelagem Bayesiana com INLA</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1193,7 +1935,7 @@ Yu, Jihai, Robert de Jong, e Lung-fei Lee. 2008. <span>“Quasi-maximum likeliho
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright Cursos de Verão IME-USP 2025, Alex Monito Nhancololo</p>
+<p>© 2026 Nhancololo, Scalon e Alencar. Livro resultante do Curso de Verão do IME-USP.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
